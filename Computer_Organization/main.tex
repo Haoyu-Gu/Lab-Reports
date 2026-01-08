@@ -1,0 +1,2298 @@
+%author：guhaoyu
+%date:December2024
+
+\documentclass[a4paper,12pt]{article}
+\usepackage{geometry}       % 页面设置
+\usepackage{setspace}       % 行距设置
+% \usepackage{fontspec}      % 字体支持（需要 xelatex 或 lualatex 编译）
+\usepackage{ctex}           % 字体支持
+
+\usepackage{graphicx}       % 插图支持
+\usepackage{titlesec}       % 标题格式
+\usepackage{enumerate}      % 列表扩展
+\usepackage{indentfirst}    % 首行缩进
+\usepackage{multirow}       % 支持合并行
+\usepackage{makecell}       % 设置居中情况
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{minted}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{float} % 导言区引入 float 宏包
+\usepackage{tcolorbox}
+\usepackage[colorlinks=true, linkcolor=black]{hyperref}
+\usepackage{bookmark}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\usepackage[ttdefault=true]{AnonymousPro}
+% something NOT relevant to the usage of the package.
+\usepackage{url}
+\renewcommand{\arraystretch}{1.5} % 设置行高
+\setstretch{1.2}  % 仅用于 enumerate 的行距
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}       % 支持 \toprule, \midrule, \bottomrule 等
+\usepackage{array}          % 支持列格式 >{\centering\arraybackslash}p{}
+\usepackage{fancyhdr}
+
+% 英文字体：Palatino（用于正文与数学）
+\usepackage{palatino}
+
+% % 中文字体：使用你上传的 NotoSansSC-Regular.ttf
+% \usepackage{fontspec}
+
+% \setCJKmainfont{NotoSansSC-Regular}[Path=./]
+% \setCJKsansfont{NotoSansSC-Regular}[Path=./]
+% \setCJKmonofont{NotoSansSC-Regular}[Path=./]
+
+% 自定义浅蓝色
+\definecolor{darkgreen}{rgb}{0,0.5,0}
+\definecolor{lightgray}{rgb}{0.96,0.96,0.96}
+\definecolor{keywordblue}{rgb}{0.2,0.2,0.7}
+\definecolor{stringred}{rgb}{0.7,0,0}
+\definecolor{commentgray}{rgb}{0.4,0.4,0.4}
+% 默认 lstset，用于 MATLAB 或通用代码
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{listings}
+% ================= 字体设置 =================
+
+% 字体设定（路径和名称与你上传一致）
+\newfontfamily\codeenglishfont{LucidaConsole-Regular}[Path=./]
+\newfontfamily\codechinesefont{JetBrainsMono-Regular}[Path=./]
+
+% 字体设定（Lucida Console 用于英文）
+\usepackage{fontspec}
+
+% 英文代码字体（你上传的字体）
+
+% 中文使用 Overleaf 默认字体（如 Noto Sans CJK SC）
+% 中英混排命令：英文用 Lucida Console，中文默认
+\newcommand{\codefontzh}{%
+  \codeenglishfont\CJKfamily{song}  % 默认 song 是 Noto Serif CJK SC
+}
+
+\lstset{
+  backgroundcolor=\color{white!96!gray},
+  basicstyle=\codefontzh\fontsize{10pt}{11.3pt}\selectfont,
+  keywordstyle=\color{blue},
+  commentstyle=\color{darkgreen}\itshape,
+  stringstyle=\color{violet},
+  breaklines=true,
+  showstringspaces=false,
+  columns=flexible,
+  frame=single,
+  numbers=none,
+  captionpos=t
+}
+
+\lstdefinestyle{white!95!gray}{
+  language=Python,
+  backgroundcolor=\color{lightgray},
+  basicstyle=\codefontzh\fontsize{10pt}{11pt}\selectfont,
+  keywordstyle=\color{keywordblue}\bfseries,
+  commentstyle=\color{commentgray}\itshape,
+  stringstyle=\color{stringred},
+  breaklines=true,
+  showstringspaces=false,
+  columns=flexible,
+  frame=single,
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  captionpos=t
+}
+
+% 页面边距设置
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+% 行距设置
+%\setstretch{1.0}
+% 行距设置：设置固定行距为 20 磅
+\setlength{\baselineskip}{20pt}
+\setcounter{page}{0}
+% 英文论文字体设置
+% \renewcommand{\rmdefault}{ptm} % 设置为 Times New Roman
+
+% 中文论文标题格式设置
+\titleformat{\section}{\bfseries\zihao{-3}}{\thesection}{1em}{}  % 小四号字加粗
+\titleformat{\subsection}{\bfseries\zihao{4}}{\thesubsection}{1em}{}  % 小四号字加粗
+% 英文论文标题格式设置
+% 14号字加粗
+%\titleformat{\section}{\bfseries\fontsize{14pt}\selectfont}{\thesection}{1em}{}
+% 14号字加粗
+%\titleformat{\subsection}{\bfseries\fontsize{14pt}\selectfont}{\thesubsection}{1em}{}  
+
+% 中文论文字号设置
+\newcommand{\mytitlefont}{\fontsize{16pt}\selectfont\bfseries}  % 题目：三号字加粗
+\newcommand{\mysectionfont}{\fontsize{14pt}\selectfont\bfseries}  % 标题行：小四号字加粗
+\newcommand{\mytextfont}{\fontsize{12pt}\selectfont}  % 正文：小四号字
+% 英文论文字号设置
+%\newcommand{\mytitlefont}{\fontsize{18pt}\selectfont\bfseries}  % 题目：18号字加粗
+%\newcommand{\mysectionfont}{\fontsize{14pt}\selectfont\bfseries}  % 标题行：14号字加粗
+%\newcommand{\mytextfont}{\fontsize{12pt}\selectfont}  % 正文：12号字
+
+% 首行缩进
+\setlength{\parindent}{2em}
+\setcounter{tocdepth}{2}  % 目录仅包含 section 和 subsection
+
+
+
+
+% 文档开始
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+    \vspace*{4em}
+    % 校徽（注意替换路径和文件名）
+    \includegraphics[width=10cm]{picture/SCUT.png} \\[4em]
+
+    {\fontsize{42pt}{24pt} \selectfont \heiti 实\ 验\ 报\ 告} \\[12em]
+
+    \renewcommand{\arraystretch}{2.3}
+\begin{tabular}{@{}rl@{}}
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti 课程名称： & \fontsize{14.6pt}{15.2pt}\selectfont\songti 《计算机组成与体系结构实验》 \\
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti 学生姓名： & \fontsize{14.6pt}{15.2pt}\selectfont\songti 顾昊瑜 \\
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti 学号：     & \fontsize{14.6pt}{15.2pt}\selectfont\songti 202364820071 \\
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti 专业班级： & \fontsize{14.6pt}{15.2pt}\selectfont\songti 人工智能二班 \\
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti 开课学期： & \fontsize{14.6pt}{15.2pt}\selectfont\songti 2024--2025 学年度第二学期 \\
+\end{tabular}
+    \vfill
+    {\songti \large 未来技术学院} \\[0.5em]
+    {\songti \large 2025 年 06 月}
+\end{center}
+
+\newpage
+
+%—— 手动目录：16 pt 黑体（无 \newcommand） ——
+% 请在导言区加载 \usepackage{hyperref}
+
+\begin{center}
+    {\heiti\LARGE 目录}
+    \vspace{1cm}
+
+\end{center}
+
+{\heiti\fontsize{16}{25}\selectfont
+\noindent\hyperref[exp1]{实验一\quad 进位加法器}%
+\leaders\hbox{.\kern0.15em}\hfill%
+\hyperref[exp1]{\pageref{exp1}}\par\medskip
+
+\noindent\hyperref[exp2]{实验二\quad 运算器实验}%
+\leaders\hbox{.\kern0.15em}\hfill%
+\hyperref[exp2]{\pageref{exp2}}\par\medskip
+
+\noindent\hyperref[exp3]{实验三\quad 存储器实验}%
+\leaders\hbox{.\kern0.15em}\hfill%
+\hyperref[exp3]{\pageref{exp3}}\par\medskip
+
+\noindent\hyperref[exp4]{实验四\quad 微程序控制器实验}%
+\leaders\hbox{.\kern0.15em}\hfill%
+\hyperref[exp4]{\pageref{exp4}}\par
+}
+
+% 在对应实验页或章节开头插入：
+% \label{exp1}  \label{exp2}  \label{exp3}  \label{exp4}
+
+
+\newpage
+
+% \tableofcontents
+% \newpage
+
+
+
+\pagestyle{fancy}
+
+% 清除默认样式
+\fancyhf{}
+
+% 设置页眉
+\fancyhead[C]{\fontsize{10.5pt}{11.5pt}\selectfont 计算机组成与体系结构实验}
+\fancyhead[R]{%
+  \includegraphics[height=0.65cm]{未院.png}
+  \includegraphics[height=0.65cm]{软件学院.jpg}
+}
+\fancyhead[L]{\fontsize{10.5pt}{11.5pt}\selectfont 顾昊瑜\quad 202364820071}
+
+% 设置页脚（居中页码）
+\fancyfoot[C]{\thepage}
+
+
+\begin{center}
+    {\heiti\LARGE 实验一\ \ 进位加法器}
+    \vspace{1cm}
+
+    \begin{tabular}{>{\heiti}r l @{\hspace{2cm}} >{\heiti}r l}
+        地点： & B1c-402 & 评分： &   \\
+        日期： & 2025.6.3 & 实验教师： & 王国华
+    \end{tabular}
+\end{center}
+
+
+% 摘要部分
+% 摘要部分
+
+
+   \label{exp1}
+\section{实验目的}
+
+\begin{enumerate}
+    \item 了解半加器和全加器的电路结构。
+    \item 掌握串行进位加法器和并行进位加法器的原理及设计方法。
+    \item 熟悉使用逻辑门（如与门、或门、异或门）实现加法器电路。
+    \item 学会使用 Proteus 软件进行电路设计、仿真与验证。
+    \item 培养分析和优化数字电路设计的能力，包括延时、面积和功耗等指标。
+    \item 提高绘制电路原理图和波形分析的能力，掌握硬件调试的基本方法。
+\end{enumerate}
+
+% 正文部分
+
+\section{实验内容}
+
+本实验旨在设计并实现拥有共同输入端的 4 位带符号位串行加法器和并行加法器，并对两者的运算结果进行比较与分析。具体内容包括：
+
+\begin{enumerate}
+    \item 设计 4 位带符号位串行加法器：
+    \begin{itemize}
+        \item 绘制电路原理图，包括半加器、全加器的串联连接。
+        \item 设计输入与控制信号，包括进位输入、符号位处理。
+        \item 在 Proteus 中搭建电路，完成仿真，记录各位加法的中间进位及最终结果。
+    \end{itemize}
+    
+    \item 设计 4 位带符号位并行加法器：
+    \begin{itemize}
+        \item 绘制电路原理图，使用多组全加器构成并行进位结构。
+        \item 设置输入端、进位链及符号位扩展，确保加法器支持符号运算。
+        \item 在 Proteus 中搭建电路，完成仿真，记录输出和溢出情况。
+    \end{itemize}
+    
+    \item 比较分析两者的性能与结果：
+    \begin{itemize}
+        \item 比较串行加法器和并行加法器的运算正确性和输出一致性。
+        \item 比较两者在仿真中的运算速度、延时、硬件复杂度。
+        \item 分析两者在实际数字系统设计中的适用场景及优缺点。
+    \end{itemize}
+    
+    \item 形成实验报告：
+    \begin{itemize}
+        \item 总结设计过程、仿真结果与分析结论。
+        \item 结合 Proteus 仿真波形截图，说明各电路的工作特点。
+    \end{itemize}
+\end{enumerate}
+
+\section{实验器件}
+
+\begin{enumerate}
+    \item 2/3/4 输入与门（74LS08 / 74LS11 / 74LS21）、非门（74LS04）、或门（74LS32）、异或门（74LS86）等逻辑门。
+    \item 三态门（74LS244）、LED 指示灯及数码显示管。
+    \item 单刀双掷开关（SW\_SPDT）、拨码开关（DIPSWC\_8）。
+\end{enumerate}
+
+
+\section{实验原理}
+
+加法器是最常见的运算逻辑电路，用来执行二进制的加减法运算（减法可以通过补码相加实现）。根据功能的不同，加法器可以分为半加器和全加器（FA）。
+
+半加器不考虑低位的进位，只处理两个二进制数相加的和与向高位的进位。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{01.png}
+     \caption{一位半加器电路图}
+    \label{fig:half-adder}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{一位半加器的真值表}
+    \label{tab:half-adder}
+    \renewcommand{\arraystretch}{1.5}
+    \setlength{\arrayrulewidth}{0.75pt}
+    \arrayrulecolor[HTML]{42A5F5}
+    \begin{tabular}{>{\centering\arraybackslash}p{2cm} >{\centering\arraybackslash}p{2cm} >{\centering\arraybackslash}p{2cm} >{\centering\arraybackslash}p{2cm}}
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{A} & \textbf{B} & \textbf{S} & \textbf{C} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        0 & 0 & 0 & 0 \\
+        \rowcolor[HTML]{FFFFFF}
+        0 & 1 & 1 & 0 \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 0 & 1 & 0 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 1 & 0 & 1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+半加器的逻辑公式为：
+\[
+S_i = A_i \oplus B_i, \quad C_{i+1} = A_i \cdot B_i
+\]
+
+全加器在半加器的基础上增加了低位进位输入的处理。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{02.png}
+    \caption{一位全加器电路图}
+    \label{fig:full-adder}
+\end{figure}
+
+ v
+
+全加器的逻辑公式为：
+\[
+S_i = A_i \oplus B_i \oplus C_i, \quad C_{i+1} = A_i \cdot B_i + (A_i \oplus B_i) \cdot C_i
+\]
+
+本实验所设计的加法器电路如图所示，包括两个四位加法器（串行进位加法器和并行进位加法器）、输入单元（拨码开关）以及输出单元（数码显示管）。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{03.png}
+    \caption{进位加法器电路图}
+    \label{fig:adder-circuit}
+\end{figure}
+
+输入单元采用拨码开关，通过开关 \texttt{SW\_BUS} 控制拨码开关向总线输入数据。数据总线 \texttt{BUS[0..7]} 为两个加法器同时提供输入，其中 \texttt{BUS[0..3]} 和 \texttt{BUS[4..7]} 分别对应两个被加数或操作数。这种设计便于在相同输入条件下，对比串行进位加法器与并行进位加法器的运算结果。
+
+输出单元由一对数码显示管构成：绿色数码管显示并行进位加法器的输出结果，红色数码管显示串行进位加法器的输出结果。通过这种硬件并列展示，实验者可以直观观察和比较两种加法器在功能实现、运算速度和进位处理上的差异。
+
+
+本实验所使用的串行进位加法器，又称为行波进位加法器，其原理图如图所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{04.png}
+    \caption{串行进位加法器原理图}
+    \label{fig:serial-adder-schematic}
+\end{figure}
+
+该加法器由若干位全加器（FA）串行相连组成，其中低位 FA 的进位输出直接与相邻高位 FA 的进位输入相连，位间进位信号从低位逐位向高位串行传递。
+
+在图中，$A_{n+1}$ 和 $B_{n+1}$ 表示符号位，溢出判据为：
+\[
+OF = C_n \oplus C_{n-1}
+\]
+
+全加器（FA）的运算形式由方式控制位 $M$ 决定：
+- 当 $M = 0$ 时，FA 作为补码加法器，计算公式为：
+\[
+B_i' = M \oplus B_i = B_i, \quad C_0 = 0
+\]
+\textbf{此时执行：}
+\[
+[F]_{\text{补}} = [A]_{\text{补}} + [B]_{\text{补}} = [A + B]_{\text{补}}
+\]
+
+- 当 $M = 1$ 时，FA 作为补码减法器，计算公式为：
+\[
+B_i' = M \oplus B_i = \overline{B_i}, \quad C_0 = 1
+\]
+\textbf{此时执行：}
+\[
+[F]_{\text{补}} = [A]_{\text{补}} + [-B]_{\text{补}} = [A - B]_{\text{补}}
+\]
+
+图 \ref{fig:serial-adder-4bit} 左侧所示为四位串行加法器，由右侧的一位全加器串行构成，最高位为符号位，数字有效位为三位。$M$ 端控制器件执行加法（$M=0$）或减法（$M=1$）。因为任意两数之差的补码等于被减数的补码与减数相反数的补码之和，$M$ 端的工作原理基于“$[Y]_{\text{补}} \rightarrow [-Y]_{\text{补}}$”的求补运算原则，即取反再加 $1$。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{05.png}
+    \caption{四位串行加法器及界面电路图}
+    \label{fig:serial-adder-4bit}
+\end{figure}
+
+例如，图中执行的运算为：
+\[
+1010 + 0101 = 1111
+\]
+
+该设计不仅支持加法和减法运算，还能通过开关控制实现符号扩展、溢出检测等操作，为多位补码运算提供了灵活的实现方式。
+
+
+本实验所使用的并行加法器，又称为超前进位加法器，如图所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{06.png}
+    \caption{超前进位加法器电路图}
+    \label{fig:cla-circuit}
+\end{figure}
+
+超前进位加法器由若干位全加器（FA）组成，但与串行加法器不同的是，每一个 FA 所需的低位进位都不依赖其他 FA 的进位输出，而是通过最低进位 $C_0$ 以及各个位的加数、被加数直接并行计算得出，因此被称为“并行”加法器。
+
+其推导公式如下：
+\[
+C_{i+1} = A_i \cdot B_i + (A_i \oplus B_i) \cdot C_i
+\]
+设：
+\[
+Y_n = A_n \cdot B_n, \quad X_n = A_n \oplus B_n
+\]
+则：
+\[
+C_{n+1} = Y_n + X_n \cdot C_n
+\]
+
+逐步展开各位进位公式：
+\[
+C_1 = Y_0 + X_0 \cdot C_0
+\]
+\[
+C_2 = Y_1 + X_1 \cdot C_1 = Y_1 + X_1 \cdot Y_0 + X_1 \cdot X_0 \cdot C_0
+\]
+\[
+C_3 = Y_2 + X_2 \cdot C_2 = Y_2 + X_2 \cdot Y_1 + X_2 \cdot X_1 \cdot Y_0 + X_2 \cdot X_1 \cdot X_0 \cdot C_0
+\]
+\[
+C_4 = Y_3 + X_3 \cdot C_3 = Y_3 + X_3 \cdot Y_2 + X_3 \cdot X_2 \cdot Y_1 + X_3 \cdot X_2 \cdot X_1 \cdot Y_0 + X_3 \cdot X_2 \cdot X_1 \cdot X_0 \cdot C_0
+\]
+
+由图 \ref{fig:cla-circuit} 可见，每个 FA 所需的低位进位仅依赖 $A_n$、$B_n$ 和 $C_0$，与相邻 FA 的进位无关。从右到左，随着位数增加，进位 $C_n$ 的生成电路逐渐复杂。
+
+在当前界面状态下，所有输入开关均处于关闭状态，因此：
+\[
+A_i = 0, \quad B_i = 0, \quad C_0 = 0 \quad (\text{对于所有 } i)
+\]
+根据推导公式：
+\[
+Y_n = A_n \cdot B_n = 0, \quad X_n = A_n \oplus B_n = 0
+\]
+逐步计算进位：
+\[
+C_1 = 0 + 0 \cdot 0 = 0
+\]
+\[
+C_2 = 0 + 0 \cdot 0 = 0
+\]
+\[
+C_3 = 0 + 0 \cdot 0 = 0
+\]
+\[
+C_4 = 0 + 0 \cdot 0 = 0
+\]
+
+因此当前电路中所有进位输出、运算结果均为零，各段 LED 显示为 \texttt{0}，溢出指示灯（OF）保持熄灭状态。
+
+在设计上，该超前进位加法器的优势在于可以同时计算所有进位，无需等待前一位产生进位信号，因此运算速度显著高于串行进位加法器。实验中执行的示例运算为：
+\[
+1010 - 0101 = 1010 + 1011 = 0101
+\]
+由于进位导致符号位改变，溢出检测电路识别到溢出条件，OF 指示灯点亮。
+
+\section{实验步骤}
+
+\begin{enumerate}
+    \item 根据图 \ref{fig:half-adder} 和图 \ref{fig:full-adder} 制作半加器和全加器电路，并验证输入输出与真值表是否一致。
+    
+    \item 启动仿真，设置 BUS[7..4] = 0101，BUS[3..0] = 0010，M = 0，记录并比较串行与并行加法器的运算结果，观察是否发生溢出。  
+    如果将 BUS[3..0] 改为 0011，结果如何？
+    
+    \item 启动仿真，设置 BUS[7..4] = 0101，BUS[3..0] = 0011，M = 1，记录并比较串行与并行加法器的运算结果，观察是否发生溢出。  
+    如果输入改为 BUS[7..4] = 0011，BUS[3..0] = 0101，且 M = 1 不变，结果如何？
+    
+    \item 启动仿真，设置 BUS[7..4] = 1101，BUS[3..0] = 0011，M = 0，记录并比较串行与并行加法器的运算结果，观察是否发生溢出。  
+    如果改为 M = 1，结果如何？
+\end{enumerate}
+
+\section{实验结果}
+
+\subsection{第一次仿真观察结果}
+
+我制作了半加器和全加器电路，并验证输入输出与真值表是否一致，最终得到了如下表的实验结果。
+
+\begin{table}[H]
+    \centering
+    \caption{输入输出表}
+    \label{tab:input-output}
+    \renewcommand{\arraystretch}{1.5}
+    \setlength{\arrayrulewidth}{0.75pt}
+    \arrayrulecolor[HTML]{42A5F5}
+    \begin{tabular}{>{\centering\arraybackslash}p{2cm} >{\centering\arraybackslash}p{2cm} >{\centering\arraybackslash}p{2cm} >{\centering\arraybackslash}p{2cm}}
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{A} & \textbf{B} & \textbf{S} & \textbf{C} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        0 & 0 & 0 & 0 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 0 & 1 & 0 \\
+        \rowcolor[HTML]{E3F2FD}
+        0 & 1 & 1 & 0 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 1 & 0 & 1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{第一次仿真观察结果}
+\begin{enumerate}
+    \item \textbf{输入条件：} BUS[7..4] = 0101，BUS[3..0] = 0010，M = 0
+
+    \textbf{分析计算过程：}  
+    \begin{itemize}
+        \item BUS[7..4] 表示第一个 4 位数 $A = 0101_2 = 5_{10}$。
+        \item BUS[3..0] 表示第二个 4 位数 $B = 0010_2 = 2_{10}$。
+        \item M = 0 表示为无符号加法运算。
+        \item 计算 $A + B = 5 + 2 = 7_{10} = 0111_2$。
+        \item 结果 7 在 4 位范围内，无需进位扩展，无溢出。
+    \end{itemize}
+
+    \textbf{仿真结果：}  
+    串行与并行加法器输出结果均为 $0111_2$，即 $7_{10}$，无溢出。
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\linewidth]{07.png}
+        \caption{第一次仿真结果(0101+0010)}
+        \label{fig:sim2}
+    \end{figure}
+
+    \item \textbf{输入条件：} BUS[7..4] = 0101，BUS[3..0] = 0011，M = 0
+
+    \textbf{分析计算过程：}  
+    \begin{itemize}
+        \item BUS[7..4] 表示第一个 4 位数 $A = 0101_2 = 5_{10}$。
+        \item BUS[3..0] 表示第二个 4 位数 $B = 0011_2 = 3_{10}$。
+        \item M = 0 表示为无符号加法运算。
+        \item 计算 $A + B = 5 + 3 = 8_{10} = 1000_2$。
+        \item 结果为 $1000_2$，在 4 位范围内是可表示的，但要检查最高位是否引起进位。
+        \item 因 $5 + 3 = 8$，无超出 4 位范围（最大值 15），因此此处无溢出（除非符号位运算时另判）。
+    \end{itemize}
+
+    \textbf{仿真结果：}  
+    串行与并行加法器输出结果均为 $1000_2$，即 $8_{10}$，无溢出（注：如果按补码运算则需单独检查符号位变化）。
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.8 \linewidth]{13.png}
+        \caption{第一次仿真结果(0101+0011)}
+        \label{fig:enter-label}
+    \end{figure}
+
+    
+\end{enumerate}
+\subsection{第二次实验结果}
+
+\begin{enumerate}
+    \item BUS[7..4] = 0101，BUS[3..0] = 0011，M = 1：  
+
+    \textbf{分析计算过程：}
+    \begin{itemize}
+        \item 两个数均为补码形式。$0101_2 = +5_{10}$，$0011_2 = +3_{10}$。
+        \item $M = 1$ 表示执行减法，即 $A - B = 5 - 3 = 2_{10}$。
+        \item $2_{10}$ 在 4 位补码中表示为 $0010_2$。
+        \item 最高位（符号位）未变化，未引起溢出。
+    \end{itemize}
+
+    \textbf{仿真结果：}
+    串行与并行加法器输出结果均为 $0010_2$，即 $2_{10}$，无溢出。
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\linewidth]{09.png}
+        \caption{第二次仿真结果截图（0101 - 0011）}
+        \label{fig:sim2-1}
+    \end{figure}
+
+    \item BUS[7..4] = 0011，BUS[3..0] = 0101，M = 1：  
+
+    \textbf{分析计算过程：}
+    \begin{itemize}
+        \item $0011_2 = +3_{10}$，$0101_2 = +5_{10}$。
+        \item 执行减法：$A - B = 3 - 5 = -2_{10}$。
+        \item 在 4 位补码中，$-2_{10}$ 表示为 $1110_2$。
+        \item 注意：由于 $A$ 为正，$B$ 为正，但结果为负，符号位变化，需要检查溢出条件。
+        \item 在补码减法中，溢出条件是正数减正数得到负数，或负数减负数得到正数。此处为正减正得负，发生溢出。
+    \end{itemize}
+
+    \textbf{仿真结果：}
+    串行与并行加法器输出结果均为 $1110_2$，即 $E_{16}$（16 进制表示），检测到溢出。
+
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{10.png}
+    \caption{第二次仿真结果截图（0011 - 0101，溢出）}
+    \label{fig:sim2-2}
+\end{figure}
+\subsection{第四次仿真观察结果}
+
+\begin{enumerate}
+    \item BUS[7..4] = 1101，BUS[3..0] = 0011，M = 0：  
+
+    \textbf{分析计算过程：}
+    \begin{itemize}
+        \item $1101_2$ 表示 $-3_{10}$（4 位补码）。
+        \item $0011_2$ 表示 $+3_{10}$。
+        \item $M = 0$ 表示无符号加法：$A + B = 13 + 3 = 16_{10}$。
+        \item 但由于是 4 位运算，最大无符号值为 $15_{10}$，结果超出范围，低 4 位为 $0000_2$。
+        \item 此处产生进位，视作溢出。
+    \end{itemize}
+
+    \textbf{仿真结果：}
+    串行与并行加法器输出结果均为 $0000_2$，即 $0_{10}$，检测到溢出。
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\linewidth]{11.png}
+        \caption{第四次仿真结果截图（1101 + 0011）}
+        \label{fig:sim4-1}
+    \end{figure}
+
+    \item BUS[7..4] = 1101，BUS[3..0] = 0011，M = 1：  
+
+    \textbf{分析计算过程：}
+    \begin{itemize}
+        \item $1101_2 = -3_{10}$，$0011_2 = +3_{10}$。
+        \item $M = 1$ 表示补码减法：$A - B = -3 - 3 = -6_{10}$。
+        \item 在 4 位补码中，$-6_{10}$ 表示为 $1010_2$，即 $A_{16}$。
+        \item 检查溢出：负数减正数，结果为负，符号未反转，无溢出。
+    \end{itemize}
+
+    \textbf{仿真结果：}
+    串行与并行加法器输出结果均为 $1010_2$，即 $A_{16}$（16 进制），无溢出。
+
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{12.png}
+    \caption{第四次仿真结果截图（1101 - 0011）}
+    \label{fig:sim4-2}
+\end{figure}
+\section{思考题}
+
+\begin{enumerate}
+    \item \textbf{问题：}请问本实验的运算器是补码运算器、原码运算器还是无符号数运算器？与串行进位加法器相比，并行进位加法器的优势是什么？所谓“并行”体现在？
+
+    \paragraph{问题1：运算器类型}
+本实验所用的加法器属于 \textbf{补码运算器}。  
+在补码表示下，减法可通过对被减数取反加一再与被加数相加来实现：  
+\[
+A - B = A + (\overline{B} + 1)
+\]  
+这正是补码运算的本质，而不是原码或无符号数运算。若使用原码（Sign-Magnitude）或无符号数表示，则需要单独处理符号位或无法直接做减法，设计复杂度更高。因此，本实验选用补码运算器，以便在同一个硬件结构上既能完成加法，也能通过“取反加一”实现减法。
+
+\paragraph{问题2：并行进位加法器的优势}
+与串行进位加法器相比，并行进位加法器（超前进位加法器）的主要优势有：  
+\begin{itemize}
+    \item \textbf{运算速度更快}：串行进位加法器需要逐位等待进位传递，延迟与位宽成线性关系；并行进位加法器通过组合逻辑并行计算进位，延迟大幅减少。
+    \item \textbf{更低的进位延迟}：通过提前生成 $G_i = A_i \,\&\, B_i$ 和 $P_i = A_i \oplus B_i$，快速推导各位进位，而不是逐级传递。
+    \item \textbf{更好的时序性能}：分层设计使大位宽加法器在多级超前逻辑中计算，整体延迟远小于串行结构。
+\end{itemize}
+
+\paragraph{问题3：“并行”体现在哪里}
+并行体现在：  
+\begin{itemize}
+    \item 并行计算生成与传递信号：每个位独立计算 $G_i$ 和 $P_i$。
+    \item 并行合成各级进位：多位组并行生成组产生信号和组传递信号。
+    \item 并行输出最终进位：通过组合逻辑网络，所有位的进位信号同时得出，无需逐级等待。
+\end{itemize}
+
+并行进位加法器的并行性主要在于：通过组合逻辑网络跨层计算进位信号，一次性得到最终结果，而不是像串行加法器那样必须等前一位算完才能算下一位。这大大提升了运算速度和效率。
+
+
+    \item \textbf{问题：}本实验中，运算器可以表示的数值范围是多少？请把运算器电路分别修改为四位无符号数运算器和五位补码运算器（一位符号位），并分别写出各自新的数值范围。
+
+    \textbf{回答：}  
+    本实验使用的是四位补码运算器，其中最高位为符号位，因此数值范围为：
+    \[
+    [-2^{n-1}, 2^{n-1} - 1] = [-8, 7]
+    \]
+
+    如果将运算器修改为四位无符号数运算器，四位全部作为数值位，不设符号位，则数值范围为：
+    \[
+    [0, 2^n - 1] = [0, 15]
+    \]
+
+    如果将运算器修改为五位补码运算器，其中最高位为符号位，则数值范围为：
+    \[
+    [-2^{n-1}, 2^{n-1} - 1] = [-16, 15]
+    \]
+
+    因此，根据位宽和符号位设置的不同，运算器的可表示数值范围会发生显著变化，需要在电路设计中根据需求合理分配位宽与符号位。
+    \\
+    \textbf{回答：} \\
+    \paragraph{（1）原运算器的表示范围}  
+本实验采用的是四位补码运算器，其表示范围为：  
+\[
+-2^{3} \;\text{至}\; 2^{3}-1 \quad\Longrightarrow\quad [-8,\;7].
+\]
+
+\paragraph{（2）修改为四位无符号数运算器}  
+\begin{itemize}
+    \item 去掉符号位，直接将四位二进制当作无符号数处理。
+    \item 可表示范围为 
+    \[
+    0 \;\text{至}\; 2^{4}-1 \quad\Longrightarrow\quad [0,\;15].
+    \]
+\end{itemize}
+
+\paragraph{（3）修改为五位补码运算器（一位符号位）}  
+\begin{itemize}
+    \item 在原四位数据位基础上，新增一位作为符号位，总宽度变为 5 位。
+    \item 可表示范围为
+    \[
+    -2^{4} \;\text{至}\; 2^{4}-1 \quad\Longrightarrow\quad [-16,\;15].
+    \]
+\end{itemize}
+\end{enumerate}
+
+\section{实验收获}
+
+通过本次进位加法器实验，我对数字电路中半加器、全加器的结构、功能及其在多位加法运算中的具体应用有了更为系统和深入的理解。特别是通过亲手设计、搭建和仿真串行进位加法器与并行进位加法器，我不仅体会到了它们的基本工作机制，也认识到在实际工程中二者在速度、复杂度与应用场景上的显著差异：串行进位加法器由于进位信号逐位传递，整体运算速度较慢，容易受到进位链延迟的限制；而并行进位加法器（超前进位加法器）则通过提前预测和并行计算进位，大大提高了运算效率，尤其在多位、大规模计算中表现出明显优势。
+
+在使用 Proteus 软件进行电路绘制和仿真时，我进一步锻炼了动手实践能力，熟悉了元件选择、引脚连接、信号输入与输出监测的操作流程。同时，通过在不同输入条件下观察仿真波形、分析输出结果，我加深了对溢出判断、符号位变化、补码运算规则、硬件逻辑优化等实际问题的感性认识，学会了结合理论知识进行问题分析和结果验证。
+
+此外，本次实验还让我认识到设计思维与优化思路在硬件电路中的重要性。例如，在设计初期需要平衡硬件规模与计算速度，在仿真调试中要注意信号稳定性与电路正确性，在分析优化中要从电路级别到系统级别全面考虑性能提升。这些体会不仅巩固了课堂所学，也激发了我对更复杂运算单元（如 ALU、乘法器、除法器等）设计的兴趣与期待。
+
+本实验是一次极具收获的学习与实践过程，不仅帮助我在理论和实践两方面取得了长足进步，也为我后续深入学习数字系统设计、计算机组成原理等课程奠定了坚实的基础。
+
+
+
+
+
+
+\newpage
+
+\begin{center}
+    {\heiti\LARGE 实验二\ \ 运算器实验}
+    \label{exp2}
+    \vspace{1cm}
+
+    \begin{tabular}{>{\heiti}r l @{\hspace{2cm}} >{\heiti}r l}
+        地点： & B1c-402 & 评分： &   \\
+        日期： & 2025.6.3 & 实验教师： & 王国华
+    \end{tabular}
+\end{center}
+
+
+
+
+\setcounter{section}{0}
+
+\section{实验目的}
+
+本次实验旨在通过对典型算术逻辑运算器（如74LS181）的结构与功能的深入了解，掌握计算机运算器的基本工作原理和运算逻辑，进一步加深对计算机组成与体系结构中“运算器”模块的认识。具体目标如下：
+
+\begin{enumerate}
+    \item 了解74LS181型算术逻辑单元（ALU）的引脚定义、功能表和内部结构，掌握其支持的基本算术和逻辑运算操作（如加法、减法、与、或、异或、比较等）。
+    
+    \item 学会如何通过控制输入信号（如运算选择信号S3--S0和进位输入C\textsubscript{n}）来实现不同的算术逻辑操作，理解这些信号在组合逻辑控制中的作用。
+    
+    \item 理解算术逻辑运算器在中央处理单元（CPU）中的作用，掌握其在执行指令过程中的地位及其与寄存器、控制器之间的交互关系。
+    
+    \item 掌握基本算术与逻辑运算的实验设计方法，能够通过对输入信号和运算器状态的分析，判断运算结果的正确性以及是否发生进位、溢出等情况。
+    
+    \item 提高运用逻辑器件进行硬件搭建与调试的实践能力，为后续深入理解处理器内部结构和功能部件的设计奠定基础。
+\end{enumerate}
+
+
+\section{实验内容}
+
+运用算术逻辑运算器 74LS181 进行有符号数/无符号数的算术运算和逻辑运算。
+
+
+\section{实验器件}
+
+本实验中所用器件如下：
+
+\begin{enumerate}
+    \item \textbf{74LS181：} 算术逻辑运算器（Arithmetic Logic Unit, ALU）。
+    \item \textbf{74LS244、74LS273、74LS373：} 三态门及寄存器，用于数据存储与总线控制。
+    \item \textbf{RESPACK-8：} 排阻模块，用于信号上拉/下拉处理。
+    \item \textbf{DIPSWC\_8：} 八位拨码开关，用于输入操作数与控制信号。
+    \item \textbf{7SEG-BCD、7SEG-BCD-GRN：} 用于显示一位十进制数字的数码管模块。
+    \item \textbf{4078：} 八输入端或门，用于多信号逻辑判断。
+    \item \textbf{74LS04：} 六路反相器（非门），用于信号逻辑取反。
+    \item \textbf{BUS：} 数据总线模块，用于实现多器件之间的数据传输。
+    \item \textbf{SW-SPDT：} 单刀双掷开关，用于控制电路的通断。
+    \item \textbf{LED-GREEN、LED-RED、LED-YELLOW：} 指示灯，用于显示标志位（如零标志ZF、进位标志CF、符号标志SF）的状态。
+\end{enumerate}
+
+\section{实验原理}
+
+本实验通过构建基于 74LS181 的算术逻辑运算器（Arithmetic Logic Unit, ALU）电路，理解其内部结构与运行机制，并掌握多种基本运算的实现方法。实验中主要使用两个 74LS181 芯片串联组成 8 位 ALU，实现对 8 位无符号数或补码的加、减、逻辑与、或、异或等操作。
+
+\subsection{运算器结构与信号流程}
+
+ALU 的输入部分由拨码开关提供数据，输出部分通过数码显示管（7SEG-BCD、7SEG-BCD-GRN）显示结果。系统中使用两个 74LS181 芯片分别构建低四位（ALU\_L4B）与高四位（ALU\_H4B）的运算单元。其低位芯片的进位输出端（CN+4）直接连接到高位芯片的进位输入端（CN），从而完成串行进位操作，确保 8 位数据之间的进位联动。
+
+此外，ALU 的进位输入端（CN）连接至外部控制开关（ALU\_CN），高位芯片的进位输出经过反相器（74LS04）后通过三态门控制连至进位标志灯 CF，用于表示最高位是否发生进位（溢出）。
+
+\subsection{运算结果与标志位}
+
+ALU 支持三种状态标志位输出：
+
+\begin{itemize}
+    \item \textbf{CF}（Carry Flag）：表示最高位运算时是否产生进位，CF=1 表示发生进位（溢出）。
+    \item \textbf{ZF}（Zero Flag）：当运算结果为全 0 时，ZF=1。
+    \item \textbf{SF}（Sign Flag）：表示运算结果的符号位，当结果为负数时 SF=1（补码最高位为 1）。
+\end{itemize}
+
+上述标志通过不同颜色的 LED（绿色、红色、黄色）进行指示，便于观察运算状态。
+
+\subsection{控制信号与功能选择}
+
+ALU 的功能由控制信号 S3--S0、M 和 CN 决定。其中：
+
+\begin{itemize}
+    \item S3--S0：用于选择具体运算功能；
+    \item M：为运算模式选择位，M=0 时为算术运算，M=1 时为逻辑运算；
+    \item CN：进位输入控制位，CN=0 表示带进位运算，CN=1 表示无进位运算。
+\end{itemize}
+
+下表为 74LS181 的逻辑功能选择表：
+
+\begin{table}[H]
+    \centering
+    \caption{74LS181 逻辑功能表}
+    \label{tab:74LS181-styled}
+    \renewcommand{\arraystretch}{1.5}
+    \setlength{\arrayrulewidth}{0.75pt}
+    \begin{tabular}{%
+        >{\centering\arraybackslash}p{0.6cm}
+        >{\centering\arraybackslash}p{0.6cm}
+        >{\centering\arraybackslash}p{0.6cm}
+        >{\centering\arraybackslash}p{0.6cm}
+        >{\centering\arraybackslash}p{3.8cm}
+        >{\centering\arraybackslash}p{3.8cm}
+        >{\centering\arraybackslash}p{2.8cm}
+    }
+        \toprule % 第一条线保留默认粗线
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{S3} & \textbf{S2} & \textbf{S1} & \textbf{S0}
+        & \makecell[c]{\textbf{M=0（算术）}\\CN=1 无进位}
+        & \makecell[c]{\textbf{M=0（算术）}\\CN=0 有进位}
+        & \textbf{M=1（逻辑）} \\
+        \midrule % 第二条线保留默认粗线
+        \arrayrulecolor[HTML]{42A5F5} % 从这一行起使用蓝色细线
+        \rowcolor[HTML]{E3F2FD}
+        0 & 0 & 0 & 0 & $F = A$ & $F = A + 1$ & $F = \overline{A}$ \\
+        \rowcolor[HTML]{FFFFFF}
+        0 & 0 & 0 & 1 & $F = A + B$ & $F = (\,A + B\,) + 1$ & $F = \overline{A + B}$ \\
+        \rowcolor[HTML]{E3F2FD}
+        0 & 0 & 1 & 0 & $F = A + \overline{B}$ & $F = (\,A + \overline{B}\,) + 1$ & $F = A\,B$ \\
+        \rowcolor[HTML]{FFFFFF}
+        0 & 0 & 1 & 1 & $F = 0 - 1$ & $F = 0$ & $F = 0$ \\
+        \rowcolor[HTML]{E3F2FD}
+        0 & 1 & 0 & 0 & $F = A + \overline{A}\,B$ & $F = (\,A + \overline{A}\,B\,) + 1$ & $F = \overline{A}\,B$ \\
+        \rowcolor[HTML]{FFFFFF}
+        0 & 1 & 0 & 1 & $F = (\,A + B\,) + \overline{A}\,\overline{B}$ & $F = (\,A + B\,) + \overline{A}\,\overline{B} + 1$ & $F = \overline{B}$ \\
+        \rowcolor[HTML]{E3F2FD}
+        0 & 1 & 1 & 0 & $F = A - B - 1$ & $F = A - B$ & $F = A \oplus B$ \\
+        \rowcolor[HTML]{FFFFFF}
+        0 & 1 & 1 & 1 & $F = \overline{A}\,B - 1$ & $F = \overline{A}\,B$ & $F = \overline{A\,B}$ \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 0 & 0 & 0 & $F = A + A\,B$ & $F = A + A\,B + 1$ & $F = A + B$ \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 0 & 0 & 1 & $F = A + B$ & $F = A + B + 1$ & $F = A \oplus B$ \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 0 & 1 & 0 & $F = (\,A + \overline{B}\,) + A\,B$ & $F = (\,A + \overline{B}\,) + A\,B + 1$ & $F = B$ \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 0 & 1 & 1 & $F = A\,B - 1$ & $F = A\,B$ & $F = A\,B$ \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 1 & 0 & 0 & $F = A + A$ & $F = A + A + 1$ & $F = 1$ \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 1 & 0 & 1 & $F = (\,A + B\,) + A$ & $F = (\,A + B\,) + A + 1$ & $F = A + \overline{B}$ \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 1 & 1 & 0 & $F = (\,A + \overline{B}\,) + A$ & $F = (\,A + \overline{B}\,) + A + 1$ & $F = A + B$ \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 1 & 1 & 1 & $F = A - 1$ & $F = A$ & $F = A$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{数据锁存与三态控制}
+
+ALU 的两个输入操作数由两个数据锁存器（74LS273）DRA 与 DRB 提供。这两个寄存器的输入分别连接至数据总线（BUS），在其时钟信号（DRA\_CLK 和 DRB\_CLK）出现上升沿跳变时，当前总线上的数据被锁存进入寄存器。74LS181 将 DRA 和 DRB 的内容作为 A、B 参与运算。
+
+为了保证 ALU 与总线之间的独立性，其输出通过三态门芯片（74LS244）接入 BUS。当 ALU 使能信号（ALU\_OE）为低电平时，三态门导通，控制信号、运算结果与标志位与总线连通；当 ALU\_OE 为高电平时，三态门断开，ALU 输出与总线隔离。
+
+\subsection{整体原理总结}
+
+通过控制 ALU 的输入信号与使能条件，可以实现不同的逻辑与算术功能，配合数码管和指示灯观察结果及标志位变化，从而全面理解 ALU 的结构、功能和在 CPU 中的工作机制。
+
+
+\section{实验步骤}
+
+\begin{enumerate}
+    \item 放置 \textbf{RESPACK-8} 和 \textbf{DIPSWC\_8}，并通过总线将二者连接。注意：各器件应正确接入电源（VCC）与接地（GND）。
+
+    \item 放置多个 \textbf{单刀双掷开关（SPDT）}，用于控制以下信号：
+    \begin{itemize}
+        \item 运算控制信号：S0, S1, S2, S3；
+        \item 运算模式信号 M，进位控制信号 CN；
+        \item ALU 输出使能（ALU\_OE）；
+        \item DIPSWC\_8 输出使能；
+        \item 存储输入数据的两个寄存器时钟 DRA\_CLK 和 DRB\_CLK。
+    \end{itemize}
+    所有控制开关默认高电平连接电源，低电平接地。
+
+    \item 放置两个 \textbf{74LS244} 和两个 \textbf{74LS273}，连接方式如下：
+    \begin{itemize}
+        \item DIPSWC\_8 与第一个 74LS244 相连；
+        \item 74LS244 与两个 74LS273 分别通过总线连接；
+        \item 74LS244 用于控制数据是否流入寄存器，防止数据冲突；
+        \item 两个 74LS273 用于锁存参与运算的两个数据，分别代表 A 和 B。
+    \end{itemize}
+
+    \item 放置两个 \textbf{74LS181} 和一个 \textbf{74LS244}：
+    \begin{itemize}
+        \item 两个 74LS273 的输出连接至 74LS181；
+        \item 控制信号 S0--S3、M、CN 通过 SPDT 开关连接至 74LS181；
+        \item 74LS181 的输出连接至新的 74LS244，用于控制输出上总线。
+    \end{itemize}
+
+    \item 放置三个 \textbf{74LS244}，一个 \textbf{4078}（八输入或门），一个 \textbf{74LS04}（反相器），以及三个 \textbf{LED}（分别为绿色、红色、黄色）用于显示标志位（ZF、CF、SF）。其中一个 74LS244 用于连接标志位 LED。
+
+    \item 放置 \textbf{7SEG-BCD} 和 \textbf{7SEG-BCD-GRN} 两个数码管模块用于显示输出结果 F，并与总线连接。
+
+    \item \textbf{总线命名规则}：
+    \begin{itemize}
+        \item 所有总线需命名，命名格式为 \texttt{name[0..n]}，其中 \texttt{name} 为总线名称，\texttt{n} 表示位宽减一；
+        \item 总线上的每一条独立信号线应命名为 \texttt{namei}，其中 \texttt{i} = 0, 1, 2, ..., n。
+    \end{itemize}
+
+    \item \textbf{仿真前的初始设置}：
+    \begin{itemize}
+        \item 设置控制信号：$(S3, S2, S1, S0, M, CN) = (1,1,1,1,1,1)$；
+        \item 关闭寄存器时钟：$DRA\_CLK = DRB\_CLK = 0$；
+        \item 总线控制开关与输出控制开关置高：$SW\_BUS = ALU\_OE = 1$。
+    \end{itemize}
+
+    \item \textbf{仿真过程与数据加载}：
+    \begin{itemize}
+        \item 启动仿真后，将 $SW\_BUS = 0$；
+        \item 使用拨码开关设定 8 位数据 \texttt{0xAA}，将 $DRA\_CLK$ 置为 1，将数据加载到 DRA，之后将其复位为 0；
+        \item 使用拨码开关设定另一组数据 \texttt{0x55}，将 $DRB\_CLK$ 置为 1，将数据加载到 DRB，再复位为 0；
+        \item 最后将 $SW\_BUS = 1$，以关闭输入与总线的连接。
+    \end{itemize}
+
+    \item \textbf{设置运算与观察结果}：
+    \begin{itemize}
+        \item 设置 $ALU\_OE = 0$ 以使能 ALU 输出；
+        \item 调整 $(S3,S2,S1,S0,M,CN)$ 控制信号，观察 ALU 输出结果 F 以及标志位 CF、ZF、SF；
+        \item 将观察到的 F 值填入结果表格，并记录对应标志位状态。
+    \end{itemize}
+\end{enumerate}
+
+\section{实验结果}
+
+本实验中，我们依照步骤搭建了基于 74LS181 的 8 位运算器电路，并通过 Proteus 仿真对不同控制信号下的运算结果进行了验证和观察。下列图示展示了从接线完成到输入加载、功能控制信号切换、输出结果变化以及标志位指示的全过程。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验2/01接线结果.PNG}
+    \caption{完成全部器件放置与连线}
+    \label{fig:exp2-01}
+\end{figure}
+
+图 \ref{fig:exp2-01} 展示的是完整电路搭建完毕后的接线结果。图中可见核心模块包括两个 74LS181 构成的 8 位 ALU、两个用于存储输入数据的 74LS273 寄存器（DRA 和 DRB）、三个 74LS244 三态门（用于控制数据流向）、一组控制拨码开关（S0–S3, M, CN, 时钟等）以及输出部分的数码管、LED 指示灯（显示 ZF、CF、SF）。电路结构清晰，功能分明，为后续的测试提供了良好的基础。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验2/02仿真前状态.PNG}
+    \caption{仿真前初始状态配置}
+    \label{fig:exp2-02}
+\end{figure}
+
+图 \ref{fig:exp2-02} 表示在仿真启动前的默认电平状态，此时 ALU\_OE = 1，ALU 输出尚未使能；SW\_BUS = 1，拨码开关未连接至总线；DRA\_CLK 和 DRB\_CLK 均为低电平，输入值尚未写入寄存器。该状态确保电路未发生不必要的数据冲突，是进行初始化设置前的标准状态。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验2/03问题8结束.PNG}
+    \caption{写入输入值 DRA = 0xAA，DRB = 0x55}
+    \label{fig:exp2-03}
+\end{figure}
+
+在图 \ref{fig:exp2-03} 中，我们通过拨码开关设置了 0xAA（二进制 10101010）并使 DRA\_CLK 上升沿跳变，将其写入 DRA；随后切换为 0x55（二进制 01010101），并通过 DRB\_CLK 写入 DRB。此时两个输入数已分别存入锁存器，ALU 准备接受这两个操作数进行运算。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验2/04m.PNG}
+    \caption{M = 1，进入逻辑运算模式}
+    \label{fig:exp2-04}
+\end{figure}
+
+图 \ref{fig:exp2-04} 中，M 控制位设置为高电平，即 M = 1，表示进入逻辑运算模式。在此模式下，ALU 将不执行加减等算术操作，而是进行与、或、异或、非等逻辑操作。配合不同的 S 控制位，可测试 $F = A \land B$, $F = A \oplus B$, $F = \overline{A}$ 等逻辑功能是否正确。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验2/05m_cn.PNG}
+    \caption{M = 0，CN = 1，执行无进位算术运算}
+    \label{fig:exp2-05}
+\end{figure}
+
+图 \ref{fig:exp2-05} 中，控制位设置为 M = 0，CN = 1，进入算术模式且不带进位输入。在此状态下，ALU 执行如 $F = A + B$、$F = A - B - 1$ 等操作，可用于测试基本加法、补码减法和反码加一操作。此图用于验证无进位下 ALU 是否能正确对 A、B 进行处理并更新标志位。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验2/05S2.PNG}
+    \caption{调整 S2 位影响运算逻辑}
+    \label{fig:exp2-06}
+\end{figure}
+
+图 \ref{fig:exp2-06} 更改了选择信号 S2 的状态，保持其他控制信号不变，测试 ALU 中内部组合逻辑的响应。在某些状态下，ALU 会根据 S3–S0 的组合选择不同的算术路径或逻辑函数，此图用于验证该选择逻辑是否正常。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验2/06S1.PNG}
+    \caption{调整 S1 控制位后的输出与标志位变化}
+    \label{fig:exp2-07}
+\end{figure}
+
+如图 \ref{fig:exp2-07} 所示，将控制位 S1 更改后再次运行仿真，观察 ALU 输出和三个标志位的状态。其中 ZF 灯表示结果是否为零，CF 为进位标志位，SF 为符号标志位。图中数码管显示结果 F，LED 反馈标志位，表明逻辑路径与标志逻辑实现正常。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验2/07M_S1.PNG}
+    \caption{M = 1，S1 = 1，逻辑异或验证}
+    \label{fig:exp2-08}
+\end{figure}
+
+图 \ref{fig:exp2-08} 明确设置了 M = 1 且 S 控制位选择异或逻辑操作（如 S3S2S1S0 = 0110）。观察 F = A ⊕ B 的计算结果是否正确，以及 ZF、SF 是否能正确反映结果的“零”或“负数”状态。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验2/08S0only.PNG}
+    \caption{仅置 S0，测试低位控制影响}
+    \label{fig:exp2-09}
+\end{figure}
+
+最后的图 \ref{fig:exp2-09} 中，仅将最低位控制信号 S0 设置为 1，其余为 0，用于测试运算选择逻辑中最低位控制位是否独立起效。此类测试适用于验证组合逻辑下最低位对功能选择的分辨能力，确保所有控制位都已接入正确并生效。
+
+
+\begin{table}[H]
+    \centering
+    \caption{实验结果记录表}
+    \label{tab:exp2-results}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|
+        c  % DRA
+        |c  % DRB
+        |c  % S3
+        |c  % S2
+        |c  % S1
+        |c  % S0
+        |c  % M=0, CN=1
+        |c  % M=0, CN=0
+        |c  % 标志位, CN=1
+        |c  % 标志位, CN=0
+        |c  % M=1
+    |}
+        \hline
+        \multirow{2}{*}{\textbf{DRA}} 
+        & \multirow{2}{*}{\textbf{DRB}} 
+        & \multirow{2}{*}{\textbf{S3}} 
+        & \multirow{2}{*}{\textbf{S2}} 
+        & \multirow{2}{*}{\textbf{S1}} 
+        & \multirow{2}{*}{\textbf{S0}} 
+        & \multicolumn{2}{c|}{\textbf{M=0}} 
+        & \multicolumn{2}{c|}{\textbf{标志位 CF/ZF/SF}} 
+        & \multirow{2}{*}{\textbf{M=1}} \\
+        \cline{7-10}
+        & & & & & 
+        & \textbf{CN=1} 
+        & \textbf{CN=0} 
+        & \textbf{CN=1} 
+        & \textbf{CN=0} 
+        & \\
+        \hline
+        0xAA & 0x55 & 0 & 0 & 0 & 0 & F = AA & F = AB & SF          & SF       & F = 55 \\
+        \hline
+        0xAA & 0x55 & 0 & 0 & 0 & 1 & F = FF & F = 00 & SF          & CF, SF  & F = 00 \\
+        \hline
+        0xAA & 0x55 & 0 & 0 & 1 & 0 & F = AA & F = AB & SF          & SF       & F = 55 \\
+        \hline
+        0xAA & 0x55 & 0 & 0 & 1 & 1 & F = FF & F = 00 & SF          & CF, ZF & F = 00 \\
+        \hline
+        0xAA & 0x55 & 0 & 1 & 0 & 0 & F = 54 & F = 55 & CF          & CF       & F = FF \\
+        \hline
+        0xAA & 0x55 & 0 & 1 & 0 & 1 & F = A9 & F = AA & SF, CF      & SF, CF  & F = AA \\
+        \hline
+        0xAA & 0x55 & 0 & 1 & 1 & 0 & F = 54 & F = 55 & CF          & CF       & F = FF \\
+        \hline
+        0xAA & 0x55 & 0 & 1 & 1 & 1 & F = A9 & F = AA & SF, CF      & SF, CF  & F = AA \\
+        \hline
+        0xAA & 0x55 & 1 & 0 & 0 & 0 & F = AA & F = AB & SF          & SF       & F = 55 \\
+        \hline
+        0xAA & 0x55 & 1 & 0 & 0 & 1 & F = FF & F = 00 & SF          & ZF, CF & F = 00 \\
+        \hline
+        0xAA & 0x55 & 1 & 0 & 1 & 0 & F = AA & F = AB & SF          & SF       & F = 55 \\
+        \hline
+        0xAA & 0x55 & 1 & 0 & 1 & 1 & F = FF & F = 00 & SF          & ZF, CF & F = 00 \\
+        \hline
+        0xAA & 0x55 & 1 & 1 & 0 & 0 & F = 54 & F = 55 & CF          & CF       & F = FF \\
+        \hline
+        0xAA & 0x55 & 1 & 1 & 0 & 1 & F = A9 & F = AA & SF, CF      & SF, CF  & F = AA \\
+        \hline
+        0xAA & 0x55 & 1 & 1 & 1 & 0 & F = 54 & F = 55 & CF          & CF       & F = FF \\
+        \hline
+        0xAA & 0x55 & 1 & 1 & 1 & 1 & F = A9 & F = AA & SF, CF      & SF, CF  & F = AA \\
+        \hline
+    \end{tabular}
+\end{table}
+
+
+\section{思考题}
+
+\begin{enumerate}
+    \item 74LS181 运算器可以区分有符号数运算和无符号数运算吗？可以执行无符号数的加法和减法运算吗？对于有符号数的运算，74LS181 运算器是补码运算器还是原码运算器？
+    
+    \begin{enumerate}
+        \item \textbf{不能自动区分有符号数和无符号数运算}。\\
+        74LS181 是一款通用的算术逻辑运算器（ALU），它本身不具备识别数据是有符号数还是无符号数的能力。数据的“符号性质”由外部系统（如 CPU 控制逻辑）根据使用场景进行解释。因此，相同的 ALU 运算结果，在不同语义下可能具有不同的数值意义。
+
+        \item \textbf{可以执行无符号数的加法和减法运算}。\\
+        对于无符号数运算，74LS181 依然能够正确处理其加法和减法。加法可直接使用 ALU 的加法功能；减法则通过输入操作数 B 的按位取反加一（即补码表示）间接实现。例如：$A - B = A + (\sim B + 1)$，这与补码形式一致，硬件无需额外逻辑即可完成。
+
+        \item \textbf{74LS181 是基于补码的有符号数运算器}。\\
+        在有符号数运算中，输入操作数默认被解释为补码格式。74LS181 支持对补码数的加减法运算，其进位和符号标志（CF 和 SF）也与补码运算逻辑一致。例如，溢出检测使用最高位进位（CN+4）与符号变化关系来判断。在补码表示中，加法、减法、零检测、符号位判断等操作均能通过 74LS181 内部逻辑直接完成。
+    \end{enumerate}
+
+    \item 在 74LS181 运算器的通路中，输入锁存器 DRA、DRB 的作用是什么？运算结果输出端连接的 74LS244 缓冲器的作用是什么？假设去掉其中一个输入锁存器或输出缓冲器，运算器还能正常工作吗？
+
+    \begin{enumerate}
+        \item \textbf{输入锁存器 DRA、DRB 的作用：}\\
+        74LS181 的两个输入端 A 和 B 分别连接到数据锁存器 DRA 和 DRB，这两个器件实质上是 74LS273 锁存器。它们的作用是在时钟上升沿将总线上的输入数据稳定地“锁存”下来，防止输入数据在运算过程中发生变化。通过控制 DRA\_CLK 和 DRB\_CLK 时钟信号，可以将外部数据精准地输入并保持不变，为 ALU 提供一个稳定的运算基础。
+
+        \item \textbf{输出缓冲器 74LS244 的作用：}\\
+        74LS181 的输出通常通过三态缓冲器（如 74LS244）连接至系统总线。缓冲器的作用是实现总线隔离控制，防止数据总线被多个器件同时驱动导致冲突。在 ALU 不处于使能状态时（如 ALU\_OE 为高电平），74LS244 可将输出与总线断开，从而避免无效数据干扰其他模块，是典型的总线驱动保护机制。
+
+        \item \textbf{去掉输入锁存器的影响：}\\
+        若将 DRA 或 DRB 直接连接到总线，而不经过锁存器，输入数据就无法在特定时刻“定格”。一旦总线上的数据变化，输入信号也将同步改变，极易导致 ALU 在运算期间输入不稳定，从而产生错误或不一致的结果。因此，缺少锁存器的电路结构虽然可能“运行”，但不具备工程上的可靠性，属于错误设计。
+
+        \item \textbf{去掉输出缓冲器的影响：}\\
+        若 74LS181 的输出端不经过 74LS244 而直接连接至数据总线，那么在不需要输出结果时，该输出端仍会驱动总线，极有可能与其他模块产生“总线争用”现象。多个输出端口同时驱动总线会引发信号叠加、冲突，甚至可能烧毁芯片或导致系统不可预期的异常行为。因此，三态缓冲器是多总线系统中不可或缺的组成部分，必须保留。
+    \end{enumerate}
+    \item 当 74LS181 运算器进行无符号数运算的过程中，运算结果的标志位 SF 有无意义？在有符号数运算过程中，标志位 CF 的含义是一致的吗？如果执行 “$A + 0$” 和 “$A - 0$” 这两种有符号数运算，CF 会置位吗？在什么情况下，有符号数加法会导致 CF 被置位？
+
+    \begin{enumerate}
+        \item \textbf{SF（符号标志位）在无符号数运算中没有意义：}\\
+        SF（Sign Flag）标志位表示结果的最高有效位（MSB）为 1（负数）还是 0（正数），因此仅在有符号数运算中具有实际意义。在无符号数运算中，所有位都表示数值大小，没有“符号”之分，因此此时 SF 不能准确反映数值含义，其状态可以忽略。
+
+        \item \textbf{CF（进位标志位）在有符号和无符号数运算中的含义不同：}\\
+        CF（Carry Flag）在无符号数运算中表示第 8 位向第 9 位发生进位（或借位），是判断溢出的唯一依据。而在有符号数运算中，溢出判断则依赖符号位的变化，即“溢出标志（OF）”概念。74LS181 并未单独设置 OF 标志，通常通过观察符号位进位与 ALU 的最高位进位之间的异或来判定。因此在有符号运算中，CF 不再反映溢出，只表示常规进/借位。
+
+        \item \textbf{执行 $A + 0$ 或 $A - 0$ 时，CF 通常不会置位：}\\
+        对于任意有符号数 $A$：
+        \begin{itemize}
+            \item 加法 $A + 0$ 不会产生进位或溢出，因此 CF 不会置位；
+            \item 减法 $A - 0$ 与加法逻辑一致（$A + (-0)$），也不会触发进位或借位，因此 CF 同样不置位；
+        \end{itemize}
+        唯一可能导致 CF 异常置位的是当 A 接近最大表示范围，并与另一个大数相加时，但在 $+0$ 或 $-0$ 情况下，CF 均不活跃。
+
+        \item \textbf{有符号数加法中，CF 被置位的情况主要与操作数“视为无符号”相关：}\\
+        实际上，在补码运算中，\textbf{真正表示“溢出”}的是符号溢出（即两个正数加出负数，或两个负数加出正数），而不是进位。例如：
+        \[
+            (+120) + (+120) = -16\quad \text{（在 8 位补码中）}
+        \]
+        此时虽然最高位进位了，但判断溢出应看结果的符号是否违背逻辑，因此不能单纯通过 CF 判断有符号数加法是否有效。
+
+        总结如下：
+        \begin{itemize}
+            \item CF 表示无符号数进位或借位；
+            \item 有符号加法的溢出，应通过符号位变化来判断，而非依赖 CF。
+        \end{itemize}
+    \end{enumerate}
+    
+    
+\end{enumerate}
+
+\section{实验收获}
+
+通过本次基于 74LS181 的运算器实验，我对算术逻辑单元（ALU）的硬件结构、数据通路、控制逻辑及其与输入输出模块之间的交互方式有了更深入的理解。特别是在搭建由两个 74LS181 芯片组成的 8 位串联 ALU 系统过程中，我不仅掌握了如何通过控制信号选择具体运算功能（如加、减、与、或、异或等），也初步具备了基于数据总线、控制总线的模块化电路设计能力。
+
+实验过程中，我利用 DIP 开关输入数据，通过锁存器 DRA 和 DRB 实现输入数据稳定存储，通过设定 M、S3–S0、CN 控制位实现算术或逻辑功能选择，最后通过数码管和 LED 指示灯读取运算结果与标志位状态。借助仿真软件 Proteus，我能够实时观察不同控制组合下 ALU 输出结果与标志位（ZF、CF、SF）的变化，从而验证控制逻辑正确性，并加深了对“补码运算”、“进位溢出”、“符号判定”等关键概念的理解。
+
+在实验设计中，我也切身体会到了多模块电路设计中的系统性思维：输入端的时钟锁存机制如何保证数据稳定性，输出端的三态缓冲器如何有效避免总线冲突，标志位的合理指示如何帮助快速判断运算结果的性质。这些内容不仅帮助我建立了更清晰的“控制—运算—输出”链路认知，也让我认识到微处理器中 ALU 的核心地位。
+
+此外，通过分析不同控制信号组合下的 F 值输出与标志位响应，我意识到如何根据功能表定位电路异常，如何从仿真现象回溯判断逻辑故障点，进一步锻炼了我的问题排查和电路验证能力。这种从“表象”到“原理”的归因思维对我未来进行更复杂数字系统设计具有重要意义。
+
+综上，本次实验不仅提升了我对运算器设计原理的理论理解，更强化了我从元件层面出发，面向系统搭建与仿真验证的综合实践能力。它为我后续深入学习如处理器结构设计、总线接口技术等课程内容打下了坚实基础，并激发了我对计算系统底层实现机制的浓厚兴趣。
+
+
+
+\newpage
+
+\begin{center}
+    {\heiti\LARGE 实验三\ \ 存储器实验}
+    \label{exp3}
+    \vspace{1cm}
+
+    \begin{tabular}{>{\heiti}r l @{\hspace{2cm}} >{\heiti}r l}
+        地点： & B1c-402 & 评分： &   \\
+        日期： & 2025.6.17 & 实验教师： & 王国华
+    \end{tabular}
+\end{center}
+
+
+\setcounter{section}{0}
+
+
+\section{实验目的}
+
+本次实验围绕静态随机存储器（SRAM）与只读存储器（ROM）展开，旨在通过对其结构特性与使用方法的实际操作，帮助学生深入理解计算机存储系统的基本组成与工作机制。具体目标包括：
+
+\begin{enumerate}
+    \item \textbf{理解 RAM 和 ROM 的基本特性}：掌握静态随机存储器（SRAM）与只读存储器（ROM）的结构原理、存取方式及其在计算机系统中的典型应用，特别是它们在读写控制信号响应、数据保持特性等方面的差异。
+    
+    \item \textbf{掌握存储器的读写操作流程}：通过仿真软件或实验平台，完成对 RAM 中数据的写入与读取操作，观察控制信号（如 CS、OE、WE）的逻辑时序对读写过程的影响；并学习 ROM 的地址访问方式，理解其不可写特性及其在系统引导中的重要作用。
+    
+    \item \textbf{理解存储器与总线之间的连接方式}：掌握 RAM 和 ROM 与 CPU 之间通过地址总线、数据总线及控制总线实现的数据交互机制，明确各信号线的功能与作用，如地址译码、片选控制等。
+    
+    \item \textbf{掌握存储器地址空间映射原理}：理解地址映射的概念，学习如何通过地址译码电路实现不同类型存储器在统一地址空间中的分配与访问。通过本实验，能绘制出 RAM 与 ROM 在系统地址空间中的映射关系图，形成完整的地址分布认知。
+    
+    \item \textbf{提升逻辑分析与实验操作能力}：通过对存储器电路连接与信号变化的观察与分析，锻炼动手能力与电路调试能力，提升对抽象理论在工程实践中实现过程的感知力。
+\end{enumerate}
+
+\section{实验内容}
+
+本次实验旨在构建一个包含 ROM 和 RAM 的基础存储器通路，通过对其数据读写与加载过程的模拟，深入理解计算机系统中存储器子系统的组织与运行方式。具体实验内容如下：
+
+\begin{enumerate}
+    \item \textbf{设计一个 8 位字长的存储器通路}：构建一个以 8 位为基本数据单位（字长）的存储结构，分别使用一个 ROM 模块和一个 RAM 模块，并确保二者具有独立的地址空间，避免地址冲突。
+
+    \item \textbf{实现 RAM 的数据读写操作}：在 RAM 模块中，通过控制相关读写信号（如 \texttt{CS}、\texttt{WE}、\texttt{OE}）实现数据的写入和读取，验证存储器在时钟驱动下对外部数据的正确响应。实验过程中将输入不同地址与数据组合，并观察输出结果，以验证 RAM 的正确性。
+
+    \item \textbf{实现 ROM 的数据读取操作}：设置 ROM 模块的内容为预定义的程序或数据表，通过地址输入访问不同数据，验证 ROM 仅能读不能写的特性。通过不同地址的访问操作，验证 ROM 数据存取的稳定性与一致性。
+
+    \item \textbf{完成 ROM 数据的成批导入操作}：模拟实际系统中通过程序烧录方式将数据或指令批量写入 ROM 的过程。通过使用十六进制数据文件（如 \texttt{.hex} 文件）或仿真平台中提供的数据导入接口，将一组连续的数据写入 ROM，并在仿真中验证数据导入是否成功。
+
+    \item \textbf{验证地址映射及访问逻辑正确性}：通过对 ROM 和 RAM 的地址译码设置与访问控制，确保两个存储器模块在地址空间中具有互不重叠、独立响应的访问逻辑。实验中将测试多个典型地址，验证地址译码是否准确。
+
+    \item \textbf{综合仿真验证系统功能}：在仿真平台Proteus中运行整体存储器通路，观察各类读写信号、地址线和数据线的时序行为，确保设计能够在完整数据路径下稳定运行。
+\end{enumerate}
+
+\section{实验器件}
+
+\begin{enumerate}
+    \item 只读存储器 2764 及静态随机存储器 6116。
+    \item 三态门（74LS244）、寄存器（74LS273）及 3-8 译码器(74LS138)。
+\end{enumerate}
+
+\section{实验原理}
+
+实验器件图如下所示：由地址输入单元、存储器及地址选择电路组成。
+存储器通路共有两条总线：12 位地址总线 和8位数据总线。下图左边是拨码开关构成的 12 位地址输入端连在地址总线上，通过三个绿色数码管输出显示 12 地址信息。右边则是存储器 ROM、RAM及其地址选择电路。ROM和RAM存储器内部有三态门结构，其数据输出端直接连在数据总线上，通过两个红色数码管显示 8 位数据信息。
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\linewidth]{实验3/00.png}
+    \caption{器件}
+    \label{fig:enter-label}
+\end{figure}
+
+存储器是用来存储信息的部件，是计算机的重要组成部分，常见的半导体存储器类型主要有 ROM 和 RAM：ROM 是 Read Only Memory（只读存储器）的缩写，RAM 是 Random Access Memory（随机存取存储器）的缩写。ROM 存储器一般容量较大，在系统停止供电的时候仍然可以保持数据；ROM 只能读出数据，不能写入数据。而 RAM 存储器一般容量较小，在系统掉电之后就丢失数据；RAM 即可读出数据，又可写入数据。 
+
+本实验中使用的ROM 存储器型号是 2764（8K×8 位），RAM 存储器型
+号是 6116（2K×8 位）。 ROM 芯片 2764 的数据线 D0-D7 接到数据总线，地址线 A0-A8 由地址锁存器 74LS273 给出，用来对 ROM 片内存储单元寻址。其余地址线 A9-A12 接地，2764 有 两个控制端： $\overline{CE}$ （片选）、 $\overline{OE}$（读），都是低电平有效。 RAM 芯片 6116 的数据线 D0-D7 接到数据总线，地址线 A0-A7 由地址锁存器 74LS273 给出，用来对 RAM 片内存储单元寻址。其余地址线 A8-A10 接地。6116 有三个控制端： $\overline{CE}$（片选）、 $\overline{OE}$（读）、$\overline{WE}$ （写），都是低电平有效。 
+
+存储器通路控制信号的逻辑功能如下表 2-9 所示。值得注意的是：在对 ROM 或 RAM 读写的时候，首先必须在存储器的片选有效（ $\overline{CE}=0$ ）前提下，才能对相应的存储器读（$\overline{OE}=0$ ）或写（ $\overline{WE}=0$），例如：对 ROM 芯片 2764 进行读操作，必须使能$\overline{ROM\_CE}=0$ 且$\overline{ROM\_OE}=0$  ，存储器片选信号$\overline{ROM\_CE}$ 和 $\overline{ROM\_CE}$是由地址信号的高 4 位地址总线 8-11 经过片选逻辑电路自动形成，不需要拨码开关控制。
+
+\begin{table}[H]
+    \centering
+    \caption{存储器通路控制信号说明}
+    \label{tab:memory-control-signals}
+    \renewcommand{\arraystretch}{1.5}
+    \setlength{\arrayrulewidth}{0.75pt}
+    \arrayrulecolor[HTML]{42A5F5}
+    \begin{tabular}{>{\centering\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{6.2cm} >{\centering\arraybackslash}p{5.5cm}}
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{信号名称} & \textbf{作 用} & \textbf{有效电平} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        ROM\_CLK & 2764 地址的锁存脉冲信号 & 上升沿跳变有效（开关手动） \\
+        \rowcolor[HTML]{FFFFFF}
+        RAM\_CLK & 6116 地址的锁存脉冲信号 & 上升沿跳变有效（开关手动） \\
+        \rowcolor[HTML]{E3F2FD}
+        ROM\_CE & 2764 的片选有效信号 & 低电平有效（地址驱动） \\
+        \rowcolor[HTML]{FFFFFF}
+        RAM\_CE & 6116 的片选有效信号 & 低电平有效（地址驱动） \\
+        \rowcolor[HTML]{E3F2FD}
+        ROM\_OE & 2764 的读允许信号 & 低电平有效（开关手动） \\
+        \rowcolor[HTML]{FFFFFF}
+        RAM\_OE & 6116 的读允许信号 & 低电平有效（开关手动） \\
+        \rowcolor[HTML]{E3F2FD}
+        RAM\_WE & 6116 的写允许信号 & 低电平有效（开关手动） \\
+        \rowcolor[HTML]{FFFFFF}
+        SW\_BUS  & 地址总线输入允许信号 & 低电平有效（开关手动） \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+其次，必须在地址锁存器（74LS273）ROM\_AR、RAM\_AR 锁存地址信号,才能
+选中存储器片内相应的单元。地址锁存器ROM\_AR和RAM\_AR的输入都连接至地址总线 0-11，在其CLK端开关出现上升沿跳变的时候，地址总线0-11的数据打入ROM\_AR或 RAM\_AR锁存。锁存后无论地址总线如何变化，选中的存储单元也不会发生改变，可进行稳定的读写操作（存储器数据端输入或输出）。存储器通路设计的最重要环节是存储器与地址总线的连接，因为连接方式决定了存储器地址空间的映射关系，即决定了每个存储器芯片在整个存储空间中的地址范围。12 位地址总线的理论地址空间为 4K（000H-FFFH），本实验分配其中最低的 512 地址为 ROM 区 (000H-1FFH)，最高的128地址为RAM（F80H-FFFH），其余留空，如下表 2-10 所示。
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{实验3/10.png}
+\end{figure}
+
+在本实验中，12 位理论地址空间分为低 8 位地址线和高 4 位地址线。低 8 位地址线 0-7 分别与 ROM 和 RAM 芯片的地址线 A0-A7 共用；高 4 位地址线 8-11 则通过两个 3-8 译码器把地址空间分为 16 个部分。ROM 芯片的片选由低位 3-8 译码器的最低 2 个 部分片选信号的片选电路形成（思考为什么？），RAM 芯片的片选由高位 3-8 译码器 74LS138 的最高 1 个部分片选信号与 RAM 的 A7 地址线的片选电路形成（思考为什么？）。
+值得注意的是：片选电路的逻辑组合不是唯一的，可以有多种实现形式。片选电路中采用的译码器是把输入二进制代码译成相应状态输出的器件，一般有 2-4 译码器（74LS139）、3-8 译码器(74LS138)等规格。而 4-16 线译码功能则可以采用两个 3-8 译码器通过片选信号组合实现。本实验使用的译码74LS138 的逻辑功能如下表所示：
+
+\begin{table}[H]
+    \centering
+    \caption{3-8译码器 74LS138 逻辑功能表}
+    \label{tab:74ls138-truth-table}
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\arrayrulewidth}{0.75pt}
+    \arrayrulecolor[HTML]{42A5F5}
+    \begin{tabular}{>{\centering\arraybackslash}p{1.2cm} >{\centering\arraybackslash}p{1.2cm} >{\centering\arraybackslash}p{0.8cm} >{\centering\arraybackslash}p{0.8cm} >{\centering\arraybackslash}p{0.8cm} >{\centering\arraybackslash}p{0.8cm} >{\centering\arraybackslash}p{0.6cm} >{\centering\arraybackslash}p{0.6cm} >{\centering\arraybackslash}p{0.6cm} >{\centering\arraybackslash}p{0.6cm} >{\centering\arraybackslash}p{0.6cm} >{\centering\arraybackslash}p{0.6cm} >{\centering\arraybackslash}p{0.6cm} >{\centering\arraybackslash}p{0.6cm}}
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{$E_1$} & \textbf{$\overline{E_2}$} & \textbf{$\overline{E_3}$} & \textbf{$A_2$} & \textbf{$A_1$} & \textbf{$A_0$} &
+        \textbf{$\overline{Y_7}$} & \textbf{$\overline{Y_6}$} & \textbf{$\overline{Y_5}$} &
+        \textbf{$\overline{Y_4}$} & \textbf{$\overline{Y_3}$} & \textbf{$\overline{Y_2}$} &
+        \textbf{$\overline{Y_1}$} & \textbf{$\overline{Y_0}$} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        0 & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 1/$\times$ & $\times$/1 & $\times$ & $\times$ & $\times$ & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 0 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1 \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 0 & 0 & 0 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 1 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 0 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 1 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 0 & 0 & 1 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 1 \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 0 & 0 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 0 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+注：A0、A1、A2 分别对应 A、B、C,根据这个表，ROM 和 RAM 的地址空间
+连接锁存器和 74LS138 等器件，完成 ROM 和 RAM 的片选逻辑电路。
+
+\section{实验步骤}
+
+\begin{enumerate}
+    \item 完成电路图设计，并根据“ROM 批量导入数据”的方法，加载 \texttt{.asm} 文件并编译生成 \texttt{hex} 二进制文件，写入 ROM 芯片 2764，验证烧录的数据段是否正确。
+    
+    \item 启动仿真，初始化信号状态：
+    \begin{itemize}
+        \item \texttt{ROM\_OE = 0}，\texttt{RAM\_OE = 0}，\texttt{RAM\_WE = 1}；
+        \item 启动仿真后，将 \texttt{SW\_BUS = 0}，使地址总线允许信号有效（绿色数码管显示地址）。
+    \end{itemize}
+    
+    \item 手动拨码开关输入地址 \texttt{024H} 到地址总线 \texttt{ABUS[0..11]}。
+    
+    \item 给地址锁存器信号 \texttt{ROM\_CLK} 一个上升沿（0→1），将地址 \texttt{024H} 锁存至地址寄存器 \texttt{ROM\_AR}。
+    
+    \item 设置 \texttt{ROM\_OE = 0}，使 ROM 芯片 2764 输出地址 \texttt{024H} 处的内容，观察数据总线上的数据（红色数码管显示）。
+    
+    \item 手动拨码开关输入地址 \texttt{F80H} 到地址总线，给予 \texttt{RAM\_CLK} 上升沿信号，将地址锁存至 \texttt{RAM\_AR}。
+    
+    \item 设置 \texttt{RAM\_WE = 0}，使 RAM 芯片 6116 处于写入状态，将数据总线上的内容（即 ROM[024H]）写入到 RAM[F80H]。
+    
+    \item 写入完成后，将 \texttt{RAM\_WE = 1}，结束写操作。
+    
+    \item 设置 \texttt{ROM\_OE = 1} 禁止 ROM 输出，同时将 \texttt{RAM\_OE = 0}，允许 RAM 输出，观察 RAM[F80H] 中数据是否写入成功。
+    
+    \item \textbf{重复上述步骤}，分别将 ROM 存储器单元：
+    \begin{itemize}
+        \item \texttt{[024H]} → \texttt{[F80H]}；
+        \item \texttt{[028H]} → \texttt{[F81H]}；
+        \item \texttt{[02CH]} → \texttt{[F82H]}；
+        \item \texttt{[030H]} → \texttt{[F83H]}；
+    \end{itemize}
+    检查写入 RAM 的数据是否与 ROM 中内容一致。
+\end{enumerate}
+\newpage
+\section{实验结果}
+\begin{enumerate}
+    \item 将 ROM 存储器单元［024H］的内容写入 RAM 存储器单元［F80H］，查看写 入RAM的数据正确。如下图所示，以［024H］为例，其中内容为 55，成功写入后图中查看［F80H］内容确实也为 55，写入成功且数据准确。
+
+    \begin{figure} [H]
+        \centering
+        \includegraphics[width=0.95\linewidth]{实验3/0202455.PNG}
+        \label{fig:enter-label}
+    \end{figure}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验3/03F80-55.PNG}
+    \label{fig:enter-label}
+\end{figure}
+    \item  ROM 存储器单元［028H］、［02CH］、［030H］的内容分别为 01、FF、01。 将他们依次写入 RAM 存储器单元［F81H］、［F82H］、［F83H］得到结果如下：\\
+    写入成功且数据准确。
+    \begin{figure} [H]
+        \centering
+        \includegraphics[width=0.95\linewidth]{实验3/0402801.PNG}
+        \label{fig:enter-label}
+    \end{figure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验3/0508101.png}
+    \label{fig:enter-label}
+\end{figure}
+
+        \begin{figure} [H]
+        \centering
+        \includegraphics[width=0.95\linewidth]{实验3/0602cff.PNG}
+        \label{fig:enter-label}
+    \end{figure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验3/07f82ff.png}
+    \label{fig:enter-label}
+\end{figure}
+    \begin{figure} [H]
+        \centering
+        \includegraphics[width=0.95\linewidth]{实验3/0803001.PNG}
+        \label{fig:enter-label}
+    \end{figure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验3/09f8301.png}
+    \label{fig:enter-label}
+\end{figure}
+\end{enumerate}
+
+\section{思考题}
+
+\subsection*{问题 1：}
+假设将 \texttt{.asm} 文件中的某条 ORG 语句改为 \texttt{ORG 0224H}，请问该 ORG 定义的数据段还能被访问到么？如果不能，是数据批量导入 ROM 出错么？请尝试修改 ROM 的地址片选电路，使 \texttt{ORG 0224H} 所定义的数据段能够被正常访问。
+
+\vspace{0.5em}
+
+\begin{enumerate}
+    \item \textbf{数据段是否能被访问？} \\
+    不能被访问。在本实验中，为 ROM 芯片 2764 分配的地址空间范围为 \texttt{000H} 至 \texttt{1FFH}，即低 9 位地址线 A0--A8 被用于寻址，而地址高位 A9--A11 接地。因此，当 ORG 被设置为 \texttt{0224H}（十进制 548），超出了有效地址范围。由于地址片选电路的译码逻辑仅对 \texttt{000H--1FFH} 范围内的地址产生片选信号，对 \texttt{0224H} 地址不会激活 ROM 的 \texttt{\textoverline{CE}} 信号，因此无法访问该地址的数据。
+    
+    \item \textbf{是否为 ROM 数据批量导入错误？} \\
+    不是。数据批量导入过程本身并未出错，\texttt{.hex} 文件生成与烧录操作是成功的。但由于地址定义超出了实际电路片选范围，因此 ROM 虽然被烧录成功，但系统运行过程中无法访问到该地址段的数据。根本原因在于片选电路未能覆盖 ORG 指定的地址段，属于地址映射配置问题而非烧录故障。
+
+    \item \textbf{如何修改 ROM 的地址片选电路？} \\
+    若希望访问 \texttt{0224H} 地址的数据，需要调整 ROM 的地址映射范围，使其覆盖至少 \texttt{000H--3FFH} 的地址段（即 0～1023 十进制）。ROM 芯片本身支持 8K×8 位（即 13 位地址 A0--A12），完全可以满足扩展需求。为此，应对地址高位的译码逻辑做如下调整：
+
+    \begin{itemize}
+        \item 原设计中将地址线 A9--A12 接地，ROM 的有效地址范围被限制为 \texttt{000H--1FFH}。
+        \item 可引入 3-8 译码器（如 74LS138）进行地址高位 A9--A11 的译码，并重新配置其输出 Yx 信号控制 ROM 的 \texttt{\textoverline{CE}} 信号。
+        \item 例如：将地址线 A11--A9 输入到 74LS138 的 A2--A0，启用 ROM 时令 Y1 或 Y2 为低电平，使其对应的地址范围覆盖 \texttt{0200H--03FFH}（也可设置为 \texttt{0200H--05FFH} 等，视 ROM 总容量而定）。
+        \item 同时需要确保地址锁存器（如 74LS273）能传输足够位数的地址（需要扩展至 A11 或以上），避免锁存器自身位宽成为瓶颈。
+    \end{itemize}
+
+    \textbf{总结}：ORG 地址定义与实际片选地址范围必须一致，若需要访问高于默认范围的地址段，必须同时扩展地址译码逻辑与片选电路，确保高地址位不会被固定接地，从而使 ROM 的更高地址空间可达。
+\end{enumerate}
+
+
+\subsection*{问题 2：}
+
+为何 ROM 和 RAM 需要使用两个独立的 3-8 译码器？假设 RAM 的片选电路与 ROM 的片选电路共用一个 3-8 译码器，即 ROM 所在译码器的最低两个输出端口用于 ROM，最高一个输出端口用于 RAM。请分析并给出 ROM 和 RAM 的地址空间范围。
+
+\vspace{0.5em}
+
+
+\begin{enumerate}
+    \item \textbf{为何需要两个独立的 3-8 译码器？}
+    
+    \begin{itemize}
+        \item \textbf{功能与访问方式不同：}  
+        ROM（只读存储器）只支持数据的读取操作，而 RAM（随机存取存储器）支持读写操作，控制信号存在本质差异。若共用同一个 3-8 译码器，在某些时序下可能引发控制信号冲突，导致数据读取或写入失败。
+        
+        \item \textbf{控制逻辑差异显著：}  
+        在实际硬件设计中，ROM 通常通过与门（如 74LS08）组合实现精确片选，而 RAM 则通过或门（如 74LS32）控制写使能等信号。若共用译码器，输出端驱动的逻辑门不同，会导致电平响应与译码时序不一致，影响整个存储器通路的稳定性。
+        
+        \item \textbf{提高可靠性与模块独立性：}  
+        使用独立译码器可在硬件层面将 ROM 和 RAM 的片选解码逻辑完全分离，便于调试和维护，同时可以避免信号争用，提升系统整体的可靠性和可扩展性。
+    \end{itemize}
+
+    \item \textbf{若共用一个 3-8 译码器，ROM 和 RAM 的地址空间范围如何划分？}
+    
+    假设使用一个 3-8 译码器（如 74LS138），其三个地址输入端为 A11、A10、A9，输出为 \texttt{Y0}～\texttt{Y7}，则：
+
+    \begin{itemize}
+        \item 若 ROM 占用 \texttt{Y0} 和 \texttt{Y1}（即译码输出中的最低两个端口），
+        \item RAM 占用 \texttt{Y7}（即最高端口），
+    \end{itemize}
+
+    根据 74LS138 的译码逻辑，不同输出对应的地址范围如下（设 ROM 和 RAM 内部使用 A8--A0 地址线，共 512B）：
+
+    \begin{itemize}
+        \item \textbf{ROM 地址空间：}
+        \begin{itemize}
+            \item \texttt{Y0} 对应地址范围：\texttt{000H -- 1FFH}
+            \item \texttt{Y1} 对应地址范围：\texttt{200H -- 3FFH}
+        \end{itemize}
+        合并后，ROM 总地址空间为：\texttt{000H -- 3FFH}（共 1KB）
+
+        \item \textbf{RAM 地址空间：}
+        \begin{itemize}
+            \item \texttt{Y7} 对应地址范围：\texttt{E00H -- FFFH}
+        \end{itemize}
+        RAM 总地址空间为：\texttt{E00H -- FFFH}（共 512B）
+    \end{itemize}
+
+    \item \textbf{对比实验中实际的地址分配：}
+    
+    实验中：
+    \begin{itemize}
+        \item ROM 实际地址范围为：\texttt{000H -- 1FFH}
+        \item RAM 实际地址范围为：\texttt{F80H -- FFFH}
+    \end{itemize}
+
+    可以看出，共用译码器方案虽然地址范围不完全一致，但在逻辑上是可行的，只需通过调整 74LS138 的输出端连接和地址输入线的选择，即可完成地址映射与资源划分。
+
+    \textbf{结论}：共用一个译码器可行但有劣势，可能导致控制复杂度上升与信号干扰，因此更推荐在复杂系统中使用独立译码器以保持系统稳定。
+\end{enumerate}
+
+
+\subsection*{问题 3：}
+
+假设将 RAM 的地址空间范围改为 \texttt{800H--8FFH}，请问存储器地址片选电路应如何修改？若将 ROM 的地址空间改为 \texttt{600H--7FFH}，又应如何调整其片选电路？
+
+\vspace{0.5em}
+
+\textbf{答：}
+
+\begin{enumerate}
+    \item \textbf{修改 RAM 的片选电路：}
+
+    \begin{itemize}
+        \item \textbf{新地址范围：} RAM 需响应地址 \texttt{800H -- 8FFH}，即十进制 \texttt{2048 -- 2303}，共计 256 个地址。
+        \item \textbf{对应地址线高位：}  
+        地址 \texttt{800H} 的二进制为 \texttt{1000 0000 0000B}，即 A11=1，A10=0，A9=0。
+        \item \textbf{实现方法：}  
+        使用 74LS138 译码器，将地址线 A11、A10、A9 分别连接至其 A2、A1、A0 输入端。
+        \item \textbf{连接方案：}  
+        在 74LS138 的输出端中，\texttt{Y4}（输入为 A11=1, A10=0, A9=0）对应该范围。因此应将 \texttt{Y4} 输出端连接至 RAM 的片选信号 \texttt{\textoverline{CE}}。
+    \end{itemize}
+
+    \item \textbf{修改 ROM 的片选电路：}
+
+    \begin{itemize}
+        \item \textbf{新地址范围：} ROM 需响应地址 \texttt{600H -- 7FFH}，即十进制 \texttt{1536 -- 2047}，共计 512 个地址。
+        \item \textbf{对应地址线高位：}  
+        地址 \texttt{600H} 的二进制为 \texttt{0110 0000 0000B}，即 A11=0，A10=1，A9=1。
+        \item \textbf{实现方法：}  
+        同样使用 74LS138 译码器，A11--A9 作为译码输入。
+        \item \textbf{连接方案：}  
+        输入 A11=0, A10=1, A9=1 时，对应 74LS138 的 \texttt{Y3} 输出端。故应将 \texttt{Y3} 连接至 ROM 的片选信号 \texttt{\textoverline{CE}}。
+    \end{itemize}
+
+    \item \textbf{电路调整总结：}
+
+    \begin{itemize}
+        \item \textbf{RAM 地址片选：}  
+        RAM 的片选信号应由译码器的第 \texttt{Y4} 输出端口控制，对应地址 A11=1, A10=0, A9=0。
+        \item \textbf{ROM 地址片选：}  
+        ROM 的片选信号应由译码器的第 \texttt{Y3} 输出端口控制，对应地址 A11=0, A10=1, A9=1。
+        \item \textbf{说明：}  
+        通过合理配置 3-8 译码器输出与地址高位的对应关系，可以实现灵活的地址映射与片选控制，从而保证 ROM 和 RAM 被正确访问。
+    \end{itemize}
+\end{enumerate}
+\section{实验收获}
+
+通过本次“存储器实验”，我系统学习了 ROM 和 RAM 的工作原理、存储器的地址空间分配方法以及片选电路的设计思路。在实验过程中，我成功设计并搭建了一个包含 ROM 与 RAM 的 8 位字长的存储器通路，完成了 ROM 的数据批量导入、RAM 的读写操作与数据搬运任务。整个过程不仅提升了我对存储器控制方法的理解，也加深了我对数据总线管理与地址映射机制的认识。
+
+在具体操作过程中，我掌握了数据读写的基本流程以及地址锁存的方法。通过对 2764 型 ROM 和 6116 型 RAM 的使用，我理解了片选信号（\texttt{CE}）、读写控制信号（\texttt{OE} / \texttt{WE}）与地址锁存器协同工作的机制。在 ROM 的批量数据导入环节，我学习了如何利用 Proteus 工具中的伪汇编指令 \texttt{ORG} 与 \texttt{DB} 定义数据段地址与内容，生成 \texttt{hex} 文件并正确加载至 ROM 芯片。
+
+在 RAM 的写操作中，我掌握了地址锁存器上升沿触发的控制方式，并理解了三态数据总线的读取与写入过程。通过合理控制片选信号与写使能信号（\texttt{WE}），我能够对 RAM 存储单元进行稳定、准确的数据写入操作。
+
+在片选电路的设计方面，我深入学习了地址空间的划分与译码器的使用方法。通过高位地址线 A8--A11 输入至 3-8 译码器（74LS138），我成功实现了 ROM 和 RAM 的片选控制逻辑。在实验中，我为 ROM 分配了 \texttt{000H -- 1FFH} 的地址空间，为 RAM 分配了 \texttt{F80H -- FFFH} 的地址空间。在进一步拓展实验中，我还尝试将 RAM 映射至 \texttt{800H -- 8FFH}，ROM 映射至 \texttt{600H -- 7FFH}，并通过调整译码逻辑确保读写操作的正确性与片选信号的唯一性。
+
+在调试过程中，我遇到了数据总线冲突与数据输出不稳定的问题。通过分析，我发现 ROM 与 RAM 在同一时刻可能同时驱动数据总线，造成信号干扰。为此，我调整了三态缓冲器（如 74LS244）的使能逻辑，确保只有一个模块在任一时刻向数据总线输出信号，成功解决了竞争冲突的问题。
+
+此外，我还在 RAM 写操作中发现地址锁存不稳定的问题，最终通过改进地址锁存器 \texttt{DRA} 和 \texttt{DRB} 的控制逻辑，保证了数据写入前地址的准确锁存，从而提升了写入的可靠性。
+
+本次实验不仅帮助我掌握了 ROM 和 RAM 的基本使用方法，还提升了我在片选控制、数据锁存、地址映射与总线协调等方面的设计与调试能力。通过实际电路搭建与仿真验证，我对存储系统的构建有了全面而深入的理解，并为后续学习嵌入式系统、微处理器结构和存储控制器设计打下了坚实的基础。
+
+
+\newpage
+
+
+
+\begin{center}
+    {\heiti\LARGE 实验四\ \ 微程序控制器实验}
+    \label{exp4}
+    \vspace{1cm}
+
+    \begin{tabular}{>{\heiti}r l @{\hspace{2cm}} >{\heiti}r l}
+        地点： & B1c-402 & 评分： &   \\
+        日期： & 2025.6.20 & 实验教师： & 王国华
+    \end{tabular}
+\end{center}
+
+
+
+
+\setcounter{section}{0}
+
+\section{实验目的}
+
+本实验旨在通过对微程序控制器的搭建与操作，加深对微程序控制原理的理解。具体目标如下：
+
+\begin{enumerate}
+    \item 理解“微程序”设计思想，掌握由“指令-微指令-微命令”组成的微程序控制结构；
+    \item 掌握微程序控制器的基本组成结构，包括控制存储器、控制地址寄存器（CAR）、控制缓冲寄存器（CBR）、微命令译码器、下一地址生成逻辑等模块；
+    \item 学会微程序的编写和调试方法，能够利用微指令实现简单的指令控制流程；
+    \item 提高对计算机指令控制实现机制的系统认识，为后续深入理解控制单元设计打下基础。
+\end{enumerate}
+
+\section{实验内容}
+
+本实验旨在设计并实现一个“最简版本”的 CPU 模型机，目标是使我们在亲手搭建控制器与数据通路的过程中，深入理解微程序控制器的基本构造与时序控制原理。具体实验任务如下：
+
+\begin{itemize}
+    \item 搭建一个最简化 CPU 模型机，其核心功能仅包括“程序跳转”操作；
+    \item 利用\textbf{时序发生器}产生预定的 CPU 控制周期节拍；
+    \item 基于微程序控制器架构，完成\textbf{微指令存储}、\textbf{微命令译码}、\textbf{控制信号生成}等模块；
+    \item 将控制信号与数据通路相连接，在若干时钟周期内完成跳转逻辑的自动控制；
+    \item 验证微程序执行过程是否能够正确驱动数据通路，达到“跳转执行”的预期效果。
+\end{itemize}
+
+\section{实验器件}
+
+本实验所需的主要芯片与器件如下：
+
+\begin{enumerate}
+    \item \textbf{ROM 存储器}：
+    \begin{itemize}
+        \item \textbf{2764}：8K × 8 位的只读存储器，用于存储微程序。
+    \end{itemize}
+    
+    \item \textbf{计数器}：
+    \begin{itemize}
+        \item \textbf{74LS163}：4 位二进制同步计数器，具有可预置功能；
+        \item \textbf{74LS192}：可逆计数器，可用于时序发生器或跳转地址逻辑中。
+    \end{itemize}
+
+    \item \textbf{D 触发器与寄存器}：
+    \begin{itemize}
+        \item \textbf{74LS74}：双 D 触发器，用于状态保持与控制信号同步；
+        \item \textbf{74LS273}：8 位 D 型寄存器，常用于临时保存微命令输出；
+        \item \textbf{74LS194}：4 位双向移位寄存器，可用于数据通路设计与信号控制。
+    \end{itemize}
+\end{enumerate}
+
+\section{实验原理}
+如图所示，本实验构造了一个“最简版本”的 CPU，仅仅由时序发生器（图中黄框部分）、微程序控制器（图中红框部分）和数据通路组成。
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{实验4/001.png}
+\end{figure}
+
+数据通路由三个部件组成：指令寄存器 IR（74LS273）、程序计数器 PC（74LS163 级联）、程序存储器 PROGRAM（ROM）及其地址寄存器 AR（74LS273）。所有部件都并联挂在单条的 8 位总线 BUS 上，通过数码管显示总线 BUS 信息。其中，程序计数器 PC 是一个八位递增计数器，由两个同步二进制计数器 74LSl63 级联构成。74LSl63 的逻辑功能如表7所示：D0D1D2D3为并行输入端； Q0Q1Q2Q3 为并行输出端；ENT、ENP 为递增使能端；LOAD 为置数端；MR 为清 零端；CLK 为时钟输入端；RCO 为进位输出端。当低四位 74LS163 输出端 Q3-Q0 溢出后，则 RCO=1 送到高四位 74LS163 的 ENT 和 ENP 端，允许高四位 74LS163 在 CLK 上升沿自加1一次（仅允许一次）。注意：74LS163 的加载和自加1功能都必须满足 CLK 端上升沿跳变的条件才能实现。
+
+
+
+
+
+\begin{table}[H]
+    \centering
+    \caption{计数器 74LS163 逻辑功能表}
+    \label{tab:74ls163}
+    \renewcommand{\arraystretch}{1.6}
+    \setlength{\arrayrulewidth}{0.75pt}
+    \arrayrulecolor[HTML]{42A5F5}
+    \begin{tabular}{
+        >{\centering\arraybackslash}p{1cm}
+        >{\centering\arraybackslash}p{1cm}
+        >{\centering\arraybackslash}p{1cm}
+        >{\centering\arraybackslash}p{1cm}
+        >{\centering\arraybackslash}p{1cm}
+        >{\centering\arraybackslash}p{3cm}
+        >{\centering\arraybackslash}p{5cm}
+    }
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{MR} & \textbf{LOAD} & \textbf{ENT} & \textbf{ENP} & \textbf{CLK} & \textbf{功能} & \textbf{$Q_0 Q_1 Q_2 Q_3$} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        0 & × & × & × & × & 清除 & 0000 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 0 & × & × & ↑ & 加载 & $Q_0 Q_1 Q_2 Q_3 = D_0 D_1 D_2 D_3$ \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 1 & 0 & × & × & 保持 & $Q_0 Q_1 Q_2 Q_3$ \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 1 & 1 & 0 & × & 保持 & $Q_0 Q_1 Q_2 Q_3$ \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 1 & 1 & 1 & ↑ & 自动 +1 & $\{Q_0 Q_1 Q_2 Q_3\} + 1$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+因为本次实验的数据通路简单，实现的功能有限。所以本实验的 CPU 只能使用 四条基本指令：空指令 NOP、停机指令 HLT，以及直接寻址的跳转指令 JMP1 和 间接寻址的跳转指令 JMP2，如表8所示。
+
+\begin{table}[H]
+    \centering
+    \caption{微程序版 CPU 指令格式}
+    \label{tab:microinstruction-format}
+    \renewcommand{\arraystretch}{1.6}
+    \setlength{\arrayrulewidth}{0.75pt}
+    \arrayrulecolor[HTML]{42A5F5}
+    \begin{tabular}{
+        >{\centering\arraybackslash}p{1.3cm}
+        >{\centering\arraybackslash}p{2.5cm}
+        >{\centering\arraybackslash}p{4cm}
+        >{\centering\arraybackslash}p{6.5cm}
+    }
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{指令} & \textbf{OP 码 $I_7 I_6 I_5$} & \textbf{机器语言程序示例} & \textbf{指令功能说明} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        NOP  & 000 & 00000000；NOP         & “空”指令，不执行任何操作 \\
+        \rowcolor[HTML]{FFFFFF}
+        HLT  & 111 & 11100000；HLT         & 硬件停机 \\
+        \rowcolor[HTML]{E3F2FD}
+        JMP1 & 001 & 00100000；JMP1 \texttt{xxxxxxxx}；addr1 & 直接寻址：程序跳转一次到地址 addr1 执行，\texttt{addr1} $\rightarrow$ PC； \\
+        \rowcolor[HTML]{FFFFFF}
+        JMP2 & 010 & 01000000；JMP2 \texttt{xxxxxxxx}；addr1 & 间接寻址：程序跳转三次到地址 addr2 执行，[\texttt{addr1}] = addr2，addr2 $\rightarrow$ PC； \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+根据表8所示的 CPU 指令格式，可以编写机器语言（即二进制数据）形式的程序，存放在存储器 PROGRAM 中。程序按地址顺序存放（可以通过程序计数器PC递增寻址），每一个存储器单元地址上存储 8 位二进制数据，例如下表所示的这段程序：
+
+\begin{table}[H]
+    \centering
+    \caption{存储器地址与汇编程序对照表}
+    \label{tab:instruction-memory}
+    \renewcommand{\arraystretch}{1.5}
+    \setlength{\arrayrulewidth}{0.75pt}
+    \arrayrulecolor[HTML]{42A5F5}
+    \begin{tabular}{
+        >{\centering\arraybackslash}p{2.2cm}
+        >{\centering\arraybackslash}p{2cm}
+        >{\centering\arraybackslash}p{3cm}
+        >{\centering\arraybackslash}p{2.2cm}
+        >{\centering\arraybackslash}p{2cm}
+        >{\centering\arraybackslash}p{3cm}
+    }
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{存储器地址} & \textbf{数据 (B)} & \textbf{汇编助记符} & 
+        \textbf{存储器地址} & \textbf{数据 (B)} & \textbf{汇编助记符} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        00H & 00100000 & JMP1, 06H & 06H & 00000010 & NOP/Addr \\
+        \rowcolor[HTML]{FFFFFF}
+        01H & 00000110 & —         & 07H & 11100001 & HLT \\
+        \rowcolor[HTML]{E3F2FD}
+        02H & 11101010 & HLT       & 08H & 01000000 & JMP2, [06H] \\
+        \rowcolor[HTML]{FFFFFF}
+        03H & 00010100 & NOP/Addr  & 09H & 00000110 & — \\
+        \rowcolor[HTML]{E3F2FD}
+        04H & 00000000 & NOP       & 0AH & 11111111 & （未定义） \\
+        \rowcolor[HTML]{FFFFFF}
+        05H & 00000000 & NOP       & 0BH & 11111111 & （未定义） \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+如表所示的每一条指令，在其指令周期中都经历了取指周期和执行周期两个阶段，如图 2-35 所示。从图中可以看出，所有指令的取指周期都是一样的，执行周期则各有不同，甚至没有（例如 NOP 指令）。归纳起来所有指令在数据通路上出现的操作只有两种：取指周期中的指令流 ROM->IR，执行周期中单次或多次重复出 现的数据流 ROM->PC。
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/002.png}
+    \label{fig:enter-label}
+\end{figure}
+
+指令流（ROM->IR）是从存储器 PROGRAM 取出指令，经过总线 BUS 流向指 令寄存器 IR，数据流（ROM->PC）是从存储器 PROGRAM 取出数据，经过总线 BUS 流向程序计数器 PC。无论是指令流还是数据流，信息都是先从一个部件打到总线 BUS，再从总线 BUS 打到另一个部件的过程。因为信息从源部件打出到总线 BUS 的操作必须先于信息从总线 BUS 打入目标部件的操作。所以为了保证上述操作的先 后次序，指令流和数据流内部都可以分为两个周期T1和T2。在 T1 周期，源部件（例：程序存储器 PROGRAM）的信息打入总线；在 T2 周期；总线的信息打入目标部件（例如指令寄存器 IR 或者程序计数器 PC）。
+
+\begin{table}[H]
+    \centering
+    \caption{数据通路的微操作信号列表}
+    \label{tab:micro-ops}
+    \renewcommand{\arraystretch}{1.5}
+    \setlength{\arrayrulewidth}{0.75pt}
+    \arrayrulecolor[HTML]{42A5F5}
+    \small  % 字体缩小从此开始
+    \begin{tabular}{
+        >{\centering\arraybackslash}p{2.5cm}
+        >{\centering\arraybackslash}p{3.8cm}
+        >{\centering\arraybackslash}p{4.5cm}
+        >{\centering\arraybackslash}p{3cm}
+    }
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{电平触发信号} & \textbf{功能} & \textbf{边沿触发信号} & \textbf{功能} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        \texttt{OE} & 从存储器 \texttt{PROGRAM} 读出数据 & — & — \\
+        \rowcolor[HTML]{FFFFFF}
+        \texttt{LDPC} & 加载程序计数器 PC & — & — \\
+        \rowcolor[HTML]{E3F2FD}
+        \texttt{LDAR} & 加载地址寄存器 AR & \texttt{AR\_CLK = LDAR·T1} & $\rightarrow$ AR \\
+        \rowcolor[HTML]{FFFFFF}
+        \texttt{LDIR} & 加载指令寄存器 IR & \texttt{IR\_CLK = LDIR·T2} & $\rightarrow$ IR \\
+        \rowcolor[HTML]{E3F2FD}
+        \texttt{PC\_INC} & 程序计数器 PC 递增或被加载 & \texttt{PC\_CLK = PC\_INC·T2} & PC+1 $\rightarrow$ PC \\
+        \bottomrule
+    \end{tabular}
+    \normalsize  % 字体缩小结束（可选）
+\end{table}
+
+数据通路上设计了一系列的微操作信号用来控制各个部件，如表10所示。其中，边沿触发信号是由电平触发信号与 T1 或 T2 周期对应的节拍信号逻辑“与”获得，确保其在 T1 或 T2 周期的开始可以产生上升沿跳变。在指令流或数据流的路径上，上述微操作信号组合起来，在 T1 或 T2 周期内完成特定的功能。如表11所示：
+
+\begin{table}[H]
+    \centering
+    \caption{指令流/数据流的微操作信号列表}
+    \label{tab:instruction-data-flow}
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\arrayrulewidth}{0.75pt}
+    \arrayrulecolor[HTML]{42A5F5}
+    \small  % 缩小字体
+    \begin{tabular}{
+        >{\centering\arraybackslash}p{4.5cm}
+        >{\centering\arraybackslash}p{5.5cm}
+        >{\centering\arraybackslash}p{5.5cm}
+    }
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{阶段} & \textbf{有效的微操作信号} & \textbf{功能} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        \textbf{指令流} ROM $\rightarrow$ IR (T1) & \texttt{OE, AR\_CLK (LDAR)} & PC $\rightarrow$ AR，ROM $\rightarrow$ BUS \\
+        \rowcolor[HTML]{FFFFFF}
+        指令流 ROM $\rightarrow$ IR (T2) & \texttt{OE, IR\_CLK (LDIR), PC\_CLK (PC\_INC)} & BUS $\rightarrow$ IR，PC+1 \\
+        \rowcolor[HTML]{E3F2FD}
+        \textbf{数据流} ROM $\rightarrow$ PC (T1) & \texttt{OE, LDPC, AR\_CLK (LDAR)} & PC $\rightarrow$ AR，ROM $\rightarrow$ BUS \\
+        \rowcolor[HTML]{FFFFFF}
+        数据流 ROM $\rightarrow$ PC (T2) & \texttt{OE, LDPC, PC\_CLK (PC\_INC)} & BUS $\rightarrow$ PC \\
+        \bottomrule
+    \end{tabular}
+    \normalsize
+\end{table}
+
+具体分析一条 CPU 指令从取指到执行的全过程，其中最关键的问题是如何令 CPU 根据所取的指令，运行不同的指令周期，以及判断应该执行指令流，还是数据 流。本实验运行“微程序”设计原理来解决这个问题：指令周期本身可以看作是一个“任务”，而其中的指令流（ROM->IR）或数据流（ROM->PC）可以看成是一条“指令”。若干条“指令”组合成不同的“程序”，就可以解决不同的“任务”。
+上述的“指令”就是微指令，组成的“程序”就是微程序。本实验的微指令结构如图 2-36 所示：微指令字长 24 位，通过下址转移方式确定后续运行的微指令，即微指令的 1-5 位表示下一条微指令地址 [uA4, uA0]。而微指令的 6-7 位留给判断字段 Px（其中 P2 位空缺），P1=1，表示本微指令是取指周期的微指令；P1=0，表示本 微指令是执行周期的微指令。微指令的 8-24 位则是微命令字段，微命令即是数据通 路中电平触发的微操作信号（详见上表 2-15）。某位置“1”，表示该位微操作信号有效；反之，置“0”则表示该位微操作信号无效。
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/003.png}
+\end{figure}
+
+因此，前述图 2-35 所示的指令周期中的一个方框在空间上对应一条特定的微指令，在时间上对应该微指令的周期，即微指令周期。图 2-35 中共有四种微指令，如表 12 所示。
+
+\begin{table}[H]
+    \centering
+    \caption{微指令代码表}
+    \label{tab:microcode}
+    \renewcommand{\arraystretch}{1.2}
+    \setlength{\tabcolsep}{3pt}  % 相比前面略放宽
+    \setlength{\arrayrulewidth}{0.6pt}
+    \arrayrulecolor[HTML]{42A5F5}
+    \footnotesize  % 字体比 \scriptsize 大一档（约大 20%）
+    \begin{tabular}{
+        >{\centering\arraybackslash}p{0.8cm} *{24}{>{\centering\arraybackslash}p{0.34cm}}
+    }
+        \toprule
+        \textbf{Addr} & \textbf{24} & \textbf{23} & \textbf{22} & \textbf{21} & \textbf{20} & \textbf{19} & \textbf{18} & \textbf{17} & \textbf{16} & \textbf{15} & \textbf{14} & \textbf{13} & \textbf{12} & \textbf{11} & \textbf{10} & \textbf{9} & \textbf{8} & \textcolor{purple}{\textbf{7}} & \textcolor{purple}{\textbf{6}} & \textcolor{purple}{\textbf{5}} & \textcolor{red}{\textbf{4}} & \textcolor{red}{\textbf{3}} & \textcolor{red}{\textbf{2}} & \textcolor{red}{\textbf{1}} \\
+        \midrule
+        00000 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 1 & \textcolor{purple}{1} & \textcolor{purple}{0} & \textcolor{purple}{0} & \textcolor{red}{0} & \textcolor{red}{0} & \textcolor{red}{0} & \textcolor{red}{0} \\
+        00001 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 1 & \textcolor{purple}{0} & \textcolor{purple}{0} & \textcolor{purple}{0} & \textcolor{red}{0} & \textcolor{red}{0} & \textcolor{red}{0} & \textcolor{red}{0} \\
+        00010 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 1 & \textcolor{purple}{0} & \textcolor{purple}{0} & \textcolor{purple}{0} & \textcolor{red}{0} & \textcolor{red}{0} & \textcolor{red}{0} & \textcolor{red}{1} \\
+        00111 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & \textcolor{purple}{0} & \textcolor{purple}{0} & \textcolor{purple}{0} & \textcolor{red}{0} & \textcolor{red}{0} & \textcolor{red}{0} & \textcolor{red}{0} \\
+        \bottomrule
+    \end{tabular}
+    \normalsize
+\end{table}
+将 CPU 指令周期示意图 2-35 用“微程序”设计原理阐述，可以得到 CPU 指令 的微程序流程图（图 2-37 所示）。图中每一个方框在时间上表示一个微指令周期， 包括了 T1（源部件->总线）和 T2（总线->目标部件）两个周期；在空间上每一个 方框表示一条微指令，通过一系列微操作信号的执行使得数据从某个源部件经过总 线 BUS 到达另一个目标部件。图中每个方框的右上方是当前微指令的地址，右下 方是下一条微指令的地址（简称“下址”）。 
+
+如图 2-37 所示，微程序流程图最上方首先执行的方框是所有 CPU 指令都需要 的取指微指令，即指令流（ROM->IR）。取出指令后， P1 菱形框表示指令译码及 地址转移：CPU 指令集总共有四条不同的指令，必须根据指令的 OP 码的 I7I6I5 位 判断取出的是哪一条 CPU 指令，从而选择菱形框之下的不同路径（入口地址 [00I7I6I5]）继续执行。菱形框之下的每条路径都对应不同 CPU 指令的执行周期， 其中每个方框就是一条执行微指令，即数据流（ROM->PC）。值得注意的是，NOP 指令和 HLT 指令比较特殊，只有取指周期，没有执行周期。NOP 指令的 OP 码是 000，取指后译码得到的执行周期第一条微指令地址仍为[00000]， 即直接返回下一条指令的取指周期。而 HLT 指令的 OP 码是 111，译码后直接令硬件停机。 
+
+在所有路径末尾，最后一条微指令的下址[uA4-uA0]都必须是取指微指令地址 [00000]，即一条 CPU 指令结束后必须返回取指周期，准备取出下一条 CPU 指令。CPU 的运行过程就是不断的循环：取指令、执行指令、取指令、执行指令……。如 图所示。
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.9 \linewidth]{实验4/004.png}
+\end{figure}
+
+负责执行上述微程序流程图的 CPU 部件就是微程序控制器，其结构由控 制存储器、微指令寄存器、微地址寄存器、和地址转移逻辑电路组成，如图所 示。CPU 启动或重启后，微地址寄存器清零，控制存储器从地址[00000]开始读出取 指周期的第一条微指令（注：取指微指令必须从控制存储器首地址[00000]开始）。 如前述图所示，微指令结构包括了控制字段、下址字段 uA4-uA0 和判断字段 (P1)。控制字段直接锁存形成该微指令执行的微命令信号（微操作信号），下址字段锁存微地址寄存器，待到下一个微指令周期开始即可取出下一条微指令。若当前微指令是取指周期末尾微指令，则 P1=1，启动地址转移逻辑，根据指令寄存器 IR 中的 OP 码修改微地址寄存器，转向该指令执行周期第一条微指令。
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{实验4/005.png}
+\end{figure}
+
+微程序控制器电路的控制存储器字长 24 位，由 3 个 2764 芯 MROM1-3 组 成；微指令代码表 2-17 中的四条微指令都存储在控制存储器中，控制存储器的输出 端则连接着微指令寄存器 MDR1-MDR3（由两个 74LS273 寄存器和一个 74LS175 第 6 页 共 10 页 触发器组成）。在 T1 节拍，控制存储器的当前微指令打入微指令寄存器锁存，送 往数据通路执行。然后，部分电平触发的微操作信号（LDIR、PC\_INC）再与 T2 节 拍组合，产生边沿触发信号（IR\_CLK、PC\_CLK），在 T2 周期执行“总线->目标部 件”的操作。 
+如图 所示,微地址寄存器字长五位(MA4-MA0)，由触发器 74LS74 组成， 其输入端通过 NMABUS 总线连接当前微指令的下址字段[uA4-uA0]，其输出端则通 过控制存储器的地址总线 MABUS 送到控制存储器的地址端 A4-A0。而微程序控制 器结构示意图 2-38中的地址转移逻辑其实就是微程序流程图 2-37 中的菱形框 P1， 其逻辑电路由三个三路与非门实现。在取指周期末尾，微指令下址字段本来[00000]； 然而 P1=1，启动地址转移逻辑，根据指令寄存器 IR 的 OP 码（I7I6I5 位）生成 信号 ，强制把微地址寄存器 MA4-MA0 置位为[00I7I6I5]，即该指令执行 周期的第一条微指令地址。
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/006.png}
+\end{figure}
+
+微程序的地址转移过程需要在微指令周期增加 T3 和 T4 两个周期。在 T3 周 期，当前微指令的下址字段[uA4-uA0]通过 NMABUS 总线打入微地址寄存器 MA4-MA0（如图 2-40 所示），进而通过地址总线 MABUS 送往控制存储器地址端， 使其输出下一条微指令。在 T4 周期，若当前微指令是执行周期微指令，则 P1=0，无任何操作；若当前微指令是取指周期微指令，则 P1=1，触发地址转移逻辑，重置微指令地址，跳转到当前指令的执行周期入口。 
+
+因此，如图 2-41（右）所示，一条微指令的运行过程可以看成是一个简化的 Moore 状态机：4 个周期{T1,T2,T3,T4}分别对应四个状态[Tx]，每个状态[Tx]中完成相应的任务，状态“T1-> T4”的一次循环即是微指令从取指、判断（分支）到执行的全过程。
+
+综上所述，一条 CPU 指令即是一段微程序，包含了若干条微指令（其中至少有一条取指微指令）。每条微指令又由一系列并行输出的微命令信号构成。从时间的角度来看，如图 2-41（左）所示：每个指令周期都包含了若干等长的微指令周期（即 机器周期），其中必有一个取指微指令周期；每个微指令周期又包含了等长的四个 Tx 节拍。在每个微指令周期中，微指令“状态机”周而复始在四个状态[Tx]间顺序转移，如图 2-41（右）所示。在每个状态[Tx]中，状态信号 Tx 与当前微指令寄 存器并行输出的微命令信号结合，在数据通路上完成一系列的微操作，实现状态[Tx]方框中所描述的任务。
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/007.png}
+\end{figure}
+
+本实验的时序发生器电路中 CLK 为全系统的基准时钟信号，可以由方波信号 AUTO\_CLK 提供（双击信号源可以自行选择方波信号频率），或者通过人工操作按 键 MANUAL\_CLK 手动步进；移位寄存器 74LS194 用来作为节拍生成器：当 HLT=1 且 RESET=0，则 74LS194 状态{S0,S1}={1,0}；SR=T4，74LS194 是循环右移模式。以 CLK 为基准时钟，74LS194 周而复始地发送节拍信号 T1-T4。每个节 拍信号 Tx 对应上图 2-40（右）所示“状态机”的状态[Tx]，时钟 CLK 驱动其状态转移：T1->T2->T3->T4->T1->……“T1->T4”的一次循环称为一个 CPU 周期（即 微指令周期）。 
+时序发生器还提供了硬件电路实现 HLT 指令的停机功能（即“断点”）。当指令 寄存器 IR 的 OP 码 I7I6I5=111 的时候，硬件电路生成  。此时，74LS194 状 态{S0,S1}={0,0}，工作模式是保持，输出{T1,T2,T3,T4}={0,1,0,0}，停机在 HLT 指 令的取指周期 T2 节拍上。 
+
+此外，为了观测微程序的运行，时序发生器提供了一个由 T1 上升沿驱动的 74LS192 计数器 MICRO-I，通过数码管显示当前运行第几条微指令。 启动仿真后，CPU 初始化过程如下所示： 
+
+\begin{enumerate}
+    \item  时钟 CLK 接在 MANUAL\_CLK 端，令 $RESET=1$，则 $\overline{CLR}=0$ ，清零微地址寄存器 MAx（x=1，2，3）和指令寄存器 IR。此时，$\overline{HLT}=1$  ，74LS194 状态{S0,S1}={1,1}， 工作模式是送数。
+    \item 手动按钮 MANUAL CLK, 令CLK 端上升沿跳变，节拍{T1,T2,T3,T4}={1,0,0,0}。 
+    \item 令 RESET=0，74LS194 恢复循环右移模式，进入第一条指令的取指周期节拍时序。
+\end{enumerate}
+
+跳出 HLT 指令“断点”的重启过程则有所简化，只需要上述步骤 1 和 3，且 74LS194 恢复循环右移模式（跳出“断点”）后进入的是 HLT 指令后续下一条指令的取指周期。
+
+\section{实验步骤}
+\begin{enumerate} 
+    \item 根据微指令代码表可以编写下列微程序，编译并生成三个 HEX 文 件，分别烧写到控制存储器 EPROM1、EPROM2 及 EPROM3。
+    \begin{figure} [H]
+        \centering
+        \includegraphics[width=0.95\linewidth]{实验4/008.png}
+    \end{figure}
+    \item 2.如下所示的机器语言源程序，生成 HEX 文件烧写到程序存 储器 PROGRAM 中（编译和烧写 asm 文件的方法参见“存储器实验： ROM 批量导入数据”）。
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{实验4/009.png}
+\end{figure}
+    \item 启动仿真前，时钟信号 CLK 接在 MANUAL\_CLK 端；启动仿真，使能复位信号 RESET=1，然后手动按钮 MANUAL\_CLK，令时钟信号 CLK 上升沿 跳变，初始节拍{T1,T2,T3,T4}={1,0,0,0}；最后恢复复位信号 RESET=0，初始化过程完成。
+    \item 手动按钮 MANUAL\_CLK，令时钟信号 CLK 形成脉冲，单步执行上述机器语言程序。在 JMP1 或 JMP2 指令的指令周期中，对照微程序流程图， 观察每一条微指令的作用，以及单步执行的结果（例如寄存器 AR、IR、 PC 及总线 BUS 上的数据）。 
+    \item 时钟信号 CLK 改接在 AUTO-CLK 信号源（主频 10Hz），程序会自动运行到 HLT 指令“断点”暂停。查看“断点”处的微指令周期数指示，以及寄存器 AR、 IR、PC及总线 BUS 上的数据。然后，使能复位信号 RESET“0->1->0”， 跳出“断点”， 进入 HLT 指令的后续下一条指令继续运行。
+    \textbf{实验2:新指令JMP3} \\
+    增加一条二次间接寻址的跳转指令 JMP3，如下所示。请补充微程序流程及微指令代码表（新增微指令地址[00011]），实现下述 JMP3 指令的功能。
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/010.png}
+\end{figure}
+    编译如下所示的机器语言源程序，生成 HEX 文件烧写到程序存储器PROGRAM 中（编译和烧写asm文件的方法参见“ 存储器实验：ROM 批量导入数据”）。
+    \begin{figure} [H]
+        \centering
+        \includegraphics[width=0.5\linewidth]{实验4/011.png}
+    \end{figure}
+    参照实验 1 所述的初始化、手动单步执行的方法，单步执行上述机器语言程序。 在 JMP3 指令的指令周期中，对照其微程序流程图，观察每一条微指令的作用，以及单步执行的结果（例如寄存器 AR、IR、PC 及总线 BUS 上的数据）。 
+    参照实验 1 所述的自动运行以及跳出“断点”的方法，自动运行上述机器语言程序到 HLT 指令“断点”暂停。查看“断点”处的微指令周期数指示，以及寄存器 AR、IR、PC 及总线 BUS 上的数据。
+    
+\end{enumerate}
+
+\section{实验结果}
+\subsection*{1.手动模式下观察结果：}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/012.png}
+    \caption{手动模式STEP1}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/013.png}
+    \caption{ 手动模式STEP2}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/014.png}
+    \caption{ 手动模式STEP3}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/015.png}
+    \caption{ 手动模式STEP4}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/016.png}
+    \caption{ 手动模式STEP5}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/017.png}
+    \caption{ 手动模式STEP6}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/018.png}
+    \caption{ 手动模式STEP7}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/019.png}
+    \caption{ 手动模式STEP8}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/020.png}
+    \caption{ 手动模式STEP9}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/021.png}
+    \caption{ 手动模式STEP10}
+\end{figure}
+
+\begin{enumerate}
+    \item T1阶段：控制储存器(CM)的当前微指令打入伪指令锁存器中锁存；
+    \item T2阶段：执行总线BUS目标部件的操作；
+    \item T3阶段：当前微指令的下址字段00000通过NMABUS总线打入微地址寄存器MA4-MA0，进而通过地址总线MABUS送往控制存储器地址段，使其输出下一条微指令。
+    \item T4阶段：地址从20重置为06，跳转至当前指令的执行周期入口。
+后续重复循环。
+
+2.自动模式下观察结果：
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/022.png}
+    \caption{ 自动模式STEP1}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/023.png}
+    \caption{ 自动模式STEP2}
+\end{figure}
+
+\end{enumerate}
+
+\section{思考题}
+
+\subsection*{1. 微程序版本 CPU 最多有多少条微指令？最多有多少条 CPU 指令？微指令和 CPU 指令的容量分别由什么因素限定？}
+
+
+\begin{enumerate}
+    \item \textbf{微指令数量}：
+
+    在本实验中，微程序控制器中的微指令数量由 \textbf{微地址的位数} 决定。微指令的地址字段共为 17 位（由 24 位微指令中除去 8 位操作控制段后剩余的地址段，即 $24 - 8 + 1 = 17$），因此：
+
+    \[
+    \text{最多可支持的微指令数量} = 2^{17} = 131072 \text{ 条}
+    \]
+
+    \item \textbf{CPU 指令数量}：
+
+    微程序版 CPU 的指令数量由 \textbf{操作码（OP 码）的位数} 决定。本实验中操作码位宽为 3 位，因此最多支持：
+
+    \[
+    \text{最多可支持的 CPU 指令数量} = 2^3 = 8 \text{ 条}
+    \]
+
+    \item \textbf{容量的限定因素}：
+
+    \begin{itemize}
+        \item 微指令容量：由 \textbf{微地址字段的位宽} 决定。位数越多，可寻址的微指令空间越大；
+        \item CPU 指令容量：由 \textbf{操作码位数} 决定。操作码位宽越长，可表示的指令种类越多；
+        \item 在实际设计中，微指令容量还可能受控存储器（如 ROM）容量的物理限制。
+    \end{itemize}
+\end{enumerate}
+\subsection*{2. 微程序控制器的“状态机”可否简化为三个节拍 \{T1, T2, T3\} 来完成整个微指令周期？}
+
+
+不可以将微程序控制器的微指令周期简化为仅包含三个节拍 \{T1, T2, T3\}。
+
+\begin{itemize}
+    \item 微程序控制器通常采用 \textbf{四个时序节拍}来完成一条微指令的完整执行流程，即：
+    \[
+    \text{\{T1, T2, T3, T4\}}
+    \]
+    其中，各阶段含义如下：
+
+    \begin{enumerate}
+        \item \textbf{T1 — 取指周期}：从控制存储器中读取当前微地址所对应的微指令内容，并加载至微指令寄存器（CBR）；
+        \item \textbf{T2 — 译码周期}：对微指令内容进行译码，并产生控制数据通路的信号；
+        \item \textbf{T3 — 执行周期}：根据控制信号，触发操作单元执行数据传送、算术运算等微操作；
+        \item \textbf{T4 — 地址转移周期}：根据微指令中的跳转字段，完成下一条微地址的更新，为下一个微指令周期做准备。
+    \end{enumerate}
+
+    \item 若强行省略 T4，则微地址转移过程无法完成，控制器将无法跳转到下一条微指令，导致微程序无法顺利执行。
+
+    \item 因此，\textbf{T4 是确保微程序控制器正常运行所必需的时序阶段}，不可省略。
+\end{itemize}
+
+\vspace{0.5em}
+
+综上，微程序控制器的微指令周期必须包括 \textbf{取指、译码、执行、地址转移} 四个阶段，简化为 \{T1, T2, T3\} 会造成系统控制流程中断，降低可靠性和正确性。
+
+\subsection*{3. 在实验的 CPU 模型机上扩展 MOV/SET 指令及其微程序应如何设计？}
+
+
+为扩展 CPU 的功能，本实验在原有模型的基础上，新增两个寄存器 \texttt{R1} 和 \texttt{R2}（分别由 74LS173 芯片实现），并引入一个与数据总线连接的 8 位拨码开关，用于输入立即数 \texttt{IMM}。在此基础上，设计并实现如下两条新指令：
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/024.png}
+\end{figure}
+\begin{itemize}
+    \item \textbf{MOV RA, RB}：实现寄存器到寄存器的数据传送；
+    \item \textbf{SET RA, IMM}：实现立即数到寄存器的数据加载。
+\end{itemize}
+
+\vspace{0.8em}
+为实现上述指令，需要从硬件与微程序两个方面进行扩展：
+
+\subsubsection*{（1）硬件扩展设计}
+
+\begin{itemize}
+    \item 新增寄存器：增加两个 \textbf{74LS173} 作为寄存器 \texttt{R1} 和 \texttt{R2}；
+    \item 控制信号设计：
+    \begin{itemize}
+        \item \texttt{R1\_EN}, \texttt{R2\_EN}：用于控制 R1/R2 向总线输出；
+        \item \texttt{R1\_CLK}, \texttt{R2\_CLK}：用于控制 R1/R2 从总线加载数据；
+        \item \texttt{SW\_EN}：用于使能拨码开关，将立即数输出至总线；
+    \end{itemize}
+    \item 数据总线连接：R1、R2 以及拨码开关的输出均通过三态门连接到总线。
+\end{itemize}
+
+\subsubsection*{（2）微程序控制逻辑}
+
+\textbf{MOV RA, RB 指令实现}（例如 MOV R1, R2）：
+
+\begin{itemize}
+    \item T1：激活 \texttt{R2\_EN}，将 R2 内容输出到 BUS；
+    \item T2：激活 \texttt{R1\_CLK}，将 BUS 数据写入 R1；
+\end{itemize}
+
+\textbf{SET RA, IMM 指令实现}（例如 SET R1, IMM）：
+
+\begin{itemize}
+    \item T1：激活 \texttt{SW\_EN}，将拨码开关的立即数输出至 BUS；
+    \item T2：激活 \texttt{R1\_CLK}，将 BUS 数据写入 R1；
+\end{itemize}
+
+\subsubsection*{（3）指令编码设计}
+
+根据汇编指令与编码格式，指令的操作码设计如下：
+
+\begin{itemize}
+    \item MOV 指令的 OP 码为 \texttt{0110}，格式为：
+    \[
+    \texttt{I}_7 \texttt{I}_6 \texttt{I}_5 \texttt{I}_4 = 0110,\quad 
+    \texttt{I}_3 \texttt{I}_2 = \texttt{RA},\quad 
+    \texttt{I}_1 \texttt{I}_0 = \texttt{RB}
+    \]
+    
+    \item SET 指令的 OP 码为 \texttt{0011}，格式为：
+    \[
+    \texttt{I}_7 \texttt{I}_6 \texttt{I}_5 \texttt{I}_4 = 0011,\quad 
+    \texttt{I}_3 \texttt{I}_2 = \texttt{RA},\quad 
+    \texttt{IMM} = \text{8 位立即数输入}
+    \]
+\end{itemize}
+
+\subsubsection*{（4）控制存储器中微程序设计}
+
+需在控制存储器（ROM）中为 MOV 和 SET 指令添加新的微程序，并在指令译码模块中补充它们的跳转入口地址，确保微程序控制器能根据 OP 码正确调度微指令序列。
+
+\vspace{0.8em}
+\textbf{结论：}通过增加寄存器与拨码输入装置，并设计相应的控制信号与微操作时序，能够在本实验平台上扩展实现 MOV 与 SET 指令，并纳入微程序控制框架中统一调度执行。
+
+
+\subsection*{4. 如何基于已有电路，利用 74LS181 运算器扩展实现 ADD、SUB、AND、OR、XOR 等运算指令？}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=1\linewidth]{实验4/025.png}
+\end{figure}
+在完成 MOV 与 SET 指令实现的基础上，若需支持更多的算术与逻辑运算操作，可引入一片 \textbf{74LS181 运算器（ALU）}，并通过控制信号对其功能进行配置，从而扩展 CPU 的指令集，实现如下 5 类指令：
+
+\begin{itemize}
+    \item \textbf{ADD RA, RB}：RA ← RA + RB
+    \item \textbf{SUB RA, RB}：RA ← RA − RB
+    \item \textbf{AND RA, RB}：RA ← RA ∧ RB
+    \item \textbf{OR\ \ \ RA, RB}：RA ← RA ∨ RB
+    \item \textbf{XOR RA, RB}：RA ← RA ⊕ RB
+\end{itemize}
+
+\subsubsection*{（1）硬件连接与功能设计}
+
+\begin{itemize}
+    \item ALU 的 \textbf{A、B 输入端}分别连接到 R1、R2 的输出；
+    \item ALU 的 \textbf{F0--F3 控制端}用于选择运算类型（如加法、减法、逻辑操作）；
+    \item ALU 的 \textbf{输出端接入 BUS}，通过 \texttt{ALU\_EN} 控制是否输出结果；
+    \item 运算结果将通过 BUS 写回目标寄存器（如 R1），写入由 \texttt{R1\_CLK} 控制。
+\end{itemize}
+
+\subsubsection*{（2）微程序控制流程}
+
+以 \textbf{ADD R1, R2} 为例，其微程序执行过程如下：
+
+\begin{itemize}
+    \item \textbf{T1}：使能 R1 与 R2 输出，数据加载至 ALU；设置 F0–F3 控制信号，选择加法模式；
+    \item \textbf{T2}：激活 \texttt{ALU\_EN}，将结果输出到 BUS，同时激活 \texttt{R1\_CLK}，将结果写入 R1；
+\end{itemize}
+
+其他指令（如 SUB、AND、OR、XOR）仅需改变 F0~F3 的组合模式，控制 ALU 执行不同运算。
+
+\subsubsection*{（3）操作码与格式说明}
+
+根据汇编格式与实验编码表，新增指令的操作码设计如下：
+
+\begin{table}[H]
+    \centering
+    \caption{算术与逻辑指令编码格式}
+    \label{tab:alu-instructions}
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{4pt}
+    \small
+    \begin{tabular}{
+        >{\centering\arraybackslash}p{3cm}
+        >{\centering\arraybackslash}p{4.5cm}
+        >{\centering\arraybackslash}p{2.5cm}
+        >{\centering\arraybackslash}p{1.5cm}
+        >{\centering\arraybackslash}p{1.5cm}
+    }
+        \toprule
+        \textbf{汇编助记符} & \textbf{功能} & \texttt{I7 I6 I5 I4} & \texttt{I3 I2} & \texttt{I1 I0} \\
+        \midrule
+        ADD RA, RB & (RA) + (RB) → RA & 1101 & RA & RB \\
+        SUB RA, RB & (RA) − (RB) → RA & 1100 & RA & RB \\
+        AND RA, RB & (RA) ∧ (RB) → RA & 1110 & RA & RB \\
+        OR\ RA, RB & (RA) ∨ (RB) → RA & 1111 & RA & RB \\
+        XOR RA, RB & (RA) ⊕ (RB) → RA & 1011 & RA & RB \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection*{（4）控制存储器与跳转逻辑调整}
+
+在控制存储器中为每条新指令分配微程序入口地址，并在指令译码模块中设置操作码匹配逻辑与跳转路径，以确保 CPU 能根据 \texttt{I[7:4]} 自动调度对应的微程序。
+
+\vspace{0.5em}
+\textbf{结论：}通过引入 74LS181 运算器，结合已有寄存器资源、数据总线、微程序控制器以及新的微操作信号，即可高效实现基本的 ALU 指令，显著增强了 CPU 的计算能力。
+
+\section{致谢}
+
+在《计算机组成与体系结构实验》课程的学习与实践过程中，我衷心感谢\textbf{王国华}老师的悉心指导。他严谨而深入的教学风格，使我对计算机系统的基本原理、硬件结构与实验方法有了系统而全面的理解，为我顺利完成本实验打下了坚实的基础。
+
+同时，我特别感谢本课程实验环节中的\textbf{助教老师郭思乐}，他在实验过程中提供了耐心细致的答疑与悉心指导，帮助我及时发现并解决问题，显著提升了我的电路分析能力与硬件实现能力。
+
+此外，我还要感谢曾经授课的以下老师们，是他们的教学为我理解计算机组成与体系结构提供了必备的理论与工程基础：
+\begin{itemize}
+    \item 贾亚晖老师——在\textit{数据结构}课程中讲授的树、图、队列、栈等基础数据结构及其算法实现，为理解计算机系统中的存储管理、指令调度与缓存优化提供了关键支持。
+    \item 董敏、张怀东老师——在\textit{C++高级语言程序设计}课程中讲授的面向对象编程、模板、STL与底层内存操作，为实验中理解汇编语言、指令执行与机器语言之间的关系打下了坚实的编程基础。
+    \item 靳战鹏老师——在\textit{数字电路}课程中讲授的逻辑设计、组合与时序电路，为理解加法器、寄存器、计数器等硬件模块奠定了坚实的数字电路基础。
+\end{itemize}
+
+正是这些课程在数学、编程、电子、计算机等多个层面为我奠定了坚实基础，为我顺利完成计算机组成与体系结构实验提供了全面支持。
+
+
+
+
+
+\end{document}
+

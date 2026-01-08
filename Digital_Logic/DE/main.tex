@@ -1,0 +1,779 @@
+%author：guhaoyu
+%date:December2024
+
+\documentclass[a4paper,12pt]{article}
+\usepackage{geometry}       % 页面设置
+\usepackage{setspace}       % 行距设置
+% \usepackage{fontspec}      % 字体支持（需要 xelatex 或 lualatex 编译）
+\usepackage{ctex}           % 字体支持
+
+\usepackage{graphicx}       % 插图支持
+\usepackage{titlesec}       % 标题格式
+\usepackage{enumerate}      % 列表扩展
+\usepackage{enumitem}  % 加入导言区
+\usepackage{indentfirst}    % 首行缩进
+\usepackage{multirow}       % 支持合并行
+\usepackage{makecell}       % 设置居中情况
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{minted}
+\usepackage{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{float} % 导言区引入 float 宏包
+
+
+\usepackage{tcolorbox}
+\usepackage[colorlinks=true, linkcolor=black]{hyperref}
+\usepackage{bookmark}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\usepackage[ttdefault=true]{AnonymousPro}
+% something NOT relevant to the usage of the package.
+\usepackage{url}
+\renewcommand{\arraystretch}{1.5} % 设置行高
+\setstretch{1.2}  % 仅用于 enumerate 的行距
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}       % 支持 \toprule, \midrule, \bottomrule 等
+\usepackage{array}          % 支持列格式 >{\centering\arraybackslash}p{}
+\usepackage{fancyhdr}
+
+% 英文字体：Palatino（用于正文与数学）
+\usepackage{fontspec}              % 保证用 XeLaTeX/LuaLaTeX
+\setmainfont{Times New Roman}      % 设置英文字体为 Times New Roman
+\renewcommand{\thesection}{\chinese{section}、}
+% % 中文字体：使用你上传的 NotoSansSC-Regular.ttf
+% \usepackage{fontspec}
+
+\usepackage{caption}
+\captionsetup[table]{position=bottom}  % table 类的 caption 都放在底部
+% 设置整个文档的首行缩进为 2em
+\setlength{\parindent}{2em}
+% \setCJKmainfont{NotoSansSC-Regular}[Path=./]
+% \setCJKsansfont{NotoSansSC-Regular}[Path=./]
+% \setCJKmonofont{NotoSansSC-Regular}[Path=./]
+
+% 自定义浅蓝色
+\definecolor{darkgreen}{rgb}{0,0.5,0}
+\definecolor{lightgray}{rgb}{0.96,0.96,0.96}
+\definecolor{keywordblue}{rgb}{0.2,0.2,0.7}
+\definecolor{stringred}{rgb}{0.7,0,0}
+\definecolor{commentgray}{rgb}{0.4,0.4,0.4}
+% 默认 lstset，用于 MATLAB 或通用代码
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{listings}
+% ================= 字体设置 =================
+
+% 字体设定（路径和名称与你上传一致）
+\newfontfamily\codeenglishfont{LucidaConsole-Regular}[Path=./]
+\newfontfamily\codechinesefont{JetBrainsMono-Regular}[Path=./]
+
+\renewcommand{\cftsecfont}{\heiti}
+\renewcommand{\cftsecpagefont}{\heiti}
+
+\renewcommand{\contentsname}{\textbf{目录}}
+\usepackage{tocloft}
+\setlength{\cftbeforesecskip}{10pt} % section 项之前的间距
+\renewcommand{\cftdotsep}{1} % 默认是 4，值越小点越密
+% 字体设定（Lucida Console 用于英文）
+\usepackage{fontspec}
+
+% 英文代码字体（你上传的字体）
+
+% 中文使用 Overleaf 默认字体（如 Noto Sans CJK SC）
+\newcommand{\codefontzh}{%
+  \fontspec{Times New Roman}\CJKfamily{song}%
+}
+
+
+
+% 页面边距设置
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+% 行距设置
+%\setstretch{1.0}
+% 行距设置：设置固定行距为 20 磅
+\setlength{\baselineskip}{20pt}
+\setcounter{page}{0}
+% 英文论文字体设置
+% \renewcommand{\rmdefault}{ptm} % 设置为 Times New Roman
+
+\titleformat{\section}{\heiti\zihao{-3}}{\thesection}{0.3em}{}       % 小三号黑体，不加粗
+\titleformat{\subsection}{\heiti\zihao{4}}{\thesubsection}{0.3em}{}  % 小四号黑体，不加粗
+% 英文论文标题格式设置
+% 14号字加粗
+%\titleformat{\section}{\bfseries\fontsize{14pt}\selectfont}{\thesection}{1em}{}
+% 14号字加粗
+%\titleformat{\subsection}{\bfseries\fontsize{14pt}\selectfont}{\thesubsection}{1em}{}  
+\usepackage{tocloft}
+\setlength{\cftsecnumwidth}{3em}  % 默认是 2.5em，你可以试试 3em 或更大
+% 中文论文字号设置
+\newcommand{\mytitlefont}{\fontsize{16pt}\selectfont\bfseries}  % 题目：三号字加粗
+\newcommand{\mysectionfont}{\fontsize{14pt}\selectfont\bfseries}  % 标题行：小四号字加粗
+\newcommand{\mytextfont}{\fontsize{12pt}\selectfont}  % 正文：小四号字
+% 英文论文字号设置
+%\newcommand{\mytitlefont}{\fontsize{18pt}\selectfont\bfseries}  % 题目：18号字加粗
+%\newcommand{\mysectionfont}{\fontsize{14pt}\selectfont\bfseries}  % 标题行：14号字加粗
+%\newcommand{\mytextfont}{\fontsize{12pt}\selectfont}  % 正文：12号字
+
+% 首行缩进
+\setlength{\parindent}{2em}
+\setcounter{tocdepth}{2}  % 目录仅包含 section 和 subsection
+\lstset{
+  backgroundcolor=\color{white!96!gray},
+  basicstyle=\codefontzh\fontsize{10pt}{11.3pt}\selectfont,
+  keywordstyle=\color{blue},
+  commentstyle=\color{darkgreen}\itshape,
+  stringstyle=\color{violet},
+  breaklines=true,
+  showstringspaces=false,
+  columns=flexible,
+  frame=single,
+  numbers=none,
+  captionpos=t
+}
+
+\lstdefinestyle{white!95!gray}{
+  language=Python,
+  backgroundcolor=\color{lightgray},
+  basicstyle=\codefontzh\fontsize{10pt}{11pt}\selectfont,
+  keywordstyle=\color{keywordblue}\bfseries,
+  commentstyle=\color{commentgray}\itshape,
+  stringstyle=\color{stringred},
+  breaklines=true,
+  showstringspaces=false,
+  columns=flexible,
+  frame=single,
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  captionpos=t
+}
+
+
+
+% 文档开始
+\begin{document}
+
+\thispagestyle{empty}
+\begin{center}
+    \vspace*{1em}
+    % 校徽（注意替换路径和文件名）
+    \includegraphics[width=12cm]{picture/GZIC.png} \\[8em]
+
+    {\fontsize{42pt}{24pt} \selectfont \heiti 实\ 验\ 报\ 告} \\[12em]
+
+    \renewcommand{\arraystretch}{2.3}
+    \hspace*{1cm}
+\begin{tabular}{@{}rl@{}}
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti 课程名称： & \fontsize{14.6pt}{15.2pt}\selectfont\songti 《数字逻辑电路实验》 \\
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti 学生姓名： & \fontsize{14.6pt}{15.2pt}\selectfont\songti 顾昊瑜 \\
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti 学号：     & \fontsize{14.6pt}{15.2pt}\selectfont\songti 202364820071 \\
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti 专业班级： & \fontsize{14.6pt}{15.2pt}\selectfont\songti 人工智能二班 \\
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti 开课学期： & \fontsize{14.6pt}{15.2pt}\selectfont\songti 2024--2025 学年度第二学期 \\
+\end{tabular}
+    \vfill
+    {\songti \large 未来技术学院} \\[0.5em]
+    {\songti \large 2025 年 05 月}
+\end{center}
+
+
+\newpage
+{
+\large
+\tableofcontents
+}
+\newpage
+
+
+\pagestyle{fancy}
+
+% 清除默认样式
+\fancyhf{}
+
+% 设置页眉
+\fancyhead[L]{\fontsize{10.5pt}{11.5pt}\selectfont 数字逻辑电路实验}
+\fancyhead[C]{}
+\fancyhead[R]{\fontsize{10.5pt}{11.5pt}\selectfont 顾昊瑜\quad 202364820071}
+
+% 设置页脚（居中页码）
+\fancyfoot[C]{\thepage}
+
+\begin{center}
+    {\heiti\LARGE 实验一\ \  \ \ 门电路的基础测量}
+    
+    \vspace{1cm}
+
+\begin{tabular}{>{\heiti}r l >{\heiti}r l}
+    专业/班级： & 2023级人工智能二班 & 姓名： & 顾昊瑜 \\
+    地点： & D3-d311\quad7号实验台 & 考勤： & \\
+    实验日期与时间： & 2024.5.22 & 评分： & \\
+    预习检查记录： & & 实验教师： & 陈宇清 \\
+\end{tabular}
+\end{center}
+
+\section{实验目的}
+\begin{enumerate}[label=（\arabic*）,]
+    \item 熟悉集成门电路的逻辑功能和测试方法。
+    \item 掌握Quartus II图形输入仿真的基本方法。
+    \item 复习与非门电压传输特性曲线的物理含义，熟悉$V_{OH}$、$V_{OL}$ 的含义。
+    \item 理解仿真波形与真值表之间的对应关系，能够根据波形图列出其真值表，并进而推导出其逻辑功能。
+\end{enumerate}
+
+\section{实验原理}
+
+
+
+
+\begin{enumerate}[label=（\arabic*）,itemsep=1em]  % 保持默认缩进，仅控制条目间距
+  \item \songti \textbf{数字逻辑基础}
+
+    \vspace{0.2em}  % 小标题与正文的垂直间距
+
+    数字逻辑是使用二进制数字（0 和 1）来表示和处理信息的科学。其中，逻辑运算包括基本的逻辑功能，如 AND（与）、OR（或）、NOT（非）、NAND（与非）、NOR（或非）、XOR（异或）和 XNOR。
+
+  \item \songti \textbf{逻辑门电路}
+
+    \vspace{0.2em}
+
+    逻辑门是实现基本逻辑运算的电子电路，是构成更复杂数字电路的基本单元。每个逻辑门根据输入信号的组合产生一个输出信号，这些逻辑关系可以通过真值表来描述。
+
+  \item \songti \textbf{TTL 集成电路}
+
+    \vspace{0.2em}
+
+    TTL（Transistor-Transistor Logic）是一种广泛使用的数字逻辑技术，使用双极型晶体管来实现逻辑门。TTL 集成电路具有确定的逻辑电平阈值，包括高电平（逻辑“1”）和低电平（逻辑“0”）。
+
+  \item \songti \textbf{芯片使用}
+
+    \vspace{0.2em}
+
+    芯片管脚的识别方法是：将集成块正面（有字的一面）对准使用者，以左边凹口或小标志点“$\cdot$”为起始脚，从下往上按逆时针方向依次编号为 1、2、3、…n 脚。以与非门 74LS00 为例，其逻辑图如图 1 所示。\\
+    \begin{figure} [H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{DE/01.png}
+        \caption{74LS00逻辑图}
+        \label{fig:enter-label}
+    \end{figure}
+    其中 Vcc 为 5V 电源，GND 表示接地端。每个与非门有两个输入端和一个输出端（如选择 1、2 脚为输入，则 3 脚为输出）。
+
+  \item \songti \textbf{逻辑测试}
+
+    \vspace{0.2em}
+
+    逻辑测试分为静态和动态两种方法。静态测试是在直流或固定频率下测试逻辑门行为；动态测试则输入时变信号（如方波）以评估逻辑门对不同频率信号的响应。以 74LS00 为例，其静态测试电路连接如图 2 所示。
+
+  \item \songti \textbf{Quartus II 仿真软件的使用}
+
+    \vspace{0.2em}
+
+    Quartus II 是一款功能强大的 FPGA 设计软件。通过图形输入，用户可以构建电路图，并使用仿真功能来模拟电路的工作过程。
+\end{enumerate}
+
+\section{实验设备}
+\begin{itemize}
+  \item 双踪示波器
+  \item 函数信号发生器
+  \item 直流稳压电源
+  \item 电子实验箱
+  \item 与非门 74LS00
+  \item 异或门 74LS86
+  \item 或门 74LS32
+  \item 或非门 74LS02
+  \item 非门 74LS00
+\end{itemize}
+
+% 实验注意事项
+\section{实验注意事项}
+
+\begin{enumerate}[label=（\arabic*）, leftmargin=*, itemsep=0.8em]
+  \item 在实验开始前，确保所有设备（示波器、函数信号发生器、直流稳压电源等）均处于良好状态并正确连接。
+  \item 实验所用电源的输出电压为 5V，注意选择正确的电源，避免损坏集成电路。
+  \item 在使用集成电路芯片时，要轻拿轻放，确保芯片正确插入到电子实验箱中的电路板上，避免对芯片造成物理损伤。
+  \item 实验过程中，如果怀疑仪器或集成电路有问题，应找老师解决，不要自行更换仪器或拔插集成电路。
+  \item 实验数据须经老师检查后才能拆除实验电路。
+  \item 实验完成后须关闭电源，并整理好实验台。
+\end{enumerate}
+
+\newpage
+
+
+% 后续所有章节都用无编号的 section*
+% --------------------------------------------------
+% 五、实验过程与实验数据
+% --------------------------------------------------
+\section{实验过程与实验数据}
+
+
+% --------- 导言区确保已加载以下宏包 ----------
+% \usepackage{enumitem}
+% \usepackage{float}
+% \usepackage{xcolor,colortbl}
+% \usepackage{array}
+% -----------------------------------------------
+首先，将芯片安装到合适的位置，然后采用下图的接线方法连接：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{DE/08.JPG}
+    \caption{接线图}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\subsection*{1. 静态逻辑测试}
+
+\begin{enumerate}[label=（\arabic*）, leftmargin=3em, itemsep=1em]
+  \item \textbf{与非门逻辑测试}：在TTL集成电路芯片74LS00中选择一个与非门，将其两个输入端A、B接电平开关（注意芯片要接工作电源），输出端Y接指示灯，拨动电平开关，输入4种不同的组合电平，如图3所示，观察并记录结果到其真值表中，如表1所示。
+    \begin{figure} [H]
+        \centering
+        \includegraphics[width=0.4\linewidth]{DE/03.png}
+        \caption{与非门}
+        \label{fig:enter-label}
+    \end{figure}
+    \begin{table}[H]
+      \centering
+      \caption{与非门静态逻辑测试真值表}
+      \label{tab:static_nand}
+      \renewcommand{\arraystretch}{1.5}
+      \setlength{\arrayrulewidth}{0.75pt}
+      \arrayrulecolor[HTML]{42A5F5}
+      \begin{tabular}{>{\centering\arraybackslash}p{2cm}
+                      >{\centering\arraybackslash}p{2cm}
+                      >{\centering\arraybackslash}p{2cm}}
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{A} & \textbf{B} & \textbf{Y} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        0 & 0 & 1 \\
+        \rowcolor[HTML]{FFFFFF}
+        0 & 1 & 1 \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 0 & 1 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 1 & 0 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+    根据表1中Y的输出结果，可以验证与非门的逻辑测试结果正确。
+
+  \item \textbf{异或门逻辑测试}：在TTL集成电路芯片74LS86中选择一个异或门进行测试，方法同（1），观察并记录结果到其真值表中，如表2所示。
+
+    \begin{table}[H]
+      \centering
+      \caption{异或门静态逻辑测试真值表}
+      \label{tab:static_xor}
+      \renewcommand{\arraystretch}{1.5}
+      \setlength{\arrayrulewidth}{0.75pt}
+      \arrayrulecolor[HTML]{42A5F5}
+      \begin{tabular}{>{\centering\arraybackslash}p{2cm}
+                      >{\centering\arraybackslash}p{2cm}
+                      >{\centering\arraybackslash}p{2cm}}
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{A} & \textbf{B} & \textbf{Y} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        0 & 0 & 0 \\
+        \rowcolor[HTML]{FFFFFF}
+        0 & 1 & 1 \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 0 & 1 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 1 & 0 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+    根据表2中Y的输出结果，可以验证异或门的逻辑测试结果正确。
+  \item \textbf{或门（74LS32）逻辑测试}：在TTL集成电路芯片74LS32中选择一个或门进行测试，方法同（1），观察并记录结果到其真值表中，如表3所示。
+
+    \begin{table}[H]
+      \centering
+      \caption{或门（74LS32）静态逻辑测试真值表}
+      \label{tab:static_or}
+      \renewcommand{\arraystretch}{1.5}
+      \setlength{\arrayrulewidth}{0.75pt}
+      \arrayrulecolor[HTML]{42A5F5}
+      \begin{tabular}{>{\centering\arraybackslash}p{2cm}
+                      >{\centering\arraybackslash}p{2cm}
+                      >{\centering\arraybackslash}p{2cm}}
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{A} & \textbf{B} & \textbf{Y} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        0 & 0 & 0 \\
+        \rowcolor[HTML]{FFFFFF}
+        0 & 1 & 1 \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 0 & 1 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 1 & 1 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+根据表3中Y的输出结果，可以验证或门的逻辑测试结果正确。
+  \item \textbf{或非门逻辑测试}：在TTL集成电路芯片74LS02中选择一个或非门进行测试，方法同（1），观察并记录结果到其真值表中，如表4所示。
+
+
+    \begin{table}[H]
+      \centering
+      \caption{或非门（74LS02）静态逻辑测试真值表}
+      \label{tab:static_nor}
+      \renewcommand{\arraystretch}{1.5}
+      \setlength{\arrayrulewidth}{0.75pt}
+      \arrayrulecolor[HTML]{42A5F5}
+      \begin{tabular}{>{\centering\arraybackslash}p{2cm}
+                      >{\centering\arraybackslash}p{2cm}
+                      >{\centering\arraybackslash}p{2cm}}
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{A} & \textbf{B} & \textbf{Y} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        0 & 0 & 1 \\
+        \rowcolor[HTML]{FFFFFF}
+        0 & 1 & 0 \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 0 & 0 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 1 & 0 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+
+根据表4中Y的输出结果，可以验证或非门的逻辑测试结果正确。
+  \item \textbf{非门逻辑测试}：在TTL集成电路芯片74LS00中选择一个与非门构成一个非门，即把两个输入端接同一个电平开关，输出端接指示灯，通过拨动电平开关，输入4种不同的组合电平，观察并记录结果到其真值表中，如表5所示。
+    \begin{table}[H]
+      \centering
+      \caption{非门（由 74LS00 构成）静态逻辑测试真值表}
+      \label{tab:static_not}
+      \renewcommand{\arraystretch}{1.5}
+      \setlength{\arrayrulewidth}{0.75pt}
+      \arrayrulecolor[HTML]{42A5F5}
+      \begin{tabular}{>{\centering\arraybackslash}p{2cm}
+                      >{\centering\arraybackslash}p{2cm}}
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{A} & \textbf{Y} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        0 & 1 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 0 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+
+    根据表5中Y的输出结果，可以验证非门的逻辑测试结果正确。
+  \item \textbf{与门逻辑测试}：在TTL集成电路芯片74LS00中选择两个与非门构成一个与门，如图4所示。通过拨动电平开关，输入4种不同的组合电平，观察并记录结果到其真值表中，如表6所示。
+
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.6\linewidth]{DE/04.png}
+      \caption{与门}
+      \label{fig:static_and}
+    \end{figure}
+
+    \begin{table}[H]
+      \centering
+      \caption{与门静态逻辑测试真值表}
+      \label{tab:static_and}
+      \renewcommand{\arraystretch}{1.5}
+      \setlength{\arrayrulewidth}{0.75pt}
+      \arrayrulecolor[HTML]{42A5F5}
+      \begin{tabular}{>{\centering\arraybackslash}p{2cm}
+                      >{\centering\arraybackslash}p{2cm}
+                      >{\centering\arraybackslash}p{2cm}}
+        \toprule
+        \rowcolor[HTML]{FFFFFF}
+        \textbf{A} & \textbf{B} & \textbf{Y} \\
+        \midrule
+        \rowcolor[HTML]{E3F2FD}
+        0 & 0 & 0 \\
+        \rowcolor[HTML]{FFFFFF}
+        0 & 1 & 0 \\
+        \rowcolor[HTML]{E3F2FD}
+        1 & 0 & 0 \\
+        \rowcolor[HTML]{FFFFFF}
+        1 & 1 & 1 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+根据表6中Y的输出结果，可以验证与门的逻辑测试结果正确。
+\end{enumerate}
+
+
+
+
+
+
+\subsection*{2. 动态逻辑测试}
+
+在 TTL 集成电路芯片 74LS00 中选择一个与非门，将其中一个输入端 A 接电平开关，另一个输入端输入频率为 1000Hz、峰峰值 $V_{pp} = 5V$ 的方波信号。使用示波器同时观察并描绘 B 端与 Y 端在 $A=1$ 与 $A=0$ 两种情况下的波形，如图~\ref{fig:dynamic_nand} 所示。注意各信号在时间上的对应关系及逻辑状态变化。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{DE/09.jpeg}
+  \caption{与非门动态逻辑波形图（黄色为输出 Y，蓝色为输入 B，A = 1）}
+  \label{fig:dynamic_nand}
+\end{figure}
+
+\textbf{图中}：
+\begin{itemize}
+\item 黄色通道表示与非门的输出 Y，由于 TTL 电路输出能力有限，波形边缘存在一定毛刺，实际最大电压约为 2.84V；
+\item 蓝色通道表示输入端 B，由函数信号发生器产生，波形整洁，峰峰值接近 5V；
+\item 两者之间保持明显的逻辑反相关性，符合 NAND 门的功能。
+\end{itemize}
+
+当 $A=1$ 时，测得输出 Y 的相关参数如下表~\ref{tab:Y-params} 所示：
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.5}
+  \setlength{\arrayrulewidth}{0.75pt}
+  \arrayrulecolor[HTML]{42A5F5}
+  \begin{tabular}{
+    >{\centering\arraybackslash}p{2cm}
+    >{\centering\arraybackslash}p{2cm}
+    >{\centering\arraybackslash}p{2.5cm}
+    >{\centering\arraybackslash}p{2.5cm}
+    >{\centering\arraybackslash}p{2.5cm}
+    >{\centering\arraybackslash}p{2.5cm}
+  }
+    \toprule
+    \rowcolor[HTML]{FFFFFF}
+    \textbf{频率 $f$} & \textbf{周期 $T$} & \textbf{正脉宽 $t_w$} & \textbf{幅度 $V_{m}$} & \textbf{高电平 $V_{OH}$} & \textbf{低电平 $V_{OL}$} \\
+    \midrule
+    \rowcolor[HTML]{FFFFFF}
+    1\,kHz & 1.00\,ms & 0.51\,ms & 4.920\,V & 2.84\,V & 120\,mV \\
+    \bottomrule
+  \end{tabular}
+  \caption{Y 的动态参数测量值（$A=1$）}
+  \label{tab:Y-params}
+\end{table}
+
+当 $A=0$ 时，由逻辑表达式 $Y = \overline{A \cdot B}$ 可知，Y 恒为逻辑“1”，测量时电压有一定的波动，最大值在2.84V 左右。
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{DE/10.png}
+    \caption{与非门动态逻辑波形图（黄色为输出 Y，蓝色为输入 B，A = 0）}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsubsection*{问题分析}
+
+从波形图~\ref{fig:dynamic_nand} 与~\ref{fig:enter-label} 以及表~\ref{tab:Y-params} 的数据可以看出，在不同输入状态下，与非门输出 Y 的逻辑行为与预期一致，但也存在以下几点值得分析的问题：
+
+\begin{enumerate}
+  \item \textbf{Y 电压幅度低于理想值：}  
+  在 $A=1$ 且 B 为 1/0 交替变化时，Y 输出应为标准 TTL 高电平（理论上 $V_{OH} \approx 5V$），但实际测得最大值仅为 $2.84V$，说明 TTL 输出端存在负载或内部电流驱动能力限制。TTL 输出通常采用开集电极结构，存在压降损耗，尤其在负载接入时电平值将略有衰减。
+
+  \item \textbf{输出波形存在毛刺：}  
+  输出 Y 波形边缘并不理想，出现了轻微的抖动和毛刺。这可能由以下因素导致：
+  \begin{itemize}
+    \item 输入信号跳变沿太陡，导致芯片内多级管脚反应不一致；
+    \item 示波器探头接地不良或测试线缆引入噪声；
+    \item TTL 电路自身开关速度快、抗干扰能力较弱。
+  \end{itemize}
+  实验中可尝试在电源端并接小电容进行去耦，或采用屏蔽线减小干扰。
+
+  \item \textbf{逻辑反相关特性明确：}  
+  图~\ref{fig:dynamic_nand} 中蓝色输入 B 与黄色输出 Y 呈完全反向关系，验证了与非门在 $A=1$ 条件下实际逻辑关系 $Y = \overline{1 \cdot B} = \overline{B}$，即实现了反相功能；图~\ref{fig:enter-label} 中，当 $A=0$ 时，无论 B 取值如何，Y 恒为逻辑 1，输出为直线，符合逻辑恒真表达式 $Y = \overline{0 \cdot B} = \overline{0} = 1$。
+
+  \item \textbf{Y 输出稳定但存在微小波动：}  
+  图~\ref{fig:enter-label} 中的 Y 波形虽为直线，但并非完全平滑，峰值测得约为 $2.520V$，稍低于标准 TTL $V_{OH}$。该波动可能由电源纹波、测试接触不良、芯片老化或干扰源引起。
+
+\end{enumerate}
+
+综上所述，该动态测试不仅验证了 NAND 门的核心逻辑功能，还反映出 TTL 门在实际应用中可能出现的信号畸变、电平非满幅、抗干扰能力弱等典型问题，对后续数字系统设计有重要参考价值。
+
+\subsection*{3. Quartus II 仿真}
+
+用Quartus II图形输入法对两个输入端的与非门（NAND2）进行波形仿真，按图6进行连接，然后使用Quartus II的Functional Simulation功能仿真功能，通过仿真波形验证其逻辑功能，并记录其真值表，分析真值表与仿真波形的关系。
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\linewidth]{DE/06.png}
+  \caption{Quartus II 仿真输入图形}
+  \label{fig:quartus_input}
+\end{figure}
+仿真波形如图7所示，真值表如表8所示：
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\linewidth]{DE/07.png}
+  \caption{Quartus II 仿真波形}
+  \label{fig:quartus_wave}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.5}
+  \setlength{\arrayrulewidth}{0.75pt}
+  \arrayrulecolor[HTML]{42A5F5}
+  \begin{tabular}{
+    >{\centering\arraybackslash}p{3cm}
+    >{\centering\arraybackslash}p{3cm}
+    >{\centering\arraybackslash}p{3cm}
+  }
+    \toprule
+    \rowcolor[HTML]{FFFFFF}
+    \textbf{A} & \textbf{B} & \textbf{Y} \\
+    \midrule
+    \rowcolor[HTML]{E3F2FD}
+    0 & 0 & 1 \\
+    \rowcolor[HTML]{FFFFFF}
+    0 & 1 & 1 \\
+    \rowcolor[HTML]{E3F2FD}
+    1 & 0 & 1 \\
+    \rowcolor[HTML]{FFFFFF}
+    1 & 1 & 0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Quartus II 与非门真值表}
+  \label{tab:quartus_nand_truth}
+\end{table}
+
+仿真波形的周期时间长度为40 ns。在每个周期内，仿真波形都分别展示了A、B两个变量共4种不同的组合状态下Y的输出结果。观察仿真波形，可以发现不同输入情况下Y的输出结果符合与非门的真值表，由此说明仿真结果正确。
+
+\newpage
+
+
+\section{实验总结与思考}
+\subsection*{思考题}
+
+
+\noindent\textbf{题目1：}如何使用若干个四输入与非门 $Y = \overline{A \cdot B \cdot C \cdot D}$ 实现 $Y = A + B\;?$ 如何使用若干个四输入或非门 $Y = \overline{A + B + C + D}$ 实现 $Y = A \cdot B\;?$ 分别写出逻辑表达式并画出电路原理图。
+
+\begin{enumerate}
+  \item \textbf{使用四输入与非门实现 $Y = A + B$}
+
+  利用德摩根定律：
+  \[
+  A + B = \overline{ \overline{A} \cdot \overline{B} } = \overline{ \overline{A} \cdot \overline{B} \cdot 1 \cdot 1 }
+  \]
+
+  因此可构造如下逻辑表达式：
+  \[
+  \begin{aligned}
+    &Y_1 = \overline{A \cdot A \cdot A \cdot A} = \overline{A} \quad \text{（利用一个与非门对 $A$ 取反）} \\
+    &Y_2 = \overline{B \cdot B \cdot B \cdot B} = \overline{B} \quad \text{（利用一个与非门对 $B$ 取反）} \\
+    &Y = \overline{Y_1 \cdot Y_2 \cdot 1 \cdot 1} = A + B
+  \end{aligned}
+  \]
+
+
+
+  \item \textbf{使用四输入或非门实现 $Y = A \cdot B$}
+
+  利用德摩根定律：
+  \[
+  A \cdot B = \overline{ \overline{A} + \overline{B} } = \overline{ \overline{A} + \overline{B} + 0 + 0 }
+  \]
+
+  因此可构造如下逻辑表达式：
+  \[
+  \begin{aligned}
+    &Y_1 = \overline{A + A + A + A} = \overline{A} \quad \text{（利用一个或非门对 $A$ 取反）} \\
+    &Y_2 = \overline{B + B + B + B} = \overline{B} \quad \text{（利用一个或非门对 $B$ 取反）} \\
+    &Y = \overline{Y_1 + Y_2 + 0 + 0} = A \cdot B
+  \end{aligned}
+  \]
+
+  \textbf{电路原理图：}
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{DE/12.png}
+    \caption{使用四输入或非门实现 $Y = A \cdot B$}
+    \label{fig:nor2and}
+  \end{figure}
+
+\end{enumerate}
+
+
+
+\noindent\textbf{题目2：}  
+门电路动态逻辑功能测试时，若示波器显示 Y 波形为直线时，如何判断 Y 为逻辑 1 还是逻辑 0？
+
+\paragraph{解答：}  
+在动态逻辑测试中，若输出 Y 的波形在示波器上表现为一条直线，说明 Y 始终处于稳定状态，即输出电平不随输入变化而变化。这时需要进一步判断该直线所对应的电压值，以确认逻辑电平状态：
+
+\begin{itemize}
+\item 若直线所处的电压值接近逻辑高电平（例如 TTL 电路中大于 2V，通常为 5V），则可判断 Y 输出为逻辑 1；
+\item 若电压值接近逻辑低电平（例如低于 0.8V，通常为 0V），则可判断 Y 输出为逻辑 0。
+\end{itemize}
+\noindent \textbf{判断方法：}
+\begin{itemize}
+  \item 观察示波器纵轴刻度，读取 Y 电平对应的电压值；
+  \item 结合芯片的逻辑电平判定范围（如 TTL 高电平 $V_{OH} > 2.0\,V$，低电平 $V_{OL} < 0.8\,V$）进行判断。
+\end{itemize}
+
+因此，虽然波形为直线，但仍可根据实际电压值判断其为逻辑 1 或逻辑 0。
+
+\newpage
+
+
+\section{实验心得}
+通过本次《数字逻辑电路实验》的学习与动手实践，我对基本逻辑门电路的功能及其动态响应特性有了更加深刻的理解。实验中，我不仅复习并巩固了与非门、或非门、异或门等基础逻辑元件的逻辑功能和真值表，还通过静态测试和动态波形分析掌握了如何利用示波器、函数信号发生器等仪器对数字电路进行有效测试与验证。
+
+此外，借助 Quartus II 软件进行逻辑门仿真，使我初步掌握了数字电路设计与仿真的基本流程，提高了逻辑表达能力和电路调试技能。通过逻辑等价转换的训练，我也更加意识到基本门的组合应用在数字系统中的重要意义。
+
+在实验过程中，陈宇清老师细致入微的指导和耐心讲解让我对课程内容有了更清晰的认识；同时，助教老师在现场给予了我诸多操作技巧和仪器使用上的帮助，在此一并表示衷心感谢。
+
+本次实验不仅提高了我对数字逻辑电路理论知识的应用能力，也增强了我在实验中发现问题、解决问题的实际能力。相信这对我今后从事更复杂数字系统设计将起到良好的铺垫作用。
+
+
+
+
+\section{致谢}
+
+在《数字逻辑电路实验》课程学习与实验过程中，我衷心感谢\textbf{陈宇清}老师和\textbf{邓佳丽}老师的悉心指导。他们严谨而细致的教学风格，使我对数字逻辑电路的核心原理与实验方法有了系统的理解，为我顺利完成本实验打下了坚实的基础。
+
+此外，我特别感谢本课程实验环节中的\textbf{助教老师}，他们在实验过程中给予了耐心的答疑指导与细致的批改反馈，帮助我及时发现并纠正问题，进一步提升了电路设计、逻辑分析与实验操作能力。
+
+我还谨向以下授课教师表示诚挚感谢，是他们的教学为我构建了理解数字逻辑电路所必需的数学与工程基础：
+
+\begin{itemize}
+    \item 陈百基老师——通过\textit{离散数学}课程中的布尔代数、逻辑推理与数理基础，为逻辑电路分析与复杂电路设计提供了理论支撑。
+    \item 靳战鹏老师——在\textit{数字电路}课程中系统讲授了组合逻辑、时序电路、触发器及有限状态机等内容，为本实验的核心任务奠定了直接的知识基础。
+    \item 区俊辉老师——在\textit{模拟电路}课程中讲授的放大、比较、采样等技术，为理解数字电路与模拟接口的混合设计提供了必要背景。
+    \item 潘会平老师——在\textit{复变函数}和\textit{信号与系统}课程中提供的频域分析与系统响应知识，有助于理解数字电路在更复杂系统中的应用与性能优化。
+    \item 傅秀军与吴锐老师——通过\textit{大学物理}课程中的电磁波与半导体物理内容，为理解数字电路的物理实现与底层机制提供了基础支持。
+\end{itemize}
+
+正是这些课程从数学推理、逻辑设计、系统分析到工程实现多个层面打下了坚实的基础，为我顺利完成本实验提供了全面支持。
+
+
+\newpage
+
+
+
+\appendix
+
+\section{原始数据与实验结果}
+
+\small 注：第一次课因为时间冲突原因，调课并参与人工智能1班的数字电路实验课，因此签名教师为邓佳丽老师，已提前向老师申请并同意。
+\begin{figure} [h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{DE/IMG_0785.png}
+    \caption{}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure} [h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{DE/IMG_0786.png}
+    \caption{}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+
+
+
+\end{document}
+

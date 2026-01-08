@@ -1,0 +1,1639 @@
+%author：guhaoyu
+%date:December2025
+
+\documentclass[a4paper,12pt]{article}
+\usepackage{geometry}       % 页面设置
+\usepackage{setspace}       % 行距设置
+% \usepackage{fontspec}      % 字体支持（需要 xelatex 或 lualatex 编译）
+\usepackage{ctex}           % 字体支持
+\usepackage{titletoc}   % 控制目录条目格式
+\usepackage{graphicx}       % 插图支持
+\usepackage{titlesec}       % 标题格式
+\usepackage{enumerate}      % 列表扩展
+\usepackage{indentfirst}    % 首行缩进
+\usepackage{multirow}       % 支持合并行
+\usepackage{makecell}       % 设置居中情况
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{minted}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{float} % 导言区引入 float 宏包
+\usepackage{tcolorbox}
+\usepackage[colorlinks=true, linkcolor=black]{hyperref}
+\usepackage{bookmark}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\usepackage[ttdefault=true]{AnonymousPro}
+% something NOT relevant to the usage of the package.
+\usepackage{url}
+\renewcommand{\arraystretch}{1.5} % 设置行高
+\setstretch{1.2}  % 仅用于 enumerate 的行距
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}       % 支持 \toprule, \midrule, \bottomrule 等
+\usepackage{array}          % 支持列格式 >{\centering\arraybackslash}p{}
+\usepackage{fancyhdr}
+
+% 英文字体：Palatino（用于正文与数学）
+
+
+% % 中文字体：使用你上传的 NotoSansSC-Regular.ttf
+% \usepackage{fontspec}
+
+% \setCJKmainfont{NotoSansSC-Regular}[Path=./]
+% \setCJKsansfont{NotoSansSC-Regular}[Path=./]
+% \setCJKmonofont{NotoSansSC-Regular}[Path=./]
+
+% 自定义浅蓝色
+\definecolor{darkgreen}{rgb}{0,0.5,0}
+\definecolor{lightgray}{rgb}{0.96,0.96,0.96}
+\definecolor{keywordblue}{rgb}{0.2,0.2,0.7}
+\definecolor{stringred}{rgb}{0.7,0,0}
+\definecolor{commentgray}{rgb}{0.4,0.4,0.4}
+% 默认 lstset，用于 MATLAB 或通用代码
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{listings}
+% ================= 字体设置 =================
+
+% 字体设定（路径和名称与你上传一致）
+\newfontfamily\codeenglishfont{LucidaConsole-Regular}[Path=./]
+\newfontfamily\codechinesefont{JetBrainsMono-Regular}[Path=./]
+
+% 字体设定（Lucida Console 用于英文）
+\usepackage{fontspec}
+% 英文代码字体（你上传的字体）
+% \setmainfont{Palatino Linotype}   % Windows/Mac 常有
+% 中文使用 Overleaf 默认字体（如 Noto Sans CJK SC）
+% 中英混排命令：英文用 Lucida Console，中文默认
+\newcommand{\codefontzh}{%
+  \codeenglishfont\CJKfamily{song}  % 默认 song 是 Noto Serif CJK SC
+}
+
+\lstset{
+  backgroundcolor=\color{white!96!gray},
+  basicstyle=\codefontzh\fontsize{10pt}{11.3pt}\selectfont,
+  keywordstyle=\color{blue},
+  commentstyle=\color{darkgreen}\itshape,
+  stringstyle=\color{violet},
+  breaklines=true,
+  showstringspaces=false,
+  columns=flexible,
+  frame=single,
+  numbers=none,
+  captionpos=t
+}
+
+\lstdefinestyle{white!95!gray}{
+  language=Python,
+  backgroundcolor=\color{lightgray},
+  basicstyle=\codefontzh\fontsize{10pt}{11pt}\selectfont,
+  keywordstyle=\color{keywordblue}\bfseries,
+  commentstyle=\color{commentgray}\itshape,
+  stringstyle=\color{stringred},
+  breaklines=true,
+  showstringspaces=false,
+  columns=flexible,
+  frame=single,
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  captionpos=t
+}
+
+% 页面边距设置
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+% 行距设置
+%\setstretch{1.0}
+% 行距设置：设置固定行距为 20 磅
+\setlength{\baselineskip}{20pt}
+\setcounter{page}{0}
+% 英文论文字体设置
+% \renewcommand{\rmdefault}{ptm} % 设置为 Times New Roman
+
+% 中文论文标题格式设置
+\titleformat{\section}{\bfseries\zihao{-3}}{\thesection}{1em}{}  % 小四号字加粗
+\titleformat{\subsection}{\bfseries\zihao{4}}{\thesubsection}{1em}{}  % 小四号字加粗
+% 英文论文标题格式设置
+% 14号字加粗
+%\titleformat{\section}{\bfseries\fontsize{14pt}\selectfont}{\thesection}{1em}{}
+% 14号字加粗
+%\titleformat{\subsection}{\bfseries\fontsize{14pt}\selectfont}{\thesubsection}{1em}{}  
+
+% 中文论文字号设置
+\newcommand{\mytitlefont}{\fontsize{16pt}\selectfont\bfseries}  % 题目：三号字加粗
+\newcommand{\mysectionfont}{\fontsize{14pt}\selectfont\bfseries}  % 标题行：小四号字加粗
+\newcommand{\mytextfont}{\fontsize{12pt}\selectfont}  % 正文：小四号字
+% 英文论文字号设置
+%\newcommand{\mytitlefont}{\fontsize{18pt}\selectfont\bfseries}  % 题目：18号字加粗
+%\newcommand{\mysectionfont}{\fontsize{14pt}\selectfont\bfseries}  % 标题行：14号字加粗
+%\newcommand{\mytextfont}{\fontsize{12pt}\selectfont}  % 正文：12号字
+
+% 首行缩进
+\setlength{\parindent}{2em}
+\setcounter{tocdepth}{3}  % 目录仅包含 section 和 subsection
+
+% ----------- Heading font/numbering setup (English-friendly) -----------
+
+% ----------- Heading setup: Section centered, no printed number -----------
+
+% Section —— centered, UN-numbered, 18 pt, bold serif
+\titleformat{\section}[block]
+  {\centering\rmfamily\bfseries\fontsize{18}{23}\selectfont}
+  {}              % <-- 这里留空，标题前不打印编号
+  {0pt}
+  {}
+
+% Subsection —— left-aligned “1.1 Title”, 15 pt, bold serif
+\renewcommand\thesubsection{\thesection.\arabic{subsection}}
+\titleformat{\subsection}[hang]
+  {\rmfamily\bfseries\fontsize{15}{19}\selectfont}
+  {\thesubsection}
+  {0.8em}
+  {}
+
+% Subsubsection —— left-aligned “1.1.1 Title”, 13 pt, bold serif
+\renewcommand\thesubsubsection{\thesubsection.\arabic{subsubsection}}
+\titleformat{\subsubsection}[hang]
+  {\rmfamily\bfseries\fontsize{13}{16}\selectfont}
+  {\thesubsubsection}
+  {0.8em}
+  {}
+
+  % 特点：无编号，黑体加粗，字号稍大，与页码间无虚线，上下间距稍大以作区隔。
+% --- Section ---
+% 特点：无编号，标准黑体，16pt，与页码间无虚线，上下间距大。
+% --- Section ---
+\titlecontents{section}
+  [0em]
+  {\addvspace{8pt}\sffamily\bfseries\fontsize{16}{20}\selectfont}
+  {}
+  {\thecontentslabel\quad}
+  {\hspace*{-2em}}
+
+% --- Subsection ---
+\titlecontents{subsection}
+  [1.5em]
+  {\sffamilys\fontsize{14}{18}\selectfont}
+  {\thecontentslabel\quad}
+  {}
+  {\titlerule*[0.5pc]{.}\contentspage}
+  [\addvspace{1.5pt}]
+
+% --- Subsubsection ---
+\titlecontents{subsubsection}
+  [3em]
+  {\rmfamily\fontsize{12}{16}\selectfont}  % 普通衬线体
+  {\thecontentslabel\quad}
+  {}
+  {\titlerule*[0.4pc]{.}\contentspage}
+  [\addvspace{1pt}]
+% --- COLOR DEFINITIONS (Optional but good practice) ---
+\definecolor{ciscoBlue}{HTML}{2B65A9}      % A nice blue for keywords
+\definecolor{ciscoOrange}{HTML}{F27C00}    % An orange for IPs
+\definecolor{ciscoGray}{HTML}{F0F0F0}      % Light gray background
+\definecolor{ciscoComment}{HTML}{808080}   % Gray for comments
+
+\lstdefinestyle{ciscostyle}{
+  language=bash,
+  backgroundcolor=\color{lightgray},
+  basicstyle=\jetbrainsmono\small,
+  keywordstyle=\color{ciscoBlue}\bfseries,
+  commentstyle=\color{ciscoComment},
+  stringstyle=\color{red},
+  breaklines=true,
+  showstringspaces=false,
+  columns=flexible,
+  frame=single,
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  captionpos=b
+}
+
+\lstdefinestyle{c_style}{
+  language=C,
+  backgroundcolor=\color{lightgray},
+  basicstyle=\ttfamily\fontsize{10pt}{11pt}\selectfont, % 使用打字机字体
+  keywordstyle=\color{keywordblue}\bfseries,
+  commentstyle=\color{commentgray}\itshape,
+  stringstyle=\color{stringred},
+  breaklines=true,
+  showstringspaces=false,
+  columns=flexible,
+  frame=single,
+  numbers=none,
+  captionpos=t
+}
+
+\renewcommand{\contentsname}{Contents}
+% 文档开始
+\begin{document}
+
+\thispagestyle{empty}
+\begin{center}
+    \vspace*{4em}
+    % 校徽（注意替换路径和文件名）
+    \includegraphics[width=10cm]{CN/picture/SCUT.png} \\[4em]
+
+    {\fontsize{42pt}{24pt} \selectfont \heiti \textbf{Lab Report}} \\[12em]
+
+    \renewcommand{\arraystretch}{2.3}
+\begin{tabular}{@{}rl@{}}
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti Course Name： & \fontsize{14.6pt}{15.2pt}\selectfont\heiti Computer Network \\
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti Name： & \fontsize{14.6pt}{15.2pt}\selectfont\songti 顾昊瑜 \\
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti Student ID：     & \fontsize{14.6pt}{15.2pt}\selectfont\songti 202364820071 \\
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti Class： & \fontsize{14.6pt}{15.2pt}\selectfont\songti AI 2 \\
+    \fontsize{14.6pt}{15.2pt}\selectfont\songti Collaborators： & \fontsize{14.6pt}{15.2pt}\selectfont\songti 钱乐开,李德涵,宋知恒 \\
+\end{tabular}
+    \vfill
+    {\songti \large 未来技术学院} \\[0.5em]
+    {\songti \large 2025 年 06 月}
+\end{center}
+\newpage
+\tableofcontents
+\newpage
+
+\renewcommand{\figurename}{Figure}   % 修改浮动环境 figure 的标签前缀
+
+\pagestyle{fancy}
+
+% 清除默认样式
+\fancyhf{}
+
+% 设置页眉
+\fancyhead[C]{\fontsize{10.5pt}{11.5pt}\selectfont Computer Networks Lab Report}
+\fancyhead[R]{
+  \includegraphics[height=0.65cm]{未院.png}
+  \includegraphics[height=0.65cm]{CN/计算机学院.jpeg}}
+\fancyhead[L]{\fontsize{10.5pt}{11.5pt}\selectfont 顾昊瑜\quad 202364820071}
+% 设置页脚（居中页码）
+\fancyfoot[C]{\thepage}
+
+
+
+
+
+% 摘要部分
+% 摘要部分
+
+
+\section{Experiment 1: Network Traffic Analysis and Protocol Principles}
+\begin{center}
+    \begin{tabular}{>{\bfseries}r l >{\bfseries}r l}
+    Location: & D3-b315 & Instructor: & Wang Haoxiang \\
+    Date: & 2025.6.12 & Grade: & \\
+\end{tabular}
+\end{center}
+
+\subsection{Experiment Objectives}
+This experiment is designed to provide a hands-on introduction to network traffic analysis using industry-standard tools, aiming to bridge the gap between theoretical knowledge and practical application. The primary objectives are:
+\begin{enumerate}
+    \item \textbf{Mastering Network Analysis Tools:} To learn the fundamental operations of Wireshark, including interface selection, packet capture, and the application of display filters to efficiently isolate and inspect specific network traffic.
+    \item \textbf{Understanding Core Protocols:} To capture and analyze the real-world behavior of fundamental network protocols—including TCP, ARP, and ICMP—to understand their roles and interactions in a live network environment.
+    \item \textbf{Verifying Connection Establishment and Failure:} To deeply understand and visually verify the TCP three-way handshake process for successful connection establishment, and to diagnose common handshake failure scenarios by observing protocol-level error handling mechanisms like retransmissions.
+    \item \textbf{Analyzing LAN Communication:} To observe the Address Resolution Protocol (ARP) in action and understand its critical role in dynamically mapping Layer 3 (IP) addresses to Layer 2 (MAC) physical addresses, which is essential for all local network communication.
+\end{enumerate}
+
+\subsection{Experiment Content}
+The experiment involves a series of practical network monitoring tasks performed on a local area network to build a comprehensive understanding of network fundamentals. The key steps include:
+\begin{enumerate}
+    \item \textbf{Environment Setup:} Configuring a personal computer to connect to a network and setting up Wireshark to monitor traffic on the active network interface (e.g., Wi-Fi), ensuring promiscuous mode is enabled where necessary.
+    \item \textbf{TCP Handshake Analysis:} Capturing and dissecting the packets involved in a successful TCP three-way handshake with a remote server, paying close attention to flags (SYN, ACK), sequence and acknowledgment numbers, and initial window size advertisements.
+    \item \textbf{TCP Failure Analysis:} Simulating and capturing a failed TCP connection attempt to observe protocol-level reliability mechanisms, specifically the pattern of SYN retransmissions governed by the Retransmission Timeout (RTO) algorithm.
+    \item \textbf{ARP Traffic Monitoring:} Isolating and examining ARP request (broadcast) and reply (unicast) packets to understand the dynamic process of Layer 2 address resolution on the local network segment.
+    \item \textbf{ICMP Traffic Monitoring:} Using the \texttt{ping} utility to generate ICMP echo requests and capturing the corresponding echo replies in Wireshark to verify network connectivity, measure round-trip time (RTT), and check for packet loss.
+\end{enumerate}
+
+\subsection{Theoretical Principles}
+\subsubsection{TCP Connection Management}
+The Transmission Control Protocol (TCP) uses a three-way handshake to establish a reliable connection. This ensures both parties are synchronized and ready to communicate. The steps are:
+\begin{enumerate}
+    \item \textbf{SYN (Synchronize):} The client sends a TCP segment with the SYN flag set and an initial sequence number (ISN), let's say `Seq=X`.
+    \item \textbf{SYN-ACK (Synchronize-Acknowledge):} The server responds with a segment where both SYN and ACK flags are set. The acknowledgment number is `Ack=X+1`, and the server sets its own ISN, `Seq=Y`.
+    \item \textbf{ACK (Acknowledge):} The client sends an ACK segment with `Ack=Y+1`. At this point, the connection is established and data transfer can begin.
+\end{enumerate}
+Connection termination is handled by a similar four-way handshake using FIN (Finish) flags to gracefully close both sides of the connection.
+
+\subsubsection{Address Resolution Protocol (ARP)}
+ARP translates Layer 3 IP addresses to Layer 2 MAC addresses for communication within a local network. When a host needs to send a packet to another host on the same LAN, it checks its local \textbf{ARP cache} for the destination's MAC address. If the entry is missing, the host broadcasts an ARP Request packet asking, "Who has this IP address?". The host with the matching IP address sends back a unicast ARP Reply containing its MAC address, which is then stored in the requester's ARP cache.
+
+\subsubsection{Internet Control Message Protocol (ICMP)}
+ICMP provides diagnostics and error reporting for the IP protocol. It is not used for user data transfer. Its primary functions include:
+\begin{itemize}
+    \item \textbf{Connectivity Testing:} The \texttt{ping} utility uses ICMP Echo Request and Echo Reply messages to test host reachability and measure latency.
+    \item \textbf{Error Reporting:} Sending messages like "Destination Unreachable" when a router cannot find a path to the destination, or "Time Exceeded" when a packet's Time-To-Live (TTL) counter reaches zero.
+\end{itemize}
+
+\subsection{Experimental Steps and Result Analysis}
+
+\subsubsection{Wireshark Setup and Basic Operations}
+The experiment was conducted using Wireshark on a MacBook Air connected to the local network via its Wi-Fi interface (en0), with the IPv4 address 10.37.193.138 (Figure~\ref{fig:pc-network}). Wireshark was configured to capture packets on this interface (Figure~\ref{fig:wireshark-main}), allowing us to monitor all incoming and outgoing traffic. Display filters (`tcp`, `arp`, `icmp`) were instrumental in isolating specific protocol interactions for analysis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Task1/01.png}
+    \caption{Wireshark main interface and interface selection}
+    \label{fig:wireshark-main}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Task1/08.png}
+    \caption{PC network configuration (MacBook Air)}
+    \label{fig:pc-network}
+\end{figure}
+
+\subsubsection{Analysis of a Successful TCP Three-Way Handshake}
+We captured a successful TCP handshake with a remote server (120.233.128.29). The packets are shown in Figure~\ref{fig:tcp-handshake-example}.
+\begin{enumerate}
+    \item \textbf{Packet 1 (Client $\to$ Server):} A \texttt{[SYN]} packet with a relative sequence number of 0 initiates the connection.
+    \item \textbf{Packet 2 (Server $\to$ Client):} The server responds with a \texttt{[SYN, ACK]} packet, acknowledging the client's SYN (Ack=1) and presenting its own SYN with a relative sequence number of 0.
+    \item \textbf{Packet 3 (Client $\to$ Server):} The client sends a final \texttt{[ACK]} packet, acknowledging the server's SYN (Ack=1).
+\end{enumerate}
+\textbf{Analysis:} This capture perfectly validates the theoretical model. The sequence of SYN, SYN-ACK, and ACK flags, along with the correct incrementing of relative sequence and acknowledgment numbers (a feature Wireshark uses to simplify analysis), confirms that a reliable, bidirectional communication channel was established efficiently in just three steps.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.99\textwidth]{Task1/03.png}
+    \caption{Captured TCP three-way handshake between client and server}
+    \label{fig:tcp-handshake-example}
+\end{figure}
+
+\subsubsection{Analysis of TCP Handshake Failure}
+We attempted to connect to a non-responsive IP (\texttt{10.1.1.123}) on port \texttt{80}. The captured traffic is shown in Figure~\ref{fig:tcp-handshake-failure}.
+\textbf{Analysis:} The client sends an initial \texttt{[SYN]} packet. When no response is received, the TCP stack's \textbf{Retransmission Timeout (RTO)} expires, triggering a retransmission of the SYN packet. This process repeats, often with an exponential backoff strategy for the timeout delay. This pattern is a clear indicator of a handshake failure. The absence of any ICMP "Destination Unreachable" message or a TCP Reset (\texttt{[RST]}) packet strongly suggests that the packets are being silently dropped, most likely by a firewall or an access control list (ACL) along the network path.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Task1/04.png}
+    \caption{Captured TCP hand-shaking failure with repeated SYN retransmissions to 10.1.1.123:80}
+    \label{fig:tcp-handshake-failure}
+\end{figure}
+
+\subsubsection{Analysis of ARP Packets}
+Applying the \texttt{arp} filter isolated ARP traffic on the LAN (Figure~\ref{fig:arp-monitoring}).
+\textbf{Analysis:} The capture shows our host (10.37.193.138) sending a Layer 2 \textbf{broadcast} ARP request: "Who has 10.37.94.222? Tell 10.37.193.138". This mechanism is fundamental for local communication, as it allows devices to discover the physical hardware address required to deliver Ethernet frames. Any host on the network that owns the target IP would respond with a \textbf{unicast} ARP reply directly to the requester, completing the address resolution process.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Task1/05.png}
+    \caption{Captured ARP requests with an applied filter}
+    \label{fig:arp-monitoring}
+\end{figure}
+
+\subsubsection{Analysis of ICMP Packets}
+We used \texttt{ping www.tsinghua.edu.cn} to generate ICMP traffic (Figure~\ref{fig:icmp-terminal}) and captured it in Wireshark (Figure~\ref{fig:icmp-wireshark}).
+\textbf{Analysis:} The terminal output shows a stable and low-latency connection, with consistent round-trip times (RTT) around 13-14 ms. The Wireshark capture provides a granular view, showing a perfect one-to-one correspondence between ICMP "echo request" packets and "echo reply" packets. The sequential and unbroken `icmp_seq` numbers confirm that no packets were lost or reordered. This combined analysis provides robust verification of end-to-end network path integrity.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Task1/07.png}
+    \caption{Terminal ping command output to www.tsinghua.edu.cn (101.6.15.66)}
+    \label{fig:icmp-terminal}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Task1/06.png}
+    \caption{ICMP packet capture with Wireshark showing echo requests and replies}
+    \label{fig:icmp-wireshark}
+\end{figure}
+
+\subsection{Experiment Conclusions}
+This experiment provided a comprehensive, hands-on introduction to network traffic analysis, yielding several key conclusions:
+\begin{itemize}
+    \item \textbf{Practical Tool Mastery:} We have successfully mastered the basic operations of Wireshark for live packet capture and analysis. The ability to filter traffic based on protocols proved essential for focusing on specific interactions and validating theoretical knowledge.
+    \item \textbf{Empirical Verification of TCP Principles:} The experiment visually confirmed the theoretical three-way handshake process, with each packet's flags and sequence numbers aligning perfectly with protocol standards. Furthermore, the analysis of a failed handshake provided a clear, practical example of TCP's retransmission mechanism for ensuring reliability.
+    \item \textbf{Insight into Fundamental Network Functions:} By capturing ARP and ICMP packets, we observed the essential mechanisms that underpin network communication. We saw how ARP dynamically resolves local addresses for Layer 2 delivery and how ICMP is used for critical network diagnostics.
+    \item \textbf{Synergy of Network Layers:} The experiment implicitly showed how different network layers collaborate: ARP operates at Layer 2/3 to enable local traffic, while TCP (Layer 4) and ICMP (Layer 3) function over IP to provide end-to-end services and diagnostics.
+    \item \textbf{Bridging Theory and Practice:} The experiment effectively bridged the gap between textbook knowledge of network protocols and their real-world implementation. Observing these packets "in the wild" provides a much deeper and more memorable understanding than theory alone.
+\end{itemize}
+
+\subsection{Reflection and Outlook}
+This experiment has laid a solid foundation in network analysis. While we focused on the basic mechanics of TCP, ARP, and ICMP, the process has opened the door to more advanced topics. Future work could expand upon this foundation in several directions:
+\begin{enumerate}
+    \item \textbf{Higher-Level Protocol Analysis:} Applying the same techniques to analyze application-layer protocols like HTTP/HTTPS (to see GET/POST requests and responses), DNS (to see domain name queries), or DHCP (to see IP address assignment) to build a full picture of a user's network activity.
+    \item \textbf{Network Security Analysis:} Learning to use Wireshark to identify potential security threats, such as detecting SYN floods (an abnormally high rate of SYN packets), analyzing malware command-and-control (C2) communication, or identifying ARP spoofing attacks.
+    \item \textbf{Performance Troubleshooting:} Using Wireshark's advanced statistical tools and expert analysis features to diagnose network performance issues, such as identifying sources of high latency (large delta times), analyzing TCP windowing issues, or pinpointing the cause of excessive retransmissions.
+    \item \textbf{Automated Analysis and Scripting:} Exploring the use of command-line tools like \texttt{tshark} or Python libraries such as Scapy to automate the process of packet capture and analysis. This is a crucial skill for large-scale network monitoring, security auditing, and building custom network tools.
+\end{enumerate}
+
+\newpage
+\newpage
+\setcounter{figure}{0}
+
+\section{Experiment 2: Basic Router Operations \& Static Routing}
+\subsection{Experiment Objectives}
+This experiment is designed to build foundational skills in network device configuration and inter-network routing using a simulated environment. The primary objectives are:
+\begin{enumerate}
+    \item \textbf{Mastering the Simulation Environment:} To become proficient in using the Cisco Packet Tracer software to design, build, and test multi-router network topologies.
+    \item \textbf{Gaining CLI Proficiency:} To learn and apply fundamental router operation commands via the Command-Line Interface (CLI), including navigating operational modes, configuring interfaces, and assigning IP addresses.
+    \item \textbf{Comprehending Routing Principles:} To understand the distinction between directly connected and remote networks and the fundamental necessity of routing for inter-network communication.
+    \item \textbf{Implementing Static Routing:} To successfully configure static routes on multiple routers to enable full, end-to-end connectivity between separate Local Area Networks (LANs).
+\end{enumerate}
+
+\subsection{Experiment Content}
+The experiment involves the construction and configuration of a multi-segment network within Cisco Packet Tracer. The key stages of the experiment are:
+\begin{enumerate}
+    \item \textbf{Topology Design and Construction:} Building a network topology consisting of three routers, two switches, and six PCs to simulate two distinct LANs connected by a Wide Area Network (WAN) link.
+    \item \textbf{IP Addressing Scheme Design:} Devising and documenting a logical IP addressing plan for all devices and interfaces across four unique subnets.
+    \item \textbf{Basic Device Configuration:} Performing initial setup on all routers and PCs, including enabling router interfaces and assigning static IP addresses, subnet masks, and default gateways.
+    \item \textbf{Static Routing Implementation:} Manually configuring static routes on all three routers to provide them with the necessary information to forward packets to all remote (non-directly connected) networks.
+    \item \textbf{Connectivity Verification:} Using the \texttt{ping} utility to perform end-to-end connectivity tests between hosts on different LANs, thereby validating the correctness of the entire network configuration.
+\end{enumerate}
+
+\subsection{Theoretical Principles}
+\subsubsection{Router Command-Line Interface (CLI) Modes}
+Router configuration via the Cisco IOS CLI is structured into hierarchical modes to provide security and logical separation of commands. The three fundamental modes are:
+\begin{enumerate}
+  \item \textbf{User EXEC Mode (\texttt{Router>}):} The initial, restricted mode for basic monitoring and connectivity tests (e.g., \texttt{ping}, \texttt{show ip interface brief}).
+  \item \textbf{Privileged EXEC Mode (\texttt{Router\#}):} Accessed via the \texttt{enable} command, this mode provides full access to all monitoring commands, debugging tools, and system-level operations like saving the configuration (\texttt{copy running-config startup-config}).
+  \item \textbf{Global Configuration Mode (\texttt{Router(config)\#}):} Accessed via \texttt{configure terminal}, this is the gateway for making changes to the device's running configuration. From here, specific configuration sub-modes, such as for interfaces (\texttt{interface FastEthernet0/0}) or routing protocols, can be accessed.
+\end{enumerate}
+
+\subsubsection{IP Addressing and Subnetting}
+A network is logically divided into subnets to manage traffic and organize hosts. Each interface on a router must belong to a unique subnet. A host device uses a \textbf{Default Gateway}—typically the IP address of the router interface on its own LAN—to send traffic destined for remote networks. The router then uses its routing table to determine how to forward this traffic.
+
+\subsubsection{Directly Connected vs. Remote Networks}
+From a router's perspective, networks are categorized in two ways:
+\begin{itemize}
+    \item \textbf{Directly Connected Networks:} These are subnets physically attached to one of the router's active interfaces. A router automatically learns how to reach these networks and adds them to its routing table, typically marked with a 'C'.
+    \item \textbf{Remote Networks:} These are all other networks in the topology that are not directly attached. A router has no inherent knowledge of how to reach them and must be explicitly told the path, either through static configuration or a dynamic routing protocol.
+\end{itemize}
+
+\subsubsection{Static Routing}
+Static routing is a process where a network administrator manually programs a router's routing table. For each remote network, a static route specifies the path that packets should take. The command syntax is:
+\begin{lstlisting}[language=bash]
+ip route <destination-network> <subnet-mask> <next-hop-address>
+\end{lstlisting}
+The \textbf{next-hop address} is the IP address of the adjacent router's interface that is on the direct path toward the destination network. Static routing is predictable and secure but does not adapt to network changes, making it suitable for small, stable networks.
+
+\subsection{Experimental Steps and Result Analysis}
+\subsubsection{Network Topology and Basic Configuration}
+The experiment is based on a topology consisting of two Local Area Networks (LANs) connected via a Wide Area Network (WAN). The WAN is simulated by a series of three routers, which will handle the forwarding of packets between the separate LANs. Figure \ref{fig:topology} illustrates the logical layout of the network designed in the simulation environment.
+
+\paragraph{Topology structure design}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Task2/01.png}
+    \caption{Initial Logical Network Topology in Packet Tracer}
+    \label{fig:topology}
+\end{figure}
+
+\paragraph{Matching}
+Before configuration, it is crucial to map the logical design to the physical connections in the simulation. Figure \ref{fig:matching} shows the specific interfaces used for each connection (e.g., Host 1 connects to Router 0's \texttt{FastEthernet0/1} interface). This mapping is essential for correct port configuration.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{CN/Task2/02.png}
+    \caption{Mapping of Devices to Router Interfaces}
+    \label{fig:matching}
+\end{figure}
+
+\paragraph{Three Modes of Command Line Interface}
+Router configuration is primarily performed via the Command Line Interface (CLI), which has three fundamental modes of operation. Understanding these modes is essential for navigating and configuring the device.
+
+\begin{enumerate}
+  \item \textbf{User EXEC Mode}: This is the initial, limited-access mode, primarily used for basic monitoring commands. The prompt ends with a greater-than symbol (\texttt{>}).
+  \begin{lstlisting}[language=bash]
+Router>
+  \end{lstlisting}
+
+  \item \textbf{Privileged EXEC Mode}: This mode provides access to all monitoring and troubleshooting commands, as well as device management functions like saving configurations. It is accessed from User EXEC mode. The prompt ends with a hash symbol (\texttt{\#}).
+  \begin{lstlisting}[language=bash]
+Router#
+  \end{lstlisting}
+
+  \item \textbf{Global Configuration Mode}: This mode is used to configure device-wide settings. From here, one can enter more specific configuration modes, such as for interfaces or routing protocols. The prompt includes \texttt{(config)\#}.
+  \begin{lstlisting}[language=bash]
+Router(config)#
+  \end{lstlisting}
+\end{enumerate}
+
+As shown, the CLI initially starts in User EXEC mode. Enter the \texttt{en} command to switch to Privileged EXEC mode, then use the \texttt{conf} command to enter Global Configuration mode. To return to the previous mode, use the \texttt{exit} command.
+
+\begin{lstlisting}[language=bash]
+Router>en
+Router#conf
+Configuring from terminal, memory, or network [terminal]?
+Enter configuration commands, one per line.  End with CNTL/z.
+Router(config)#
+\end{lstlisting}
+
+\paragraph{Enabling Router Interfaces}
+By default, router interfaces are administratively shut down. A physical connection alone is insufficient; the interface must be enabled via the CLI to become operational. The link status indicators in the topology will remain red until both interfaces at each end of a connection are active. First, we will enable the interface on Router 0 that connects to the LAN.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{CN/Task2/03.png}
+    \caption{Entering Interface Configuration Mode and Activating a Port}
+\end{figure}
+
+It can be observed that Host 1 is connected to Router 0. Although we have already enabled the \texttt{fa0/1} interface on Router 0, the connection between Router 0 and Router 1 is still not established. The reason is that the \texttt{fa0/0} interface on Router 1 has not been enabled yet. This demonstrates that for a link to be active, interfaces on both ends of the cable must be enabled.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{CN/Task2/04.png}
+    \caption{Link Status Between Router 0 and Router 1 Remains Down}
+\end{figure}
+
+Similarly, we perform the same \texttt{no shutdown} operation on all required interfaces across Router 0, Router 1, and Router 2 to bring all links up.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{CN/Task2/05.png}
+    \caption{Enabling All Necessary Interfaces on Router 1}
+\end{figure}
+\begin{figure}[H]
+    \centering    \includegraphics[width=0.6\textwidth]{CN/Task2/06.png}
+    \caption{Enabling All Necessary Interfaces on Router 2}
+\end{figure}
+
+After systematically enabling all ports, we can visually confirm that all link indicators have turned green, signifying that Layer 1 (Physical) and Layer 2 (Data Link) connections are active across the entire topology.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{CN/Task2/07.png}
+    \caption{Visual Confirmation: All Links are Active}
+\end{figure}
+
+\paragraph{IP Addressing Scheme}
+A logical IP addressing plan is fundamental for network functionality. The topology is divided into four distinct network segments (subnets), as illustrated in Figure \ref{fig:network-segments}. Each LAN and each point-to-point WAN link constitutes a separate subnet.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{CN/Task2/08.png}
+    \caption{The topology divided into four distinct network segments}
+    \label{fig:network-segments}
+\end{figure}
+
+The specific IP address allocation for each device and interface is detailed in the network address table (Figure \ref{fig:address-table}). A consistent scheme is used for clarity and ease of management.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{CN/Task2/09.png}
+    \caption{Detailed Network Address Design Table}
+    \label{fig:address-table}
+\end{figure}
+
+The gateway address for terminal devices is uniformly set to the \texttt{.254} host address within their respective subnets (e.g., \texttt{192.168.1.254/24}). The router interface connected to that LAN is configured with this gateway address.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{CN/Task2/11.png}
+    \caption{Example: Router Interface Fa0/0 as the Default Gateway}
+\end{figure}
+
+For example, the \texttt{fa0/0} interface of this router needs to be configured with the gateway address for PC4 and PC5, which is \texttt{192.168.1.254/24}. The actual configuration command would use the full subnet mask: \texttt{ip address 192.168.1.254 255.255.255.0}.
+
+\paragraph{Device IP Configuration}
+\subparagraph{Configuring Personal Computers}
+Each PC is manually configured with its static IP address, subnet mask, and the default gateway address corresponding to its LAN segment, as per our addressing plan. Figure \ref{fig:pc-config} shows the IP configuration for all six PCs.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{Task2/12.png}
+  \caption{PC0 IP Configuration}
+  \label{fig:pc0}
+\end{figure}
+
+% PC1
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{Task2/13.png}
+  \caption{PC1 IP Configuration}
+  \label{fig:pc1}
+\end{figure}
+
+% PC2
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{Task2/14.png}
+  \caption{PC2 IP Configuration}
+  \label{fig:pc2}
+\end{figure}
+
+% PC3
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{Task2/15.png}
+  \caption{PC3 IP Configuration}
+  \label{fig:pc3}
+\end{figure}
+
+
+\subparagraph{Configuring Router Interfaces}
+Next, we assign IP addresses to the router interfaces. This is done in the interface configuration mode using the \texttt{ip address <ip-address> <subnet-mask>} command.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{CN/Task2/18.png}
+    \caption{Configuring IP Addresses on Router 0 Interfaces via CLI}
+\end{figure}
+
+After applying the configuration via the CLI, the settings can be quickly verified through the router's graphical configuration window, as shown for all three routers below.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{CN/Task2/19.png}
+    \caption{Verifying Router 0 Interface Configuration}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{CN/Task2/20.png}
+    \caption{Verifying Router 1 Interface Configuration}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{CN/Task2/21.png}
+    \caption{Verifying Router 2 Interface Configuration}
+\end{figure}
+
+\paragraph{Direct-connected and Non-direct-connected network segments}
+As the name suggests, a \textbf{directly connected network} refers to a network that is physically connected to one of the router’s interfaces. A router automatically learns routes to these networks as soon as its interfaces are configured with an IP address and are active.
+In contrast, an \textbf{indirectly connected network} (also known as a \textit{remote} network) is one that the router cannot reach through a direct interface. To reach such a network, the router must be explicitly told how to forward packets, which requires routing through other devices.
+
+For example, take \texttt{Router1}: the subnets \texttt{192.168.2.0/24} and \texttt{192.168.3.0/24} are its directly connected networks. All other subnets in the topology, such as the LAN on the far left (\texttt{192.168.1.0/24}), are considered indirectly connected networks from its perspective.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{CN/Task2/22.png}
+    \caption{Directly and Indirectly Connected Networks for Router 1}
+\end{figure}
+
+\subsubsection{Static Routing Configuration}
+\paragraph{Purpose and Overview}  
+To enable communication between workstations on different LANs, we must configure the routers to forward packets between them. \textbf{Static routing} achieves this by manually defining a fixed path for data to travel. The network administrator explicitly programs each router with the routes to all remote networks. While less flexible than dynamic routing, static routing is efficient and secure for small, stable networks like our experimental setup.
+
+\paragraph{Routing Principle}  
+Each router must be configured with routing entries for all networks that are not directly connected to it. The static routing command uses the following syntax:
+
+\begin{lstlisting}[language=bash]
+ip route <destination-network> <subnet-mask> <next-hop-address>
+\end{lstlisting}
+The \texttt{<next-hop-address>} is the IP address of the adjacent router's interface on the path towards the destination network.
+
+\paragraph{Configuration for Router 0}
+From Router 0's perspective, the remote networks are \texttt{192.168.3.0/24} and \texttt{192.168.4.0/24}. To reach both, Router 0 must forward packets to Router 1. The next-hop IP address is therefore \texttt{192.168.2.2}, the address of Router 1's connecting interface.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{CN/Task2/23.png}
+    \caption{Identifying the Next-Hop Address for Router 0}
+\end{figure}
+
+The corresponding commands in global configuration mode are:
+\begin{lstlisting}[language=bash]
+Router(config)#ip route 192.168.3.0 255.255.255.0 192.168.2.2
+Router(config)#ip route 192.168.4.0 255.255.255.0 192.168.2.2
+\end{lstlisting}
+
+After applying the configuration, we exit to privileged mode and use \texttt{show ip route} to verify the routing table. The 'S' indicates a statically configured route.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{CN/Task2/25.png}
+    \caption{Verifying the Routing Table on Router 0}
+\end{figure}
+\textbf{Analysis:} The routing table for Router 0 now correctly includes two static ('S') routes for the remote networks, both pointing towards the next-hop address of 192.168.2.2. This explicitly tells Router 0 how to reach networks it is not directly attached to.
+
+\paragraph{Configuration for Router 1}
+Router 1 sits in the middle and has two remote networks: \texttt{192.168.1.0/24} (to its left) and \texttt{192.168.4.0/24} (to its right). It needs two separate static routes with different next-hop addresses.
+\begin{itemize}
+    \item To reach \texttt{192.168.1.0/24}, it forwards packets to Router 0 at \texttt{192.168.2.1}.
+    \item To reach \texttt{192.168.4.0/24}, it forwards packets to Router 2 at \texttt{192.168.3.2}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{CN/Task2/26.png}
+    \caption{Static Route Configuration on Router 1}
+\end{figure}
+\begin{lstlisting}[language=bash]
+Router(config)#ip route 192.168.1.0 255.255.255.0 192.168.2.1
+Router(config)#ip route 192.168.4.0 255.255.255.0 192.168.3.2
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{CN/Task2/27.png}
+    \caption{Verifying the Routing Table on Router 1}
+\end{figure}
+\textbf{Analysis:} Router 1's routing table correctly shows knowledge of all four subnets. The two LANs are now reachable via static routes, each with a different next-hop, demonstrating the router's role as an intermediary.
+
+\paragraph{Configuration for Router 2}
+From Router 2's perspective, the remote networks are \texttt{192.168.1.0/24} and \texttt{192.168.2.0/24}. All traffic for these destinations must be sent to Router 1 at the next-hop address \texttt{192.168.3.1}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{CN/Task2/28.png}
+    \caption{Static Route Configuration on Router 2}
+\end{figure}
+\begin{lstlisting}[language=bash]
+Router(config)#ip route 192.168.1.0 255.255.255.0 192.168.3.1
+Router(config)#ip route 192.168.2.0 255.255.255.0 192.168.3.1
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{CN/Task2/29.png}
+    \caption{Verifying the Routing Table on Router 2}
+\end{figure}
+\textbf{Analysis:} Similar to Router 0, Router 2 now has static routes for its two remote networks, both pointing to a single next-hop. This completes the routing information required for bidirectional communication.
+
+\paragraph{Testing End-to-End Connectivity}
+With the static routes configured on all routers, the network should now be fully reachable. To verify this, we perform a \texttt{ping} test from a host in one LAN to hosts in the other. We will ping PC1 (\texttt{192.168.1.2}) and PC2 (\texttt{192.168.1.3}) from PC5 (\texttt{192.168.4.3}).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{CN/Task2/30.png}
+    \caption{Successful Ping from PC5 to Hosts in the Remote LAN}
+\end{figure}
+\textbf{Analysis:} The successful replies confirm that packets are being correctly routed from the \texttt{192.168.4.0/24} network to the \texttt{192.168.1.0/24} network, and that the return packets are also finding their way back. This validates that our static routing configuration is correct and the network is fully operational.
+
+\subsection{Experiment Conclusions}
+This experiment provided a comprehensive, step-by-step walkthrough of building and configuring a multi-router network from the ground up. The key conclusions drawn are:
+\begin{itemize}
+    \item \textbf{Layered Configuration is Essential:} Network setup is a hierarchical process. Physical layer connectivity (cabling) and data link layer activity (enabling interfaces) must be established before network layer configuration (IP addressing) can function. Routing (Layer 3 logic) is the final, critical step that builds upon this foundation to enable inter-network communication.
+    \item \textbf{Mastery of CLI Fundamentals:} Proficiency with the router CLI, particularly navigating between User, Privileged, and Global Configuration modes, is fundamental for any network administrator. All critical configurations were successfully performed using this interface, demonstrating competence in basic router management.
+    \item \textbf{Successful Implementation of Static Routing:} We successfully designed and implemented a complete static routing scheme. By correctly identifying remote networks and defining the appropriate next-hop address for each router, we established full end-to-end connectivity between two disparate LANs connected by a simulated WAN.
+    \item \textbf{Verification is a Critical Step:} The final \texttt{ping} tests were not just a formality but a critical verification step. They provided definitive proof that the complex web of configurations across multiple devices was working in concert to correctly forward packets in both directions, confirming the network's operational status.
+\end{itemize}
+
+\subsection{Reflection and Outlook}
+This experiment effectively demonstrated the principles of static routing, highlighting its precision and reliability in a small, predictable network. However, it also implicitly revealed its significant limitations. The entire process was manual and labor-intensive; every route had to be calculated and entered by hand. If any link in our WAN were to fail (e.g., the link between Router 1 and Router 2), the static routes would not automatically adapt, and communication would be broken until an administrator manually intervened to reconfigure the paths. This lack of scalability and resilience is a major drawback.
+
+This provides a strong motivation for future learning and experimentation in several key areas:
+\begin{enumerate}
+    \item \textbf{Dynamic Routing Protocols:} The most logical next step is to explore dynamic routing protocols like \textbf{RIP}, \textbf{OSPF}, or \textbf{EIGRP}. These protocols allow routers to automatically discover networks and dynamically exchange routing information, enabling them to automatically reroute traffic around network failures.
+    \item \textbf{Network Scalability and Redundancy:} Re-implementing this topology with a dynamic protocol like OSPF would be an excellent exercise. Adding a redundant link between Router 0 and Router 2 would further demonstrate OSPF's ability to choose the best path and failover seamlessly, a task that would be complex to manage with static routes.
+    \item \textbf{LAN Technologies:} Future experiments could focus more on the LAN side, exploring concepts like \textbf{VLANs} to segment traffic within a single switch, and \textbf{DHCP} to automate the IP address assignment for host devices, removing the need for manual configuration on each PC.
+    \item \textbf{Network Security:} Building upon this topology by adding \textbf{Access Control Lists (ACLs)} on the routers to filter traffic based on source/destination IP addresses and ports would be a valuable next step in learning basic network security implementation.
+\end{enumerate}
+\newpage
+\setcounter{figure}{0}
+\section{Experiment 3: Dynamic Routing with RIP and OSPF}
+\begin{center}
+    \begin{tabular}{>{\bfseries}r l >{\bfseries}r l}
+    Location: & D3-b315 & Instructor: & Wang Haoxiang \\
+    Date: & 2025.6.12 & Grade: & \\
+\end{tabular}
+\end{center}
+
+\subsection{Experiment Objectives}
+This experiment aims to build upon the principles of static routing by implementing and comparing two fundamental dynamic routing protocols. The primary objectives are:
+\begin{enumerate}
+    \item \textbf{Implementing Dynamic Routing Protocols:} To gain hands-on experience configuring, managing, and verifying the operation of both a distance-vector protocol (RIP) and a link-state protocol (OSPF).
+    \item \textbf{Understanding Protocol Mechanisms:} To observe how routers automatically discover and share network information, dynamically building their routing tables without manual intervention.
+    \item \textbf{Comparing Routing Protocol Behavior:} To analyze the differences in configuration, routing table metrics, and operational principles between RIP and OSPF.
+    \item \textbf{Verifying Network-Wide Connectivity:} To confirm that dynamic routing successfully enables full, end-to-end communication across a multi-router topology.
+\end{enumerate}
+
+\subsection{Experiment Content}
+The experiment involves configuring a pre-established network topology with two different dynamic routing protocols in succession. The key stages are:
+\begin{enumerate}
+    \item \textbf{Environment Preparation:} Utilizing the network topology from the previous static routing experiment, with all basic IP addressing and interface configurations already in place.
+    \item \textbf{RIP Configuration and Verification:} Implementing RIPv2 on all routers, configuring them to advertise their directly connected networks. The resulting routing tables are inspected, and end-to-end connectivity is verified using \texttt{ping}.
+    \item \textbf{OSPF Configuration and Verification:} Removing the RIP configuration and subsequently implementing single-area OSPF. Routers are configured to form neighbor adjacencies and exchange link-state information. The routing tables and OSPF neighbor states are verified, followed by connectivity tests.
+    \item \textbf{Comparative Analysis:} Drawing comparisons between the configuration complexity, routing table entries (e.g., administrative distance, metric), and overall characteristics of RIP and OSPF based on the experimental results.
+\end{enumerate}
+
+\subsection{Theoretical Principles}
+\subsubsection{Dynamic Routing}
+Unlike static routing, where routes are manually configured, dynamic routing protocols allow routers to automatically learn about remote networks from other routers. They exchange routing updates, build and maintain routing tables, and can automatically adapt to network topology changes, such as a failed link. This provides scalability and fault tolerance.
+
+\subsubsection{RIP (Routing Information Protocol)}
+RIP is a classic \textbf{distance-vector} routing protocol. Its core principles are:
+\begin{itemize}
+    \item \textbf{Metric:} It uses a single metric, \textbf{hop count}, to determine the best path. A lower hop count is preferred. The maximum hop count is 15; a route with 16 hops is considered unreachable.
+    \item \textbf{Updates:} Routers running RIP periodically broadcast their entire routing table to their directly connected neighbors. This "routing by rumor" approach is simple but can lead to slow convergence.
+    \item \textbf{Versions:} RIPv1 is a classful protocol, while \textbf{RIPv2} (used in this experiment) is classless, supporting Variable Length Subnet Masks (VLSM). The \texttt{no auto-summary} command is critical in modern networks to prevent RIPv2 from summarizing routes at classful boundaries.
+\end{itemize}
+
+\subsubsection{OSPF (Open Shortest Path First)}
+OSPF is a widely used \textbf{link-state} routing protocol, significantly more advanced and scalable than RIP. Its core principles are:
+\begin{itemize}
+    \item \textbf{Mechanism:} Each OSPF router builds a complete map of the network, known as the Link-State Database (LSDB). It achieves this by establishing \textbf{neighbor adjacencies} with other routers and flooding Link-State Advertisements (LSAs) throughout an area.
+    \item \textbf{Algorithm:} Once the LSDB is synchronized, each router independently runs the \textbf{Dijkstra (or SPF) algorithm} to calculate the shortest, loop-free path from itself to every other destination.
+    \item \textbf{Metric:} OSPF uses a \textbf{cost} metric, which is typically calculated based on the bandwidth of the interface. Lower cost paths are preferred.
+    \item \textbf{Hierarchy:} OSPF supports a hierarchical design using \textbf{areas}, which helps to limit the scope of routing updates and improve scalability in large networks.
+\end{itemize}
+
+\subsection{Experimental Steps and Result Analysis}
+
+\subsubsection{Initial Network Setup and IP Configuration}
+The experiment utilizes a topology with two routers connecting two separate LANs via a serial link. The network addressing is planned with three distinct subnets: \texttt{192.168.1.0/24} and \texttt{192.168.2.0/24} for the LANs, and \texttt{192.168.3.0/24} for the point-to-point serial link between the routers.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{CN/Task3/01.png}
+    \caption{Topology Structure Design}
+    \label{fig:topology}
+\end{figure}
+
+Basic configuration was performed on both routers, including assigning IP addresses to the FastEthernet and Serial interfaces and activating them with the \texttt{no shutdown} command. After this initial setup, all directly connected links were active, but hosts on different LANs could not communicate, as no routing was configured.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=1\linewidth]{CN/Task3/04.png}
+    \caption{Network after basic IP configuration, all links active}
+\end{figure}
+
+
+\subsubsection{Part A: Enabling Communication Using RIP}
+\paragraph{RIP Configuration}
+To enable dynamic routing with RIP, we entered the router configuration mode on both routers and specified the networks they should advertise. It is crucial to advertise all directly connected networks so the router can share this information with its neighbors.
+\begin{lstlisting}[language=bash]
+Router>en
+Router#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#router rip
+Router(config-router)#version 2
+Router(config-router)#network 192.168.1.0
+Router(config-router)#network 192.168.3.0
+Router(config-router)#no auto-summary
+Router(config-router)#exit
+Router#write
+\end{lstlisting}
+\textbf{Analysis:} The command \texttt{router rip} initiates the RIP process. \texttt{version 2} enables the more modern, classless version. The \texttt{network} commands tell RIP to participate on interfaces within those networks and to advertise those networks to its peers. \texttt{no auto-summary} is a best-practice command that prevents the router from summarizing routes at their classful boundaries, which is essential in modern, subnetted networks. A similar configuration was applied to the second router for networks \texttt{192.168.2.0} and \texttt{192.168.3.0}.
+
+\paragraph{Verification}
+After configuring both routers, RIP automatically exchanged routing tables. We then tested connectivity by pinging from PC1 (\texttt{192.168.2.2}) in the second LAN to PC0 (\texttt{192.168.1.2}) in the first LAN.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.90\linewidth]{CN/Task3/06.png}
+    \caption{Successful Ping Verification with RIP}
+\end{figure}
+\textbf{Analysis:} The successful ping confirms that dynamic routing is operational. Router 1 learned about the \texttt{192.168.1.0/24} network from Router 0, and Router 0 learned about the \texttt{192.168.2.0/24} network from Router 1. The routers automatically populated their routing tables with these remote routes, enabling them to forward the ping packets correctly.
+
+\subsubsection{Part B: Enabling Communication Using OSPF}
+\textbf{OSPF Configuration}
+Before configuring OSPF, the previous RIP configuration was removed from both routers using the \texttt{no router rip} command to ensure a clean state. OSPF was then configured with a process ID of 100, and both directly connected networks on each router were advertised into Area 1.
+\textbf{Router 0 Configuration:}
+\begin{lstlisting}[language=bash]
+Router#configure terminal
+Router(config)#router ospf 100 
+Router(config-router)#network 192.168.1.0 0.0.0.255 area 1
+Router(config-router)#network 192.168.3.0 0.0.0.255 area 1
+Router(config-router)#exit
+%OSPF-5-ADJCHG: Process 100, Nbr 192.168.3.2 on Serial0/0/0 from LOADING to FULL, Loading Done
+\end{lstlisting}
+\textbf{Router 1 Configuration:}
+\begin{lstlisting}[language=bash]
+Router#configure terminal
+Router(config)#router ospf 100 
+Router(config-router)#network 192.168.2.0 0.0.0.255 area 1
+Router(config-router)#network 192.168.3.0 0.0.0.255 area 1
+Router(config-router)#exit
+\end{lstlisting}
+\textbf{Analysis:} The command \texttt{router ospf 100} enables the OSPF process (the ID 100 is only locally significant). The \texttt{network} command, used with a wildcard mask (\texttt{0.0.0.255}), identifies which interfaces will participate in OSPF and advertises their networks into the specified area. The console message \texttt{\%OSPF-5-ADJCHG: ... to FULL} is a crucial indicator that the two routers have successfully formed a neighbor adjacency and exchanged their link-state databases.
+
+\textbf{Verification}
+Connectivity was again tested by pinging from a host in one LAN to a host in the other.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.90\linewidth]{CN/Task3/05.png}
+    \caption{Successful Ping Verification with OSPF}
+\end{figure}
+\textbf{Analysis:} The successful ping demonstrates that OSPF has correctly calculated the paths between the networks. Each router, having a complete map of the topology, independently calculated the best route and updated its routing table, enabling successful end-to-end packet forwarding.
+
+\subsection{Experiment Conclusions}
+This experiment successfully demonstrated the configuration and verification of two distinct dynamic routing protocols, RIP and OSPF, yielding several important conclusions:
+\begin{itemize}
+    \item \textbf{Dynamic Routing Automates Connectivity:} Both RIP and OSPF successfully automated the process of route discovery and table population, eliminating the need for manual static route configuration and enabling seamless communication between remote networks.
+    \item \textbf{Protocol Differences are Significant:} We observed clear differences in configuration and operational philosophy. RIP's simplicity (advertising entire networks) contrasts with OSPF's more granular, interface-centric approach (using wildcard masks and areas).
+    \item \textbf{Verification is Multi-faceted:} Successful configuration was verified not just by end-to-end pings, but also by interpreting protocol-specific feedback. For OSPF, the console log confirming a \texttt{FULL} adjacency state was a key indicator of success before any connectivity test was even performed.
+    \item \textbf{Theoretical Concepts Validated:} The experiment provided practical validation for theoretical concepts. We saw how RIP uses hop count (implicitly) and OSPF uses cost to build routing tables. The necessity of advertising all directly connected networks was also a key practical lesson.
+\end{itemize}
+
+\subsection{Reflection and Outlook}
+This experiment provided an excellent comparative introduction to distance-vector and link-state routing protocols. While both achieved the goal in our simple, stable topology, the experiment highlights why OSPF is the preferred choice in nearly all modern enterprise networks. RIP's slow, periodic updates and hop-count limitation make it unsuitable for large or complex environments.
+
+This foundational knowledge opens the door for more advanced exploration:
+\begin{enumerate}
+    \item \textbf{Advanced OSPF Features:} Future experiments could explore multi-area OSPF to understand how it improves scalability by creating a hierarchical network design. Configuring different OSPF network types (e.g., broadcast vs. point-to-point) and route summarization would also be valuable.
+    \item \textbf{Real-World Convergence Testing:} A powerful follow-up would be to test the convergence time of both protocols. This could be done by shutting down the serial link between the routers after establishing connectivity and measuring how long it takes for the protocols to recognize the failure (which RIP would do slowly, and OSPF almost instantly).
+    \item \textbf{Hybrid Protocols (EIGRP):} Implementing Cisco's proprietary EIGRP protocol would provide a look at a "hybrid" or "advanced distance-vector" protocol, which combines the simplicity of configuration with rapid, triggered updates.
+    \item \textbf{Route Redistribution and Interoperability:} A more complex scenario would involve connecting our OSPF domain to an external network running a different protocol (like an ISP using BGP) and configuring route redistribution to allow communication between them.
+\end{enumerate}
+
+\newpage
+\setcounter{figure}{0}
+
+\section{Experiment 4: Socket Programming for Network Application Development}
+\begin{center}
+    \begin{tabular}{>{\bfseries}r l >{\bfseries}r l}
+    Location: & D3-b315 & Instructor: & Wang Haoxiang \\
+    Date: & 2025.6.12 & Grade: & \\
+\end{tabular}
+\end{center}
+\subsection{Experiment Objectives}
+This experiment is designed to provide a comprehensive, hands-on understanding of network programming using the Socket API. The primary objectives are:
+\begin{enumerate}
+    \item \textbf{Mastering Socket API Fundamentals:} To learn the principles and implementation methods of socket-based network communication, including the use of core functions from \texttt{socket.h} (or \texttt{winsock.h}).
+    \item \textbf{Understanding Client-Server Architecture:} To grasp the internal working mechanisms of the client-server model, including socket creation, binding, listening, accepting, and connecting.
+    \item \textbf{Designing a Custom Application-Layer Protocol:} To design and implement a simple, text-based protocol that mimics the functionality of the File Transfer Protocol (FTP) for remote file management.
+    \item \textbf{Implementing Core File Operations:} To build a robust server that can handle essential file system operations—such as listing directories, changing directories, uploading/downloading files, and managing files/folders—based on commands received from a client.
+\end{enumerate}
+
+\subsection{Experiment Content}
+This experiment involves the end-to-end development of a custom FTP-like client-server application in C. The key stages of the project are:
+\begin{enumerate}
+    \item \textbf{Protocol Design:} Defining a set of simple, text-based commands (e.g., `LIST`, `CWD`, `RETR`, `STOR`, `MKDIR`, `DELE`) and their expected arguments and server responses. This forms the application-layer protocol.
+    \item \textbf{Modular Socket Library Implementation:} Creating a reusable TCP socket library (`tcpsocket.h`, `tcpsocket.c`) to encapsulate the low-level logic for socket initialization, creation of server listening sockets, and creation of client connecting sockets.
+    \item \textbf{Server-Side Implementation:} Developing a multi-threaded or iterative server that listens for incoming connections on a predefined port. Upon connection, the server enters a loop to receive, parse, and execute client commands by interacting with the local file system.
+    \item \textbf{Client-Side Implementation:} Developing an interactive command-line client that connects to the server. The client reads user input, formats it according to the defined protocol, sends it to the server, and then receives and displays the server's response.
+    \item \textbf{File Transfer Logic:} Implementing the logic for file uploads (`STOR`) and downloads (`RETR`), which involves reading/writing files locally and transmitting their contents in chunks over the TCP socket to ensure reliable transfer.
+    \item \textbf{Testing and Demonstration:} Compiling and running the client and server applications, and performing a live demonstration of all implemented commands to verify correct functionality.
+\end{enumerate}
+
+\subsection{Theoretical Principles}
+\subsubsection{The Socket API}
+A socket is an endpoint for communication between two machines on a network. The Socket API provides a set of functions that allow applications to create and manage these endpoints. The typical workflow for a connection-oriented TCP server is:
+\begin{enumerate}
+    \item \texttt{socket()}: Creates a new socket endpoint and returns a file descriptor.
+    \item \texttt{bind()}: Assigns a local IP address and port number to the socket.
+    \item \texttt{listen()}: Marks the socket as a passive socket that can be used to accept incoming connection requests, and sets a queue limit for pending connections.
+    \item \texttt{accept()}: Blocks until a client connection request arrives, then creates a new socket for the actual communication with that client.
+\end{enumerate}
+The TCP client workflow is simpler:
+\begin{enumerate}
+    \item \texttt{socket()}: Creates a socket endpoint.
+    \item \texttt{connect()}: Actively attempts to establish a connection to a specified server socket.
+\end{enumerate}
+Once a connection is established, both client and server use \texttt{send()} and \texttt{recv()} (or `write()` and `read()`) to exchange data.
+
+\subsubsection{Application-Layer Protocol Design}
+While TCP provides reliable, in-order byte streaming, it has no inherent understanding of the data's meaning. An application-layer protocol defines the rules and message formats that give structure to this data. For our FTP-like service, we designed a simple text-based protocol where the client sends a command (e.g., `RETR filename.txt`), and the server responds with status messages (e.g., `200 OK`) and, if necessary, data streams. This structure allows the server to parse requests and execute the correct actions.
+
+\subsection{Implementation and Result Analysis}
+\subsubsection{Code and Functional Structure}
+The project was structured into a reusable socket library and separate client/server applications.
+\begin{itemize}
+    \item \textbf{tcpsocket.h/.c:} This module abstracts the platform-specific socket initialization (WSAStartup on Windows) and provides clean functions for creating server and client sockets. This promotes code reuse and separates network logic from application logic.
+    \item \textbf{server.c:} The server application initializes a listening socket on port `8888`. After accepting a client connection, it enters a command-processing loop. It parses incoming text commands and dispatches them to handler functions that perform the corresponding file system operations (e.g., listing directories, reading/writing files).
+    \item \textbf{client.c:} The client application provides a command-line interface for the user. It connects to the server, then enters a loop that reads user input, sends it to the server, and prints the server's response. For file transfer commands like `RETR` and `STOR`, it contains special logic to handle the subsequent data stream.
+\end{itemize}
+
+\subsubsection{Execution and Demonstration of Functionality}
+The server and client applications were compiled and run separately. The client was then directed to connect to the server at `127.0.0.1`. The following figures demonstrate the successful execution of the implemented commands.
+
+\paragraph{Connection and Directory Listing (`LIST`):}
+Upon successful connection, the `LIST` command was sent. The server responded by listing the contents of its current working directory, which was then displayed by the client. This confirms basic command processing and communication.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{CN/Task4/07.png}
+    \caption{Client connects and requests a directory listing.}
+\end{figure}
+
+\paragraph{File Download (`RETR`):}
+The command `RETR test1.txt` instructed the server to send the file `test1.txt`. The client successfully received the file data and saved it locally, demonstrating the file download functionality.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{CN/Task4/08.png}
+    \caption{Client downloads `test1.txt` from the server.}
+\end{figure}
+
+\paragraph{File Upload (`STOR`):}
+The command `STOR data1.txt` instructed the client to send the local file `data1.txt` to the server. The server received the file and saved it in its directory, confirming that file upload functionality was working correctly.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{CN/Task4/09.png}
+    \caption{Client uploads `data1.txt` to the server.}
+\end{figure}
+
+\paragraph{Directory Management (`CWD`, `MKDIR`, `RMDIR`):}
+The demonstration showed that the server could correctly handle directory navigation and management. The `CWD` command successfully changed the server's working directory. The `MKDIR` command created a new directory on the server, and `RMDIR` successfully removed it.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{CN/Task4/10.png}
+    \caption{Changing the server's working directory.}
+\end{figure}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{CN/Task4/11.png}
+    \caption{Creating a new directory on the server.}
+\end{figure}
+
+\paragraph{File Management (`MKFILE`, `DELE`):}
+Finally, the `MKFILE` command was used to create a new empty file on the server, and the `DELE` command was used to delete it, demonstrating fine-grained file management capabilities.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{CN/Task4/13.png}
+    \caption{Creating a new file on the server.}
+\end{figure}
+
+\subsection{Experiment Conclusions}
+This experiment successfully achieved its objective of designing and implementing a functional network application using the Socket API. The key conclusions are:
+\begin{itemize}
+    \item \textbf{Mastery of the Socket Workflow:} We have demonstrated a solid understanding of the end-to-end TCP socket lifecycle, from initialization and connection establishment (`socket`, `bind`, `listen`, `accept`, `connect`) to data transfer (`send`, `recv`).
+    \item \textbf{Successful Protocol Implementation:} A simple but effective application-layer protocol was designed and implemented. The text-based command structure proved sufficient for orchestrating complex client-server interactions, including file transfers and remote directory management.
+    \item \textbf{Integration with System Operations:} The experiment highlighted how a network server acts as an interface to the underlying operating system. The server successfully translated network commands into local file system calls, demonstrating the powerful synergy between networking and system programming.
+    \item \textbf{Foundation for Complex Applications:} The modular structure, with a dedicated socket library, provides a robust foundation upon which more complex network applications could be built. The principles learned here are directly applicable to developing web servers, chat applications, and other distributed systems.
+\end{itemize}
+
+\subsection{Reflection and Outlook}
+This project was a valuable exercise in low-level network programming. While the resulting application is functional, it also reveals several areas for improvement and future exploration, typical of real-world software development.
+\begin{enumerate}
+    \item \textbf{Concurrency and Scalability:} The current server is iterative, meaning it can only handle one client at a time. A major improvement would be to re-implement the server using a multi-threading or multi-processing model, allowing it to serve multiple clients concurrently. This is a critical step for building scalable network services.
+    \item \textbf{Robustness of Protocol:} Our simple protocol does not have sophisticated error handling or status codes like standard FTP (e.g., `220 Service ready`, `550 File not found`). Enhancing the protocol with a more comprehensive set of response codes would make the client-server interaction more robust and easier to debug.
+    \item \textbf{Data Transfer Efficiency:} For file transfers, the current implementation sends data in a simple loop. A more advanced version could include sending file size metadata first, allowing for progress bars on the client side and better error checking. Using a separate data channel for transfers, as real FTP does, could also be explored to prevent the control channel from being blocked during large transfers.
+    \item \textbf{Security Considerations:} The current implementation transmits all data, including commands, in cleartext. A crucial next step in any real-world application would be to integrate security using a library like OpenSSL to implement Transport Layer Security (TLS), creating a secure FTPS-like service.
+\end{enumerate}
+\newpage
+\section*{Acknowledgements}
+
+I would like to express my most sincere gratitude to my instructor, \textbf{Wang Haoxiang}. His invaluable guidance and clear explanations were instrumental in deepening my understanding of computer networking, from the fundamental principles of the TCP/IP suite and routing to the practical application of socket programming.
+
+I am also deeply grateful to all the \textbf{teaching assistants} for this course. Their timely help with troubleshooting configurations in Cisco Packet Tracer, debugging the C code for our socket programming assignment, and their overall practical advice were incredibly supportive throughout these experiments.
+
+My heartfelt thanks go as well to my project teammates, \textbf{Li Dehan}, \textbf{Qian Lekai}, and \textbf{Song Zhiheng}, for their collaboration, dedication, and teamwork. This work would not have been possible without their contributions in both the experimental setup and report writing.
+
+My appreciation also extends to the institution for providing the necessary lab environment and simulation software like Cisco Packet Tracer, which were essential for hands-on learning. Finally, I would like to acknowledge the excellent tools and standards developed by the global technology community. Special thanks to the developers of Wireshark for their indispensable network analysis tool, and to the Internet Engineering Task Force (IETF) for developing the open standards that form the foundation of the modern internet.
+
+
+
+
+
+
+
+
+
+% \section{实验五：卷积神经网络基础——边缘检测}
+% \begin{center}
+%     \begin{tabular}{>{\heiti}r l >{\heiti}r l}
+%     地点： & D3-b315 & 实验教师： & 张鑫 \\
+%     实验日期与时间： & 2025.6.15 & 评分： & \\
+% \end{tabular}
+% \end{center}
+% \subsection{实验目的}
+% 本实验旨在通过手动实现二维互相关（卷积）操作，直观地理解卷积神经网络（CNN）最核心的构建单元。具体目的包括：
+% \begin{enumerate}
+%     \item \textbf{掌握核心操作：} 理解并从零开始实现二维互相关（`corr2d`）运算，这是构成卷积层的基础。
+%     \item \textbf{理解特征提取：} 学习卷积核（Kernel/Filter）作为特征检测器的概念，理解不同设计的卷积核如何从输入图像中提取特定的局部特征，如边缘和方向。
+%     \item \textbf{建立直观认知：} 通过将卷积核应用于人工构造的简单矩阵和真实的灰度图像，并对结果进行数值和视觉分析，建立对 CNN 如何“看到”和识别图像模式的直观认识。
+%     \item \textbf{应用与验证：} 将实现的边缘检测算法应用于真实的灰度图像（Lena），验证其在复杂场景下的有效性，并对比不同方向边缘检测核的效果。
+%     \item \textbf{奠定理论基础：} 为后续学习完整的卷积神经网络（包括卷积层、池化层、多通道等复杂结构）奠定坚实的理论和实践基础。
+% \end{enumerate}
+
+% \subsection{实验内容}
+% 本实验围绕二维互相关操作及其在边缘检测中的应用展开。
+% \begin{enumerate}
+%     \item \textbf{实现互相关函数：} 使用 Python 和 NumPy 从头编写一个 `corr2d` 函数，用于计算输入矩阵与卷积核之间的二维互相关。
+%     \item \textbf{设计边缘检测核：} 设计特定的 $1 \times 2$ 和 $2 \times 1$ 卷积核，以及更鲁棒的 $3 \times 3$ Sobel 算子，用于检测图像中的各种边缘。
+%     \item \textbf{应用于合成图像：} 创建包含明显垂直边缘的合成图像（矩阵 `X`），并使用设计的卷积核对其进行处理，观察输出结果。
+%     \item \textbf{分析与可视化：} 对比分析卷积前后的矩阵数值变化，并使用 `matplotlib` 将输入图像和输出的特征图进行可视化，直观地验证边缘检测的效果。
+%     \item \textbf{探索不同模式：} 将边缘检测核应用于另一个具有对角线模式的合成图像（矩阵 `Z`），进一步探索不同卷积核对不同图像结构的响应。
+%     \item \textbf{应用于真实图像：} 读取一张标准测试图像（Lena），将其转换为灰度图。使用 Sobel 算子作为卷积核，分别检测图像中的水平、竖直和对角线边缘。将结果可视化并与合成图像的结果进行对比。
+% \end{enumerate}
+
+% \subsection{实验原理}
+% \subsubsection{二维互相关（卷积）操作}
+% 二维互相关是卷积层执行的核心计算。它描述了一个卷积核（一个小的权重矩阵）如何在输入数据上“滑动”并进行计算，从而生成一个输出特征图。对于一个输入矩阵 \(\boldsymbol{X}\) 和一个卷积核 \(\boldsymbol{K}\)，输出矩阵 \(\boldsymbol{Y}\) 中位于 \((i, j)\) 位置的元素计算如下：
+% \[
+% Y_{i,j} = \sum_{m=0}^{h-1} \sum_{n=0}^{w-1} X_{i+m, j+n} \cdot K_{m,n}
+% \]
+% 其中，\(h\) 和 \(w\) 是卷积核 \(\boldsymbol{K}\) 的高和宽。这个过程可以被理解为：将卷积核覆盖在输入矩阵的某个区域上，计算对应元素乘积之和，并将结果作为输出特征图的一个像素值。
+
+% \subsubsection{卷积核与特征提取}
+% 卷积的精髓在于，\textbf{卷积核的权重决定了它能从图像中提取何种特征}。
+% \begin{itemize}
+%     \item \textbf{垂直边缘检测：} 考虑一个卷积核 \(\boldsymbol{K} = \begin{pmatrix} 1 & -1 \end{pmatrix}\)。当这个核滑过图像时，如果它覆盖的区域是 \(\begin{pmatrix} 1 & 0 \end{pmatrix}\)（从亮到暗的垂直边缘），计算结果为 \(1 \times 1 + (-1) \times 0 = 1\)。如果区域是平坦的（如 \(\begin{pmatrix} 1 & 1 \end{pmatrix}\)），结果为 0。因此，这个核能够有效地检测出图像中的垂直边缘。
+%     \item \textbf{水平边缘检测：} 同理，一个卷积核 \(\boldsymbol{K} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}\) 能够检测出图像中从上到下的像素值变化，即水平边缘。
+%     \item \textbf{Sobel 算子：} 在实际应用中，为了获得更鲁棒的边缘检测效果，常使用 $3 \times 3$ 的 Sobel 算子。例如，检测水平和竖直边缘的 Sobel 算子分别为：
+%     \[
+%     \boldsymbol{K}_{\text{horizontal}} = \begin{pmatrix} 1 & 2 & 1 \\ 0 & 0 & 0 \\ -1 & -2 & -1 \end{pmatrix}, \quad
+%     \boldsymbol{K}_{\text{vertical}} = \begin{pmatrix} 1 & 0 & -1 \\ 2 & 0 & -2 \\ 1 & 0 & -1 \end{pmatrix}
+%     \]
+%     这些算子不仅考虑了直接相邻的像素差异，还考虑了对角线方向的像素，并对中心轴线的像素赋予更高权重，使得边缘检测结果更平滑、抗噪声能力更强。
+% \end{itemize}
+
+% \subsection{实验代码与实验结果}
+% \subsubsection{核心代码实现}
+% 本实验通过 Python 脚本实现了二维互相关操作，并将其应用于合成矩阵与真实图像的边缘检测。核心逻辑封装在 `corr2d` 函数中，并通过调用不同的卷积核处理不同的输入数据。
+% \lstinputlisting[
+%     language=Python,
+%     style=pythonsyntax,
+%     caption={使用二维互相关实现合成图像与真实图像的边缘检测},
+%     label={code:contour},
+%     breaklines=true,
+%     breakatwhitespace=false
+% ]{code/contour.py} % 假设您的代码文件路径
+
+% \subsubsection{结果分析}
+% \paragraph{基础互相关计算验证：}
+% 首先，我们用一个简单的 3x3 矩阵 `X` 和 2x2 卷积核 `K` 测试了 `corr2d` 函数的正确性。
+% \begin{lstlisting}[language=Python]
+% === corr2d(X, K) ===
+% [[19. 25.]
+%  [37. 43.]]
+% \end{lstlisting}
+% 输出结果与手动计算相符，证明了我们实现的 `corr2d` 函数是正确的。
+
+% \paragraph{合成图像垂直边缘检测分析：}
+% 我们将垂直边缘检测核 \(\boldsymbol{K} = \begin{pmatrix} 1 & -1 \end{pmatrix}\) 应用于一个中间为黑、两侧为白的合成图像 `X` 上。
+% \begin{lstlisting}[language=Python]
+% === 横向边缘检测结果 corr2d(X, [[1, -1]]) ===
+% [[ 0.  1.  0.  0.  0. -1.  0.]
+%  [ 0.  1.  0.  0.  0. -1.  0.]
+%  ...
+%  [ 0.  1.  0.  0.  0. -1.  0.]]
+% \end{lstlisting}
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.9\linewidth]{picture/contour_X_reslut.png}
+%     \caption{垂直边缘检测：输入图像 X 与输出特征图 Y}
+%     \label{fig:contour_x}
+% \end{figure}
+% 从数值输出和图\ref{fig:contour_x}的可视化结果可以清晰地看到：在从白到黑的过渡区域，输出值为1；在从黑到白的过渡区域，输出值为-1；在颜色平坦的区域，输出值为0。这完美地验证了 \(\begin{pmatrix} 1 & -1 \end{pmatrix}\) 卷积核作为垂直边缘检测器的功能。
+
+% \paragraph{合成图像对角线模式检测分析：}
+% 我们将水平和垂直边缘检测核分别应用于一个包含对角线模式的图像 `Z` 上，如图\ref{fig:contour_z}所示。结果表明，不同的简单核对特定方向的模式具有高度敏感性。
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.95\linewidth]{picture/contour_Z_result.png}
+%     \caption{对角线模式检测：输入图像 Z 与两种边缘检测核的输出}
+%     \label{fig:contour_z}
+% \end{figure}
+
+% \paragraph{真实图像边缘检测分析：}
+% 为了验证算法在真实、复杂图像上的效果，我们将其应用于经典的 Lena 测试图。我们使用了更鲁棒的 Sobel 算子来分别提取水平、竖直和对角线方向的边缘。图\ref{fig:lena_results}展示了原始图以及使用三种不同算子进行边缘检测后的结果。
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.4\linewidth]{picture/lena.jpeg}
+    
+%     \includegraphics[width=0.4\linewidth]{picture/lena_horizontal_edges.jpg}
+    
+%     \includegraphics[width=0.4\linewidth]{picture/lena_vertical_edges.jpg}
+    
+%     \includegraphics[width=0.4\linewidth]{picture/lena_diagonal_edges.jpg}
+    
+%     \caption{对 Lena 图像进行多方向边缘检测）}
+%     \label{fig:lena_results}
+% \end{figure}
+
+% 从图中可以观察到：
+% \begin{itemize}
+%     \item \textbf{水平边缘检测核} 成功地突出了图像中的横向结构，例如 Lena 帽子顶部的帽檐、她的肩膀轮廓以及背景中的水平线条。
+%     \item \textbf{竖直边缘检测核} 则对纵向结构非常敏感，清晰地勾勒出 Lena 脸部的侧面轮廓、鼻梁，以及背景中镜子和墙壁的垂直边缘。
+%     \item \textbf{对角线边缘检测核} 则提取出了倾斜的特征，如帽子上的羽毛、部分头发的走向以及肩膀的倾斜角度。
+% \end{itemize}
+% 这有力地证明了，不同的卷积核可以作为特定模式的“探针”，有效地从复杂图像中分离出特定方向的结构信息。
+
+% \subsection{实验结论}
+% 本次实验通过手动实现和应用二维互相关操作，对卷积神经网络的底层工作原理获得了深刻的理解：
+% \begin{itemize}
+%     \item \textbf{卷积即特征提取：} 实验的核心结论是，卷积（互相关）操作的本质是一种局部特征提取机制。它通过一个可滑动的窗口（卷积核）来扫描输入数据，并计算局部区域与该核所代表模式的相似度。
+%     \item \textbf{卷积核定义特征：} 卷积核的设计直接决定了它能够检测何种特征。通过设计简单的权重（如 \(\begin{pmatrix} 1 & -1 \end{pmatrix}\)）或更复杂的算子（如 Sobel），我们可以构建出高效的边缘检测器。
+%     \item \textbf{从简单到复杂的泛化：} 实验证明，为简单几何形状设计的边缘检测原理，可以成功泛化到具有丰富纹理和不规则形状的真实世界图像中，这揭示了卷积操作作为一种通用特征提取器的强大能力。
+%     \item \textbf{空间信息的保留：} 与将图像展平的多层感知机不同，卷积操作保留了输入数据的空间结构。输出特征图上的每个点都对应于输入图像的一个局部区域，这对于图像理解至关重要。
+%     \item \textbf{奠定实践基础：} 通过从零实现 `corr2d`，我们对卷积层内部的计算流程有了具体而深入的认识，这为理解 padding、stride、多通道卷积等更高级的概念扫清了障碍。
+% \end{itemize}
+
+% \subsection{实验反思与展望}
+% 本次实验手动设计了卷积核来完成特定任务，这非常有助于理解其工作原理。然而，CNN 真正的威力在于\textbf{它能够通过数据驱动的方式，自动学习到最优的卷积核权重}。在实际的深度学习应用中，我们无需手动设计这些核；相反，我们会初始化随机的权重，然后通过反向传播和梯度下降算法，让网络在训练过程中自行发现对完成任务（如分类、检测）最有用的特征。
+
+% 未来的学习将建立在本次实验的基础上，探索：
+% \begin{enumerate}
+%     \item \textbf{学习型卷积核：} 如何将 `corr2d` 封装成一个可学习的层（`nn.Conv2d`），并让其权重在训练中自动更新。
+%     \item \textbf{填充（Padding）与步幅（Stride）：} 如何控制输出特征图的大小和分辨率。
+%     \item \textbf{多通道卷积：} 如何处理彩色图像（如RGB三通道），以及如何在网络深层融合多样的特征图。
+%     \item \textbf{构建完整 CNN：} 如何将卷积层与激活函数、池化层（Pooling）和全连接层组合起来，构建一个完整的、强大的卷积神经网络来解决真实的图像分类问题。
+% \end{enumerate}
+
+% \newpage
+
+
+% \section{实验六：卷积的尺寸控制：填充与步幅}
+% \begin{center}
+%     \begin{tabular}{>{\heiti}r l >{\heiti}r l}
+%     地点： & D3-b315 & 实验教师： & 张鑫 \\
+%     实验日期与时间： & 2025.6.15 & 评分： & \\
+% \end{tabular}
+% \end{center}
+% \subsection{实验目的}
+% 本实验在前序实验的基础上，旨在深入探究并掌握控制卷积层输出尺寸的两个核心超参数：填充（Padding）和步幅（Stride）。具体目的包括：
+% \begin{enumerate}
+%     \item \textbf{掌握尺寸控制：} 理解并实现一个可自定义填充和步幅的二维互相关函数，精确控制输出特征图的尺寸。
+%     \item \textbf{验证理论公式：} 学习并应用包含填充和步幅的卷积输出尺寸计算公式，通过编程实验验证理论计算与实际结果的一致性。
+%     \item \textbf{理解关键配置：} 深入理解几种常见的卷积配置，如“Valid”卷积、“Same”卷积，以及使用步幅进行下采样的作用。
+%     \item \textbf{建立设计能力：} 为后续设计和构建复杂的卷积神经网络（CNN）时，如何根据需求合理设置卷积层的 `padding` 和 `stride` 参数，奠定坚实的理论和实践基础。
+% \end{enumerate}
+
+% \subsection{实验内容}
+% 本实验围绕一个增强版的二维互相关函数展开，探究填充和步幅对输出尺寸的精确影响。
+% \begin{enumerate}
+%     \item \textbf{实现高级卷积函数：} 编写一个支持 `padding` 和 `stride` 参数的二维互相关函数 `corr2d\_advanced`。
+%     \item \textbf{设计实验组合：} 设计三组具有代表性的填充和步幅组合，分别对应“无填充”、“保持尺寸”和“下采样”三种常见场景。
+%     \item \textbf{理论计算与实践验证：} 针对每一组配置，首先使用理论公式手动计算预期的输出尺寸。然后，将配置应用于真实的 Lena 图像，运行程序得到实际输出尺寸。
+%     \item \textbf{对比与分析：} 对比理论预测与实际输出的结果，验证公式的准确性，并分析不同配置对图像处理结果的视觉影响。
+% \end{enumerate}
+
+% \subsection{实验原理}
+% \subsubsection{通用卷积输出尺寸公式}
+% 一个尺寸为 $H \times W$ 的输入图像，在经过一个尺寸为 $K_h \times K_w$ 的卷积核进行卷积操作时，如果我们引入了填充（Padding）和步幅（Stride），其输出特征图的尺寸 $(H', W')$ 由以下通用公式确定：
+% \[
+% H' = \lfloor \frac{H + 2P - K_h}{S} \rfloor + 1
+% \]
+% \[
+% W' = \lfloor \frac{W + 2P - K_w}{S} \rfloor + 1
+% \]
+% 其中，$P$ 是在图像单侧（上下或左右）应用的填充层数，$S$ 是卷积核滑动的步幅（步长）。$\lfloor \cdot \rfloor$ 是向下取整函数，确保尺寸为整数。
+
+% \subsubsection{关键参数的作用}
+% \begin{itemize}
+%     \item \textbf{填充（Padding, P）：} 在输入图像的边界周围添加额外的像素（通常填充值为0）。其主要目的是为了控制输出尺寸。通过选择合适的 $P$，我们可以抵消由卷积核带来的尺寸缩减，甚至可以使输出尺寸大于输入尺寸。
+%     \item \textbf{步幅（Stride, S）：} 定义了卷积核在输入图像上每次滑动的步长。当 $S=1$ 时，卷积核逐像素滑动。当 $S>1$ 时，卷积核会跳跃式地滑动，这会导致输出特征图的尺寸显著减小，起到\textbf{下采样（Downsampling）}的效果，能够有效减少计算量和扩大后续层神经元的感受野。
+% \end{itemize}
+
+% \subsubsection{常见配置}
+% \begin{enumerate}
+%     \item \textbf{Valid Convolution：} 指的是 $P=0, S=1$ 的情况。这是最基础的卷积，不使用任何填充，输出尺寸会比输入尺寸小。
+%     \item \textbf{Same Convolution：} 旨在使输出尺寸与输入尺寸保持一致。当 $S=1$ 时，通过设置填充 $P = (K_h-1)/2$（假设卷积核为方形且边长为奇数），可以实现 $H' = H, W' = W$。这在构建深度网络时至关重要，可以防止特征图过快消失。
+% \end{enumerate}
+
+% \subsection{实验代码与实验结果}
+% \subsubsection{核心代码实现}
+% 本实验通过 Python 脚本 `padding.py` 实现了一个支持填充和步幅的高级卷积函数，并设计了三组实验来验证其效果。
+% \lstinputlisting[
+%     language=Python,
+%     style=pythonsyntax,
+%     caption={实现并验证带填充和步幅的二维卷积},
+%     label={code:padding},
+%     breaklines=true,
+%     breakatwhitespace=false
+% ]{code/padding.py} % 假设代码文件路径为 code/padding.py
+
+% \subsubsection{结果分析}
+% 我们将 `corr2d\_advanced` 函数应用于一张 225x225 的 Lena 灰度图，并使用一个 3x3 的 Sobel 算子作为卷积核。我们测试了三组不同的填充和步幅组合，实验的控制台输出如下：
+% \begin{lstlisting}[language=python, caption={填充与步幅实验的控制台输出结果}]
+% 输入图像形状 (H_in, W_in): (225, 225)
+% 卷积核形状 (K_h, K_w): (3, 3)
+% --------------------------------------------------
+% 实验配置: Valid Convolution (padding=0, stride=1)
+%   [理论] 预期输出形状: (223, 223)
+%   [实际] 函数输出形状: (223, 223)
+%   [验证] 成功！理论计算与实际结果一致。
+% --------------------------------------------------
+% 实验配置: Same Convolution (padding=1, stride=1)
+%   [理论] 预期输出形状: (225, 225)
+%   [实际] 函数输出形状: (225, 225)
+%   [验证] 成功！理论计算与实际结果一致。
+% 图像结果已保存到: lena_edges_p1_s1.jpg
+% --------------------------------------------------
+% 实验配置: Downsampling Conv (padding=1, stride=2)
+%   [理论] 预期输出形状: (113, 113)
+%   [实际] 函数输出形状: (113, 113)
+%   [验证] 成功！理论计算与实际结果一致。
+% --------------------------------------------------
+% \end{lstlisting}
+
+% 从实验结果可以得出清晰的结论：
+% \begin{itemize}
+%     \item 在所有三种配置下，程序的实际输出尺寸与我们使用通用公式计算的理论尺寸完全吻合，这有力地验证了理论的正确性和我们代码实现的准确性。
+%     \item \textbf{Valid Convolution} (`padding=0, stride=1`) 使输出尺寸从 225x225 缩小到了 223x223，展示了无填充卷积的固有尺寸缩减效应。
+%     \item \textbf{Same Convolution} (`padding=1, stride=1`) 成功地使输出尺寸保持为 225x225，与输入完全一致。图\ref{fig:same_conv_result} 展示了此配置下的边缘检测结果，其尺寸没有发生变化。
+%     \item \textbf{Downsampling Conv} (`padding=1, stride=2`) 使输出尺寸急剧减小到 113x113，几乎是原尺寸的一半。这直观地展示了步幅作为一种高效下采样工具的作用。
+% \end{itemize}
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.7\linewidth]{picture/lena_edges_p1_s1.jpg}
+%     \caption{使用 "Same Convolution"（padding=1, stride=1）得到的边缘检测结果。其输出尺寸（225x225）与原图保持一致，避免了信息丢失和边界效应。}
+%     \label{fig:same_conv_result}
+% \end{figure}
+
+% \subsection{实验结论}
+% 通过本次对卷积尺寸控制的深入探究，我们得出以下结论：
+% \begin{itemize}
+%     \item \textbf{卷积输出尺寸是可预测和可设计的：} 卷积层的输出尺寸并非一个不可控的副作用，而是可以通过填充（Padding）和步幅（Stride）参数，依据精确的数学公式进行设计的。
+%     \item \textbf{填充是维持网络深度的关键：} “Same Padding”是构建深度CNN的基石。通过在卷积后保持特征图尺寸不变，它允许我们堆叠任意多的卷积层而不用担心特征信息的过早湮灭。
+%     \item \textbf{步幅是控制计算量和感受野的有效工具：} 大于1的步幅提供了一种在卷积操作中直接进行下采样的方法，是替代或补充池化层（Pooling）的常用技术，有助于在减少计算成本的同时扩大网络感受野。
+%     \item \textbf{理论与实践高度统一：} 本实验完美展示了从理论公式推导到编程实现，再到结果验证的全过程，加深了对CNN底层工作原理的信任和理解。
+% \end{itemize}
+
+% \subsection{实验反思与展望}
+% 本实验让我们从被动观察尺寸变化，转变为主动控制和设计输出尺寸，这是从理解CNN到应用CNN的关键一步。我们已经掌握了卷积层最重要的三个超参数：核尺寸（Kernel Size）、填充（Padding）和步幅（Stride）。
+
+% 现代深度学习框架（如 PyTorch、TensorFlow）将这些参数封装在 `nn.Conv2d` 等模块中，使得开发者可以便捷地调用。但只有深刻理解了本实验所揭示的底层原理，才能在面对复杂的网络设计任务时，游刃有余地选择合适的参数组合，以达到最优的模型性能和效率。
+
+% 未来的学习将是这些基础组件的组合与应用：
+% \begin{enumerate}
+%     \item \textbf{多通道卷积：} 如何将我们实现的单通道卷积扩展到处理彩色图像（RGB三通道）以及网络中间产生的多通道特征图。
+%     \item \textbf{池化层（Pooling Layers）：} 学习另一种常见的下采样技术，并比较它与大步幅卷积的异同。
+%     \item \textbf{构建完整CNN：} 将卷积层、激活函数、池化层和全连接层组合起来，构建一个完整的、能够解决真实图像分类问题的经典网络模型，如 LeNet-5 或 AlexNet。
+% \end{enumerate}
+
+
+
+% \newpage
+% \section{实验七：1×1 卷积——网络中的“降维魔术师”}
+% \begin{center}
+%     \begin{tabular}{>{\heiti}r l >{\heiti}r l}
+%     地点： & D3-b315 & 实验教师： & 张鑫 \\
+%     实验日期与时间： & 2025.6.15 & 评分： & \\
+% \end{tabular}
+% \end{center}
+% \subsection{实验目的}
+% 本实验旨在深入探索卷积神经网络中一个特殊但极其重要的组件——1×1 卷积核。通过实践，理解其并非进行空间上的特征提取，而是作为一种高效的通道间信息交互工具。具体目的包括：
+% \begin{enumerate}
+%     \item \textbf{理解 1×1 卷积的本质：} 揭示 1×1 卷积在多通道输入上等价于一个作用于每个像素的“全连接层”，从而实现通道间的线性组合与信息融合。
+%     \item \textbf{实践核心应用：} 通过编程实践，使用 1×1 卷积实现对一个多通道输入层的通道数进行降维（例如，将通道数减半），并验证其效果。
+%     \item \textbf{掌握多通道操作：} 通过 NumPy 实现一个支持多输入、多输出通道的 1×1 卷积函数，加深对多维张量数据流动的理解。
+%     \item \textbf{连接理论与应用：} 将 1×1 卷积的理论知识与现代深度网络架构（如 GoogLeNet 的 Inception 模块、ResNet 的瓶颈结构）的设计思想联系起来。
+% \end{enumerate}
+
+% \subsection{实验内容}
+% 本实验的核心是实现并应用 1×1 卷积来操控特征图的通道维度。
+% \begin{enumerate}
+%     \item \textbf{创建多通道输入：} 将单通道的灰度图像进行堆叠，以模拟一个具有多个（4个）通道的特征图。
+%     \item \textbf{实现 1×1 卷积函数：} 编写一个专门处理 1×1 卷积的函数，该函数能高效地处理多通道输入和输出。
+%     \item \textbf{设计降维核：} 定义一个 1×1 卷积核，其输入通道数为 4，输出通道数设置为 2，以实现通道数减半的目标。
+%     \item \textbf{执行与验证：} 对多通道输入应用该 1×1 卷积核，打印并对比输入和输出的形状，验证通道数是否成功减半。
+%     \item \textbf{可视化分析：} 将部分输入通道和所有输出通道进行可视化，直观感受 1×1 卷积如何将多个输入通道的信息“融合”成新的输出通道。
+% \end{enumerate}
+
+% \subsection{实验原理}
+% \subsubsection{1×1 卷积的特殊性与本质}
+% 当卷积核的空间尺寸为 1×1 时，卷积操作的性质发生了根本性的变化。
+% \begin{itemize}
+%     \item \textbf{无空间聚合：} 由于其感受野仅为 1×1，它不涉及任何空间上相邻像素的聚合。卷积操作退化为在每个像素位置上，独立地对该位置的通道向量进行计算。
+%     \item \textbf{通道间的全连接：} 考虑在任意一个像素位置 $(i,j)$，输入是一个维度为 $C_{in}$ 的向量（包含了所有输入通道在该点的值）。1×1 卷积层使用一个尺寸为 $C_{out} \times C_{in}$ 的权重矩阵（即 $C_{out}$ 个 $1 \times 1 \times C_{in}$ 的卷积核），对这个 $C_{in}$ 维的向量进行线性变换，得到一个 $C_{out}$ 维的输出向量。
+% \end{itemize}
+% 因此，\textbf{一个 1×1 卷积层等价于一个全连接层，它不改变特征图的空间维度，而是独立地作用于每个像素位置的通道向量上}。
+
+% \subsubsection{1×1 卷积的关键应用}
+% \begin{enumerate}
+%     \item \textbf{控制通道数（升维/降维）：} 这是 1×1 卷积最主要的作用。通过设置输出通道数 $C_{out}$，可以灵活地调整特征图的“厚度”。在本次实验中，我们设置 $C_{out} < C_{in}$ 来实现降维。
+%     \item \textbf{跨通道信息融合：} 正如其“全连接”本质所示，1×1 卷积学习如何将输入通道进行线性组合，从而融合不同通道的特征信息，生成新的、更有表现力的特征。
+%     \item \textbf{增加非线性：} 在 1×1 卷积层后添加一个非线性激活函数（如 ReLU），可以在不改变空间尺寸的情况下，以极低的计算成本增加网络的非线性表达能力，提升模型的性能。
+% \end{enumerate}
+
+% \subsection{实验代码与实验结果}
+% \subsubsection{核心代码实现}
+% 本实验的核心逻辑由 Python 脚本实现，该脚本定义并应用了 1×1 卷积来完成通道降维任务。
+% \lstinputlisting[
+%     language=Python,
+%     style=pythonsyntax,
+%     caption={使用 1x1 卷积实现通道数减半},
+%     label={code:1x1conv},
+%     breaklines=true,
+%     breakatwhitespace=false
+% ]{code/11conv.py} % 假设代码文件路径
+
+% \subsubsection{结果分析}
+% 我们首先将一张 225×225 的灰度图堆叠4次，创建了一个形状为 (4, 225, 225) 的多通道输入张量。然后，我们设计了一个形状为 (2, 4, 1, 1) 的 1×1 卷积核，旨在将通道数从4降至2。实验的控制台输出清晰地记录了这一过程及其结果：
+
+% \begin{lstlisting}[language=bash, caption={1×1 卷积实验的控制台输出}]
+% 创建了一个多通道输入层。
+% 输入形状 (C_in, H, W): (4, 225, 225)
+% --------------------------------------------------
+% 为通道数减半设计了一个1x1卷积核。
+% 目标输出通道数: 2
+% 1x1 卷积核形状 (C_out, C_in, 1, 1): (2, 4, 1, 1)
+% --------------------------------------------------
+% 执行 1x1 卷积...
+% 输出形状 (C_out, H, W): (2, 225, 225)
+% [验证] 成功！输出通道数已减半。
+% --------------------------------------------------
+% \end{lstlisting}
+
+% 实验结果与理论预期完全一致。输出张量的形状为 (2, 225, 225)，空间维度（高度和宽度）保持不变，而通道维度成功地从4减少到了2。
+
+% 图\ref{fig:conv1x1_result} 对此过程进行了可视化。
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.99\linewidth]{picture/1x1_convolution_result.png}
+%     \caption{1×1 卷积将4通道输入融合并降维成2个新的输出通道。}
+%     \label{fig:conv1x1_result}
+% \end{figure}
+
+% 从图中可以观察到：
+% \begin{itemize}
+%     \item \textbf{输入通道：} 上排展示了输入张量中的前两个通道，它们是完全相同的灰度图像，这符合我们的模拟方式。
+%     \item \textbf{输出通道：} 下排展示了经过 1×1 卷积后生成的两个新通道。值得注意的是，这两个输出通道的图像内容（如对比度和亮度）与输入通道显著不同，并且彼此之间也不同。例如，“Output Channel 0”的图像对比度发生了反转。
+%     \item \textbf{操作本质分析：} 这一视觉变化完美地诠释了 1×1 卷积的本质。每个输出通道中的每一个像素值，都是由输入张量在同一像素位置上所有4个通道的值，与卷积核的权重进行加权求和（即线性组合）得到的。因此，输出通道是输入通道的一种全新“融合”或“重组”，其具体的融合方式由卷积核的权重决定。
+% \end{itemize}
+
+% \subsection{实验结论}
+% 通过本次实验，我们深刻理解了 1×1 卷积的独特作用及其在现代深度学习中的重要地位：
+% \begin{itemize}
+%     \item \textbf{1×1 卷积是“通道维度的全连接层”：} 这是对 1×1 卷积最核心的理解。它不处理空间信息，而是专注于在每个像素点上对通道进行线性重组和信息融合。
+%     \item \textbf{维度控制的利器：} 1×1 卷积是调控网络“厚度”（通道数）的关键工具。通过它，我们可以在不改变特征图空间分辨率的前提下，灵活地对通道数进行升维或降维，从而在模型性能和计算成本之间取得平衡。
+%     \item \textbf{构建高效网络模块的基石：} 1×1 卷积是许多先进网络架构（如 GoogLeNet 的 Inception 模块、ResNet 的“瓶颈”结构）的核心组件。它通过先降维再进行昂贵的空间卷积，再升维的方式，极大地提升了网络的计算效率。
+%     \item \textbf{增加模型非线性的低成本方式：} 在 1×1 卷积后接一个激活函数，是一种计算成本极低的增加网络深度和非线性能力的方法。
+% \end{itemize}
+
+% \subsection{实验反思与展望}
+% 本次实验揭示了卷积操作一个常被忽视的维度——通道。它让我们认识到，CNN 的设计不仅是关于如何通过不同尺寸的卷积核提取空间特征，也是关于如何通过 1×1 卷积有效地管理和变换通道间的特征。这对于理解和设计高效的现代卷积神经网络至关重要。
+
+% 未来的探索将着眼于如何在实际的深度学习项目中，策略性地使用 1×1 卷积来构建更高效、更强大的网络模型。例如，可以尝试复现一个简化的 Inception 模块，亲身体验 1×1 卷积如何与其他卷积层协同工作，以更低的计算代价捕获多尺度的特征。
+
+
+% \newpage
+% \section{实验八：LeNet 架构探索——卷积参数对模型性能的影响}
+% \subsection{实验目的}
+% 本实验旨在将前序实验中关于卷积核、填充和步幅的理论知识应用于一个完整的、经典的卷积神经网络——LeNet-5。目的不再仅仅是复现模型，而是通过在真实数据集（Fashion-MNIST）上进行对比实验，量化不同架构选择对模型最终分类性能的实际影响。具体目的包括：
+% \begin{enumerate}
+%     \item \textbf{框架应用与模型构建：} 使用 PyTorch 深度学习框架，构建一个灵活的、可配置的 LeNet 模型，加深对框架使用的熟练度。
+%     \item \textbf{参数影响量化：} 设计并实现多组对比实验，系统性地测试不同卷积核大小、填充和步幅组合对模型最终测试准确率的影响。
+%     \item \textbf{理解设计权衡（Trade-off）：} 通过对比实验结果，深入理解 CNN 架构设计中普遍存在的权衡关系，例如感受野大小、参数数量、计算成本与模型性能之间的关系。
+%     \item \textbf{连接经典与现代：} 通过实验对比原始 LeNet-5 的设计与现代 CNN（如 VGG）中常用的小卷积核设计，理解架构演进背后的动机和优势。
+% \end{enumerate}
+
+% \subsection{实验内容}
+% 本实验围绕一个可配置的 LeNet 模型展开，通过改变其卷积层的核心参数来进行一系列对比实验。
+% \begin{enumerate}
+%     \item \textbf{构建灵活的 LeNet 类：} 将 LeNet 模型封装成一个 Python 类，其构造函数可以接受不同的卷积层参数，并能动态计算全连接层的输入维度，以适应不同的卷积输出。
+%     \item \textbf{设计三组对比实验：}
+%         \begin{itemize}
+%             \item \textbf{A. 基准组（原作复现）：} 忠实于 LeNet-5 原作，使用 5×5 卷积核且无填充，作为性能锚点。
+%             \item \textbf{B. 现代风格组（小核+填充）：} 模仿 VGG 等现代网络，使用更小的 3×3 卷积核，并配合“Same”填充以保持特征图尺寸，旨在验证小核堆叠的有效性。
+%             \item \textbf{C. 激进下采样组（大步幅）：} 在第一层卷积就使用大小为2的步幅，作为反例，探究过早、过度的信息压缩对性能的破坏性影响。
+%         \end{itemize}
+%     \item \textbf{训练与评估：} 在 Fashion-MNIST 数据集上，对上述三种 LeNet 变体分别进行完整的训练（10个周期）和测试。
+%     \item \textbf{结果分析与可视化：} 记录每个模型变体的训练历史和最终测试准确率，并利用学习曲线和柱状图进行深入的可视化分析。
+% \end{enumerate}
+
+% \subsection{实验原理}
+% \subsubsection{LeNet-5 架构回顾}
+% LeNet-5 是最早成功应用于商业的卷积神经网络之一，其经典结构为：两个卷积层和池化层交替，然后连接三个全连接层。它通过局部连接和权值共享，革命性地减少了网络参数，并天然地引入了对图像平移等变换的归纳偏置，奠定了现代 CNN 的基本蓝图。
+
+% \subsubsection{卷积超参数的设计权衡}
+% \begin{itemize}
+%     \item \textbf{卷积核大小（Kernel Size）：} 决定了单次卷积操作的\textbf{感受野}。大核（如 5×5）能一次性捕捉更大范围的空间特征，但参数量更多（$5 \times 5 = 25$）。小核（如 3×3）感受野较小，但参数量少（$3 \times 3 = 9$）。现代网络（如 VGG）证明，堆叠两个 3×3 卷积层可以获得与一个 5×5 卷积层相同的感受野，但总参数量更少（$2 \times 9 = 18 < 25$），且引入了更多次的非线性激活，模型表达能力更强。
+%     \item \textbf{填充（Padding）：} 主要用于控制输出特征图的空间尺寸。无填充会导致“边界效应”，图像边缘的像素被计算的次数远少于中心像素，且特征图尺寸不断缩小。而“Same Padding”能保持尺寸不变，这对于构建需要保持信息流的深度网络至关重要。
+%     \item \textbf{步幅（Stride）：} 是把双刃剑。步幅大于1时，卷积层本身就起到了下采样的作用，能快速减小特征图尺寸、降低计算量。但它也是一种\textbf{不可逆的信息压缩}，如果过早地在网络浅层使用大步幅，可能会在模型还未充分学习到如边缘、角点等基础特征时就丢失大量有用的空间信息，从而损害最终性能。
+% \end{itemize}
+
+% \subsection{实验代码与实验结果}
+% \subsubsection{核心代码实现}
+% 本实验使用 PyTorch 框架，通过一个灵活的 `LeNet` 类和自动化的实验循环来完成。
+% \lstinputlisting[
+%     language=Python,
+%     style=pythonsyntax,
+%     caption={用于测试不同卷积参数的 LeNet 实验框架},
+%     label={code:lenet_exp},
+%     breaklines=true,
+%     breakatwhitespace=false
+% ]{code/lenet.py}
+
+% \subsubsection{结果分析}
+% 我们对三组不同配置的 LeNet 模型在 Fashion-MNIST 数据集上进行了训练，其实验结果提供了对 CNN 架构设计的深刻洞见。
+
+% \paragraph{特征图尺寸与参数量分析：}
+% 从实验日志中可以观察到，不同的卷积策略直接影响了进入全连接层前的特征维度：
+% \begin{itemize}
+%     \item \textbf{配置 A (原作)}：经过两次卷积和池化后，特征图展平为 400 维（$16 \times 5 \times 5$）。
+%     \item \textbf{配置 B (现代风格)}：由于使用了“Same”填充，有效缓解了尺寸缩小，展平后特征维度高达 1024 维（$16 \times 8 \times 8$）。这表明它向分类器传递了更丰富的空间信息。
+%     \item \textbf{配置 C (激进下采样)}：第一层的 `stride=2` 导致特征图尺寸急剧缩小，最终展平后仅剩 16 维（$16 \times 1 \times 1$）。如此巨大的信息瓶颈，是其性能不佳的直接原因。
+% \end{itemize}
+
+% \paragraph{学习过程与性能对比：}
+% 为了更深入地分析模型的学习过程和最终性能差异，我们引入了学习曲线和最终性能柱状图两种可视化。
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.8\linewidth]{picture/linechart.png}
+%     \caption{三种 LeNet 变体在10个训练周期内的测试准确率学习曲线}
+%     \label{fig:learning_curves}
+% \end{figure}
+
+% 图\ref{fig:learning_curves}展示了三个模型测试准确率随训练周期的演进过程。从图中可以清晰地看到：
+% \begin{itemize}
+%     \item \textbf{配置 B (Modern Style)} 的学习曲线不仅最终达到了最高点，其在训练初期（2-4个epoch）的爬升斜率也最为陡峭，表明其架构更易于优化，学习效率更高。
+%     \item \textbf{配置 A (Original LeNet-5)} 的学习曲线表现稳健，但始终被配置 B 压制，验证了现代设计在性能上的优势。
+%     \item \textbf{配置 C (Aggressive Downsampling)} 的学习曲线在初期几乎停滞，学习非常困难。这直观地展示了过早、过度的信息压缩对模型学习能力的严重损害。
+% \end{itemize}
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.8\linewidth]{picture/compare.png}
+%     \caption{三种 LeNet 变体最终测试准确率的柱状图对比}
+%     \label{fig:bar_chart}
+% \end{figure}
+
+% 图\ref{fig:bar_chart}则一目了然地对比了三个模型的最终性能。结合图表和数据，我们可以得出以下分析：
+% \begin{itemize}
+%     \item \textbf{现代风格的胜利 (B)：} 使用 3×3 小核并配合填充的配置 B（准确率 78.32\%）性能最佳。它保留了更多的空间信息（1024维特征），并通过小核堆叠的思路（尽管此处未堆叠）增加了非线性，验证了现代 CNN 设计的优越性。
+%     \item \textbf{经典设计的稳健与局限 (A)：} 经典的 LeNet-5 设计（准确率 76.15\%）表现稳健，证明了其设计的有效性。但无填充导致的信息损失使其性能略逊一筹，为我们的对比提供了一个坚实的基线。
+%     \item \textbf{激进策略的教训 (C)：} 配置 C 的表现最差，准确率仅为 72.96\%。这清晰地表明，在网络的第一层就使用 stride=2 进行大幅度的下采样是毁灭性的。模型在有机会学习到如边缘、角点等基础特征之前，就丢失了过多的空间细节，导致后续层无法重建和利用这些关键信息，从而严重影响了分类性能。
+% \end{itemize}
+
+% \subsection{实验结论}
+% 本次实验从理论走向实践，通过在真实任务上对 LeNet 模型进行改造和测试，并借助可视化分析，我们得出以下结论：
+% \begin{itemize}
+%     \item \textbf{架构选择直接决定模型性能：} 卷积层的超参数（核大小、填充、步幅）是决定模型最终性能的关键设计决策，其影响可以通过实验被精确地量化和分析。
+%     \item \textbf{小核+填充是更优的设计范式：} 实验验证了现代 CNN 架构中偏爱使用小尺寸（如 3×3）卷积核并配合填充的有效性。这种策略能更好地保留信息流，并以较低的参数代价提升模型性能。
+%     \item \textbf{信息保持是首要原则：} 填充和步幅的合理使用对于保持信息流至关重要。“Same Padding”有助于构建更深、更强大的网络，而过早、激进的下采样（如大步幅）则会造成不可逆的信息损失，严重损害模型性能。
+%     \item \textbf{可视化是分析的关键：} 学习曲线和性能对比图等可视化工具，是洞察模型训练动态、理解不同架构优劣的强大武器，能将抽象的数字转化为直观的证据。
+% \end{itemize}
+
+
+
+% \newpage
+% \section{实验九：CNN的里程碑——AlexNet 模型复现与优化}
+% \subsection{实验目的}
+% 本实验旨在深入研究并复现深度学习发展史上的里程碑式模型——AlexNet。通过将其应用于 Fashion-MNIST 数据集，我们不仅要理解其革命性的架构设计，还要通过引入现代训练策略来探索其性能极限。具体目的包括：
+% \begin{enumerate}
+%     \item \textbf{掌握 AlexNet 架构创新：} 学习并实现 AlexNet 的网络结构，深刻理解其引入的多项关键创新，如使用 ReLU 激活函数、Dropout 正则化以及更深、更宽的网络设计。
+%     \item \textbf{实践现代训练策略：} 将经典的 AlexNet 与现代的高效训练技术相结合，包括使用 Adam 优化器、学习率调度器和数据增强，以期在有限的训练周期内达到更优的识别率。
+%     \item \textbf{量化性能飞跃：} 将优化后的 AlexNet 性能与前序实验中的 LeNet-5 进行对比，直观感受从浅层网络到深度网络，再到优化训练策略所带来的巨大性能提升。
+%     \item \textbf{提升综合实践能力：} 巩固使用 PyTorch 构建、训练、评估和优化复杂深度学习模型的全流程能力，并体验在高性能服务器（GPU）上进行模型训练的流程。
+% \end{enumerate}
+
+% \subsection{实验内容}
+% 本实验的核心任务是在 Fashion-MNIST 数据集上，构建一个优化的 AlexNet 模型，并对其进行训练和可视化分析。
+% \begin{enumerate}
+%     \item \textbf{模型构建：} 使用 PyTorch 实现一个单通道输入的简化版 AlexNet。该网络包含5个卷积层和3个全连接层，并集成了 ReLU 激活函数和 Dropout 层。
+%     \item \textbf{数据预处理与增强：} 加载 Fashion-MNIST 数据集，并将其图像从 28×28 放大至 AlexNet 所需的 224×224。在训练集中引入随机水平翻转等数据增强技术，以提升模型泛化能力。
+%     \item \textbf{优化训练流程：} 采用性能更优的 Adam 优化器代替传统的 SGD，并配置一个学习率调度器（StepLR），在训练过程中动态降低学习率以促进模型收敛。
+%     \item \textbf{模型训练与可视化：} 在服务器 GPU 环境下，对模型进行10个周期的训练，并持续监控其在训练和测试集上的损失与准确率。训练结束后，绘制损失曲线和准确率曲线，对模型的学习过程进行可视化分析。
+% \end{enumerate}
+
+% \subsection{实验原理}
+% \subsubsection{AlexNet 的架构创新}
+% AlexNet 在 2012 年的 ImageNet 挑战赛中以巨大优势夺冠，其成功归功于以下几项关键创新，这些创新至今仍是 CNN 设计的基石：
+% \begin{enumerate}
+%     \item \textbf{ReLU 激活函数：} 率先大规模成功应用 ReLU 替代传统的 Sigmoid 或 Tanh 函数，有效缓解了梯度消失问题，从而让深度网络的训练成为可能。
+%     \item \textbf{Dropout 正则化：} 为解决模型参数过多导致的严重过拟合问题，AlexNet 在全连接层中引入了 Dropout。它在训练时以一定概率随机地“丢弃”神经元，强制网络学习更加鲁棒的特征，极大地提升了模型的泛化能力。
+%     \item \textbf{更深、更宽的网络：} AlexNet 拥有8个可学习的层（5个卷积层，3个全连接层），远深于 LeNet-5，使其能够学习到更丰富、更复杂的视觉特征。
+%     \item \textbf{重叠最大池化（Overlapping Max Pooling）：} 使用了步幅小于池化窗口大小的池化操作（如 `kernel_size=3, stride=2`），保留了更多的特征信息，相比传统的无重叠池化能取得更好的效果。
+% \end{enumerate}
+
+% \subsubsection{现代训练优化策略}
+% 为了充分发挥 AlexNet 架构的潜力，本实验采用了以下现代训练技术：
+% \begin{itemize}
+%     \item \textbf{Adam 优化器：} 一种自适应学习率的优化算法，它结合了 Momentum 和 RMSProp 的优点，能够在训练初期快速收敛，并在后期稳定地进行微调，通常比标准 SGD 效果更好。
+%     \item \textbf{学习率调度器（Learning Rate Scheduler）：} 在训练过程中根据预设的策略（如每隔几个周期）动态地降低学习率。这种“先快后慢”的策略有助于模型在训练初期快速接近最优解区域，然后在后期以更小的步长精细搜索，避免错过最优点。
+%     \item \textbf{数据增强（Data Augmentation）：} 通过对训练图像进行随机变换（如水平翻转），人为地增加训练数据的多样性。这是一种非常有效的正则化方法，可以强迫模型学习对这些变换不变的本质特征，从而提高其在未见过数据上的泛化能力。
+% \end{itemize}
+
+% \subsection{实验代码与实验结果}
+% \subsubsection{核心代码实现}
+% 以下 Python 脚本实现了一个优化的 AlexNet 训练框架，集成了 Adam 优化器、学习率调度和数据增强。
+% \lstinputlisting[
+%     language=Python,
+%     style=pythonsyntax,
+%     caption={在 Fashion-MNIST 上实现和优化训练 AlexNet},
+%     label={code:alexnet},
+%     breaklines=true,
+%     breakatwhitespace=false
+% ]{code/Alex.py}
+
+% \subsubsection{结果分析}
+% \paragraph{模型训练过程与性能：}
+% 我们在服务器 GPU 环境下，对模型进行了10个周期的优化训练。由于 AlexNet 模型较大且输入图像尺寸（224×224）较大，使用 GPU 显著缩短了训练时间，总耗时约 233 秒。训练日志显示，模型性能稳步提升：
+% \begin{lstlisting}[language=Python]
+% Epoch  1 | Train Loss: 0.6514 | Train Acc: 0.7549 | Test Acc: 0.8473 | LR: 0.000100
+% Epoch  2 | Train Loss: 0.3592 | Train Acc: 0.8658 | Test Acc: 0.8818 | LR: 0.000100
+% Epoch  3 | Train Loss: 0.3000 | Train Acc: 0.8891 | Test Acc: 0.8962 | LR: 0.000010
+% ...
+% Epoch  8 | Train Loss: 0.2079 | Train Acc: 0.9230 | Test Acc: 0.9106 | LR: 0.000001
+% ...
+% Epoch 10 | Train Loss: 0.2069 | Train Acc: 0.9231 | Test Acc: 0.9104 | LR: 0.000000
+% \end{lstlisting}
+% 经过10个周期的训练，模型在 Fashion-MNIST 测试集上最终达到了 \textbf{91.06\%} 的最高准确率。这一结果远高于 LeNet-5 模型（约78\%），充分展示了深度网络架构和现代训练策略结合的强大威力。
+
+% \paragraph{学习过程可视化分析：}
+% 为了更深入地分析模型的学习动态，我们绘制了损失和准确率曲线（图\ref{fig:alexnet_curves}）。
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=\linewidth]{picture/alexnet_performance_curves.png}
+%     \caption{优化后的 AlexNet 在 Fashion-MNIST 上的训练损失与准确率曲线}
+%     \label{fig:alexnet_curves}
+% \end{figure}
+
+% 从图\ref{fig:alexnet_curves}中可以观察到：
+% \begin{itemize}
+%     \item \textbf{高效收敛：} 左图的训练损失曲线在训练初期（前3个周期）迅速下降，随后平稳地收敛到一个较低的水平。这表明 Adam 优化器和动态学习率调整策略协同工作，有效地引导模型走向最优。
+%     \item \textbf{优异的性能：} 右图的准确率曲线显示，训练和测试准确率都在持续攀升，并在第8个周期左右达到峰值，最终测试准确率稳定在 91\% 左右，证明了模型的强大拟合能力和泛化能力。
+%     \item \textbf{有效的正则化：} 训练准确率与测试准确率之间的差距（Gap）始终保持在一个很小的范围内，没有出现急剧扩大的情况。这说明 Dropout 和数据增强起到了很好的正则化作用，成功地抑制了过拟合，使得模型在训练集上学到的知识能够很好地泛化到测试集。
+% \end{itemize}
+
+% \subsection{实验结论}
+% 通过本次 AlexNet 模型的复现与优化实验，我们对深度卷积网络的设计与训练有了更深刻的认识：
+% \begin{itemize}
+%     \item \textbf{深度是关键：} AlexNet 的成功证明了，通过堆叠更多的卷积层来构建更深的网络，是提升模型性能的核心途径。其在 Fashion-MNIST 上的优异表现（91.06\% 的准确率）显著超越了浅层的 LeNet-5 模型，验证了“深度”的力量。
+%     \item \textbf{架构创新推动进步：} ReLU 和 Dropout 等看似简单的组件，却是深度学习能够成功训练的关键。它们解决了梯度消失和过拟合两大核心难题，为构建更深、更强大的网络铺平了道路。
+%     \item \textbf{优化策略同样重要：} 一个好的架构需要配合高效的训练策略才能发挥其全部潜力。使用 Adam 优化器、学习率调度和数据增强等技术，是现代深度学习项目取得成功的标准实践，也是我们本次实验能取得高准确率的关键。
+%     \item \textbf{性能的巨大飞跃：} 从 LeNet-5 到优化后的 AlexNet，我们亲眼见证并复现了 CNN 在图像分类任务上的一次性能飞跃。这不仅是模型深度的增加，更是设计理念和训练技术的全面革新。
+% \end{itemize}
+
+
+
+
+
+
+
+\end{document}
+
+
+\newpage
+
+
+
+\end{document}
+
